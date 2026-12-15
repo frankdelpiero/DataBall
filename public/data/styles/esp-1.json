@@ -1,0 +1,627 @@
+{
+  "leagueId": "esp-1",
+  "teams": [
+    {
+      "team": "Barcelona",
+      "formation": "4-2-3-1",
+      "summary": "Equipo de Flick basado en dominio del balón, presión alta colectiva tras pérdida y una línea defensiva muy adelantada que fuerza fueras de juego pero deja espacio a la espalda. Es el que más remata de la liga (unos 20 tiros y 3,2 xG por partido) y comete pocas faltas.",
+      "possession": 5,
+      "pressing": 5,
+      "directness": 2,
+      "setPieces": 3,
+      "aggression": 2,
+      "wingPlay": 5,
+      "homeNotes": "En casa encierra al rival: unos 8 córners a favor por partido y volumen ofensivo muy alto.",
+      "awayNotes": "Fuera baja su producción de córners (unos 4 por partido) y su línea alta le ha costado partidos ante rivales que corren al espacio.",
+      "coach": "Hansi Flick",
+      "sources": [
+        {
+          "title": "El Barça de Flick ha empezado la temporada…",
+          "url": "https://es.ara.cat/deportes/fc-barcelona/barca-flick-empezado-temporada_130_5845623.html",
+          "outlet": "Ara",
+          "date": null
+        },
+        {
+          "title": "Barcelona favorito: confianza de Flick y la trampa de la línea alta",
+          "url": "https://trivela.com.br/espanha/barcelona-favorito-confianca-flick-armadilha/",
+          "outlet": "Trivela",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Real Madrid",
+      "formation": "4-2-3-1",
+      "summary": "Con Mourinho el Madrid juega en 4-2-3-1 con Bellingham por detrás del delantero y doble pivote, con menos posesión que el curso pasado (de un 59% a un 54%, según Squawka) y más transiciones rápidas. Es de los equipos que menos faltas comete y de los que más córners genera.",
+      "possession": 4,
+      "pressing": 3,
+      "directness": 4,
+      "setPieces": 3,
+      "aggression": 2,
+      "wingPlay": 5,
+      "homeNotes": "En casa sube mucho el volumen de córners (casi 8 por partido), aunque perdió en el Bernabéu ante el Alavés a finales de noviembre.",
+      "awayNotes": "Fuera mantiene buena producción ofensiva (unos 6 córners) y se apoya más en el contragolpe de sus atacantes.",
+      "coach": "José Mourinho",
+      "sources": [
+        {
+          "title": "El maestro vs sus aprendices",
+          "url": "https://www.sofascore.com/news/el-maestro-vs-sus-aprendices",
+          "outlet": "Sofascore",
+          "date": null
+        },
+        {
+          "title": "Análisis táctico del Real Madrid de Mourinho",
+          "url": "https://www.squawka.com/en/?p=1524374",
+          "outlet": "Squawka",
+          "date": null
+        },
+        {
+          "title": "Mourinho, una traición a la fórmula del éxito",
+          "url": "https://www.fichajes.net/noticias/mourinho-traicion-formula-exito-20261206.html",
+          "outlet": "Fichajes.net",
+          "date": "2026-12-06"
+        },
+        {
+          "title": "Real Madrid - Alavés (Mourinho)",
+          "url": "https://www.emol.com/noticias/Deportes/2026/11/28/1218500/real-madrid-alaves-jose-mourinho.html",
+          "outlet": "Emol",
+          "date": "2026-11-28"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Ath Madrid",
+      "formation": "4-4-2 / 5-3-2",
+      "summary": "Simeone alterna 4-4-2 y estructuras con tres centrales según el rival; la prensa no recoge un análisis táctico de fondo de la 2026-27, así que el perfil se apoya en su modelo habitual y en los datos. Equipo vertical y físico, con peso tradicional del balón parado y producción alta de córners.",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 4,
+      "setPieces": 4,
+      "aggression": 3,
+      "wingPlay": 4,
+      "homeNotes": "En casa es más agresivo: comete unas 13 faltas por partido frente a 10-11 fuera.",
+      "awayNotes": "Fuera mantiene la producción de córners (unos 6 por partido) y concede algo más.",
+      "coach": "Diego Simeone",
+      "sources": [
+        {
+          "title": "Diego Simeone, tan lejos de reinventarse por tercera vez",
+          "url": "https://es.soccerway.com/noticias/futbol-laliga-ea-sports-diego-simeone-tan-lejos-de-reinventarse-por-tercera-vez/UwcOYoON",
+          "outlet": "Soccerway",
+          "date": null
+        },
+        {
+          "title": "El plan de Simeone para ganar el derbi de la capital",
+          "url": "https://www.elgoldigital.com/futbol/atletico-de-madrid/el-plan-de-simeone-para-ganar-el-derby-de-la-capital/",
+          "outlet": "El Gol Digital",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Betis",
+      "formation": "4-2-3-1",
+      "summary": "Equipo de Pellegrini con ataque combinativo, triangulaciones y juego entre líneas, alternando 4-2-3-1 y 4-3-3. Sin análisis táctico reciente específico de la 2026-27 en las fuentes consultadas: el perfil se basa en su modelo conocido y en los datos de la temporada (pocas faltas, córners en la media).",
+      "possession": 4,
+      "pressing": 3,
+      "directness": 2,
+      "setPieces": 3,
+      "aggression": 2,
+      "wingPlay": 3,
+      "homeNotes": "En casa genera algo más de córners (unos 6 por partido) y lleva la iniciativa.",
+      "awayNotes": "Fuera baja su producción de córners (unos 4,5) y concede bastante a balón parado en contra (6 córners en contra de media).",
+      "coach": "Manuel Pellegrini",
+      "sources": [
+        {
+          "title": "Pellegrini, el corazón del Betis",
+          "url": "https://www.vavel.com/es/futbol/2024/03/16/betis/1176413-pellegrini-el-corazon-del-betis.html",
+          "outlet": "Vavel",
+          "date": "2024-03-16"
+        },
+        {
+          "title": "Manuel Pellegrini: análisis",
+          "url": "https://es.coachesvoice.com/cv/manuel-pellegrini-analisis-betis-chile/",
+          "outlet": "Coaches' Voice",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Sevilla",
+      "formation": "4-2-3-1 / 4-4-2",
+      "summary": "García Plaza ha hecho un Sevilla más vertical y sencillo, que reduce el riesgo en la salida y presiona con intensidad buscando recuperaciones en campo rival. Sus equipos suelen buscar centros y juego aéreo; es de los más duros de la liga (unas 15 faltas y casi 3 amarillas por partido).",
+      "possession": 2,
+      "pressing": 4,
+      "directness": 4,
+      "setPieces": 4,
+      "aggression": 5,
+      "wingPlay": 3,
+      "homeNotes": "En casa genera algo más de córners (unos 4,5) y aprieta arriba.",
+      "awayNotes": "Fuera se repliega más y sale rápido; producción de córners baja (unos 3 por partido).",
+      "coach": "Luis García Plaza",
+      "sources": [
+        {
+          "title": "Luis García Plaza en el Sevilla: perfil táctico y sistema",
+          "url": "https://www.elgoldigital.com/futbol/sevilla-fc/luis-garcia-plaza-sevilla-perfil-tatico-sistema-almeyda-orden/",
+          "outlet": "El Gol Digital",
+          "date": null
+        },
+        {
+          "title": "Sevilla de García Plaza (Opta)",
+          "url": "https://theanalyst.com/?p=271489",
+          "outlet": "The Analyst",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Sociedad",
+      "formation": "4-2-3-1 / 3-4-2-1",
+      "summary": "Matarazzo alterna 4-2-3-1 (4-4-2 sin balón) y estructuras con tres centrales; busca una Real vertical, de saltos de presión y que no persigue la posesión por sí misma. Genera muchos córners, pero es frágil atrás (34 goles encajados en 16 jornadas).",
+      "possession": 3,
+      "pressing": 4,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 2,
+      "wingPlay": 5,
+      "homeNotes": "En casa produce unos 6 córners por partido y comete más faltas (unas 13).",
+      "awayNotes": "Fuera sigue generando mucho por bandas (unos 7 córners) pero concede bastante.",
+      "coach": "Pellegrino Matarazzo",
+      "sources": [
+        {
+          "title": "Impacto de Pellegrino Matarazzo en la Real Sociedad",
+          "url": "https://theanalyst.com/articles/real-sociedad-pellegrino-matarazzo-impact-stats",
+          "outlet": "The Analyst",
+          "date": null
+        },
+        {
+          "title": "Cómo juega la Real Sociedad de Matarazzo",
+          "url": "https://www.elgoldigital.com/futbol/opinion/como-juega-real-sociedad-matarazzo-copa-laliga/",
+          "outlet": "El Gol Digital",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Villarreal",
+      "formation": "4-4-2 / 4-3-3",
+      "summary": "Iñigo Pérez parte del 4-4-2 heredado, pero ha usado un trivote defensivo en partidos exigentes para cortar transiciones, a costa de perder último pase. Ha mostrado un plan agresivo de presión ante grandes y es de los equipos que más córners provocan.",
+      "possession": 3,
+      "pressing": 4,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 5,
+      "homeNotes": "En casa es muy ofensivo por bandas: casi 8 córners por partido.",
+      "awayNotes": "Fuera recurre más al trivote y al bloque; comete más faltas (unas 12,6) y baja a 5,5 córners.",
+      "coach": "Iñigo Pérez",
+      "sources": [
+        {
+          "title": "Íñigo Pérez analiza la derrota y explica el trivote",
+          "url": "https://www.futbolfantasy.com/laliga/noticias/150850-inigo-perez-analiza-la-derrota-destaca-a-gulacsi-y-explica-el-trivote",
+          "outlet": "Futbol Fantasy",
+          "date": null
+        },
+        {
+          "title": "Iñigo Pérez revela su plan agresivo ante el Barcelona",
+          "url": "https://www.livescore.com/en/news/football/laliga/villarreal-boss-inigo-perez-reveals-aggressive-blueprint-to-stop-superlative-lamine-yamal-and-barcelona-goal/",
+          "outlet": "LiveScore",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Alaves",
+      "formation": "Variable (4-4-2 / 5-3-2)",
+      "summary": "Quique ha dado al Alavés un estilo más directo y vertical y cambia de dibujo con frecuencia, priorizando dónde defender. Equipo físico (unas 14 faltas por partido), con pocos córners a favor y más dependiente de transiciones y balón parado.",
+      "possession": 2,
+      "pressing": 3,
+      "directness": 4,
+      "setPieces": 4,
+      "aggression": 4,
+      "wingPlay": 2,
+      "homeNotes": "En Mendizorrotza es más ofensivo y genera unos 5 córners por partido.",
+      "awayNotes": "Fuera se repliega y genera poco por bandas (menos de 4 córners), aunque ganó en el Bernabéu a finales de noviembre.",
+      "coach": "Quique Sánchez Flores",
+      "sources": [
+        {
+          "title": "Quique Sánchez Flores y el cambio de estilo del Alavés",
+          "url": "https://www.elgoldigital.com/futbol/alaves/quique-sanchez-flores-alaves-cambio-estilo-verticalidad/",
+          "outlet": "El Gol Digital",
+          "date": null
+        },
+        {
+          "title": "Quique Sánchez Flores pone el foco en diciembre",
+          "url": "https://www.gasteizhoy.com/quique-sanchez-flores-alaves-2026/",
+          "outlet": "Gasteiz Hoy",
+          "date": null
+        },
+        {
+          "title": "Real Madrid - Alavés",
+          "url": "https://www.emol.com/noticias/Deportes/2026/11/28/1218500/real-madrid-alaves-jose-mourinho.html",
+          "outlet": "Emol",
+          "date": "2026-11-28"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Santander",
+      "formation": "4-2-3-1",
+      "summary": "El Racing de José Alberto juega con ideas relacionistas: muchos jugadores por dentro, apenas extremos fijos y una línea muy adelantada que provoca fueras de juego. Modelo de alto riesgo: ataca con gente pero es el equipo que más córners concede (más de 8 por partido) y ha encajado 35 goles. Los análisis detallados son de su etapa en Segunda.",
+      "possession": 4,
+      "pressing": 4,
+      "directness": 2,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 3,
+      "homeNotes": "En El Sardinero genera unos 6 córners por partido y asume más protagonismo.",
+      "awayNotes": "Fuera baja a unos 4 córners y sufre más con la línea alta.",
+      "coach": "José Alberto López",
+      "sources": [
+        {
+          "title": "Racing Santander's relationist tactics under José Alberto",
+          "url": "https://skysports.com/football/news/11095/13532211/racing-santanders-relationist-tactics-under-jose-alberto-defy-conventions-but-could-win-promotion-to-laliga-in-spain",
+          "outlet": "Sky Sports",
+          "date": null
+        },
+        {
+          "title": "Racing Santander: renovación y relacionismo",
+          "url": "https://www.hudl.com/blog/racing-santander-renovación-y-relacionismo",
+          "outlet": "Hudl",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Ath Bilbao",
+      "formation": "4-2-3-1 (3-4-3 con balón)",
+      "summary": "Terzić ha llevado al Athletic presión intensa, transiciones rápidas y fútbol vertical, con un 4-2-3-1 que se convierte en 3-4-3 en salida y más juego interior que con extremos puros. El propio técnico admitió un abuso del balón largo en algún partido. Defensa sólida (16 goles encajados).",
+      "possession": 3,
+      "pressing": 5,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 4,
+      "homeNotes": "En San Mamés comete más faltas (unas 13,6) por la presión alta; córners estables (unos 6).",
+      "awayNotes": "Fuera mantiene los córners (unos 6) y baja la agresividad (unas 10,7 faltas).",
+      "coach": "Edin Terzić",
+      "sources": [
+        {
+          "title": "El credo táctico de Terzic en el Athletic",
+          "url": "https://www.elgoldigital.com/futbol/athletic-club/terzic-athletic-club-credo-tactica-posesion-disciplina-sistema-geppert-bender-sahin/",
+          "outlet": "El Gol Digital",
+          "date": null
+        },
+        {
+          "title": "Terzic diagnostica el abuso del balón largo",
+          "url": "https://www.elgoldigital.com/futbol/athletic-club/terzic-diagnostico-athletic-balon-largo-celta-2026/",
+          "outlet": "El Gol Digital",
+          "date": null
+        },
+        {
+          "title": "Terzic: jugaremos nuestro fútbol sea contra quien sea",
+          "url": "https://www.athletic-club.eus/en/news/2026/08/26/terzic-we-will-play-our-football-no-matter-against-who-or-where/",
+          "outlet": "Athletic Club",
+          "date": "2026-08-26"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Osasuna",
+      "formation": "Sin confirmar (4-4-2 / 5-3-2)",
+      "summary": "Arrasate volvió en octubre tras la destitución de Ramis y busca recuperar el modelo reconocible del club; no hay datos tácticos recientes sobre su dibujo actual. Por números es un equipo de poca posesión, muy duro (unas 14,5 faltas y 2,7 amarillas) y con pocos córners a favor.",
+      "possession": 2,
+      "pressing": 3,
+      "directness": 4,
+      "setPieces": 4,
+      "aggression": 5,
+      "wingPlay": 2,
+      "homeNotes": "En El Sadar es muy intenso: casi 16 faltas por partido.",
+      "awayNotes": "Fuera apenas genera córners (menos de 3 por partido).",
+      "coach": "Jagoba Arrasate",
+      "sources": [
+        {
+          "title": "Arrasate regresa a Osasuna",
+          "url": "https://www.comuniate.com/noticias/38408/arrasate-regresa-a-osasuna-y-decidira-sobre-la-porteria",
+          "outlet": "Comuniate",
+          "date": null
+        },
+        {
+          "title": "Presentación de Arrasate y estreno ante el Racing",
+          "url": "https://www.elgoldigital.com/futbol/osasuna/arrasate-presentacion-osasuna-racing-mental/",
+          "outlet": "El Gol Digital",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Vallecano",
+      "formation": "Sin confirmar",
+      "summary": "Beñat San José llegó del Eibar para sustituir a Iñigo Pérez; no se encontraron análisis tácticos de su Rayo, así que el perfil se apoya en los datos (sin datos recientes de estilo). El equipo genera bastantes córners y está en la media de faltas.",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 4,
+      "homeNotes": "En Vallecas genera unos 6,5 córners por partido.",
+      "awayNotes": "Fuera baja a unos 4,5 córners.",
+      "coach": "Beñat San José",
+      "sources": [
+        {
+          "title": "Beñat San José gana la carrera por Vallecas",
+          "url": "https://www.comuniate.com/noticias/36599/benat-san-jose-gana-la-carrera-por-vallecas",
+          "outlet": "Comuniate",
+          "date": null
+        },
+        {
+          "title": "Beñat San José analiza la derrota y pide fichajes",
+          "url": "https://www.futbolfantasy.com/laliga/noticias/150236-benat-san-jose-en-el-post-de-dazn-analiza-la-derrota-y-pide-fichajes",
+          "outlet": "Futbol Fantasy",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "La Coruna",
+      "formation": "4-2-3-1",
+      "summary": "El Dépor de Hidalgo quiere dominar con balón y presión alta, con un centro del campo de circulación y laterales muy protagonistas en ataque. El ataque sigue siendo su punto débil y el análisis táctico detallado es sobre todo de su etapa en Segunda.",
+      "possession": 4,
+      "pressing": 4,
+      "directness": 2,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 3,
+      "homeNotes": "En Riazor ha sabido sufrir y competir; unos 5 córners por partido.",
+      "awayNotes": "Fuera mantiene una producción similar de córners (unos 5,5).",
+      "coach": "Antonio Hidalgo",
+      "sources": [
+        {
+          "title": "Antonio Hidalgo destaca la grandeza de saber sufrir en Riazor",
+          "url": "https://www.elgoldigital.com/futbol/rc-deportivo-coruna/antonio-hidalgo-destaca-la-grandeza-de-saber-sufrir-en-riazor-con-victoria/",
+          "outlet": "El Gol Digital",
+          "date": null
+        },
+        {
+          "title": "Hidalgo activa la importancia de los laterales",
+          "url": "https://www.elgoldigital.com/futbol/rc-deportivo-coruna/hidalgo-activa-la-importancia-de-los-laterales-en-el-futbol-moderno/",
+          "outlet": "El Gol Digital",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Espanol",
+      "formation": "3-5-2",
+      "summary": "Sarabia llegó a finales de octubre con su idea de posesión, juego posicional y presión tras pérdida, pero aplicada de forma progresiva: usa tres centrales y carrileros largos. Las cifras de la temporada (muchas faltas, pocos córners) reflejan sobre todo la etapa anterior de Manolo González.",
+      "possession": 3,
+      "pressing": 4,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 4,
+      "wingPlay": 2,
+      "homeNotes": "En casa genera muy pocos córners (menos de 3 por partido) y comete muchas faltas.",
+      "awayNotes": "Fuera ha encadenado porterías a cero con Sarabia; algo más de córners (casi 4).",
+      "coach": "Eder Sarabia",
+      "sources": [
+        {
+          "title": "Espanyol de Eder Sarabia: jerarquías y once en 3-5-2",
+          "url": "https://www.elgoldigital.com/futbol/rcd-espanyol/espanyol-eder-sarabia-jerarquias-once-titular-3-5-2/",
+          "outlet": "El Gol Digital",
+          "date": null
+        },
+        {
+          "title": "Sarabia anuncia cambios progresivos en el Espanyol",
+          "url": "https://www.comuniate.com/noticias/38858/sarabia-anuncia-cambios-progresivos-en-el-espanyol-y-abre-la-puerta-a-los-jovenes",
+          "outlet": "Comuniate",
+          "date": null
+        },
+        {
+          "title": "Eder Sarabia: 7 de 9 puntos y porterías a cero",
+          "url": "https://www.elgoldigital.com/futbol/rcd-espanyol/eder-sarabia-espanyol-7-de-9-puntos-porterias-cero-laliga/",
+          "outlet": "El Gol Digital",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Valencia",
+      "formation": "Sin confirmar",
+      "summary": "Aguirre llegó en septiembre con el equipo en descenso y el perfil de técnico de bloque bajo y repliegue ordenado; su preocupación es defender bien en bloque medio. En el centro del campo Guido sostiene, Pepelu distribuye y Javi Guerra pisa área. Equipo de poco gol y pocos córners.",
+      "possession": 2,
+      "pressing": 2,
+      "directness": 4,
+      "setPieces": 3,
+      "aggression": 4,
+      "wingPlay": 2,
+      "homeNotes": "En Mestalla comete muchas faltas (unas 14) y genera unos 4 córners.",
+      "awayNotes": "Fuera es todavía más conservador y genera menos de 4 córners por partido.",
+      "coach": "Javier Aguirre",
+      "sources": [
+        {
+          "title": "Aguirre y el trabajo táctico del Valencia",
+          "url": "https://www.elgoldigital.com/futbol/valencia-cf/aguirre-otorbi-trabajo-tactico-valencia-athletic/",
+          "outlet": "El Gol Digital",
+          "date": null
+        },
+        {
+          "title": "Javier Aguirre, nuevo entrenador del Valencia",
+          "url": "https://www.elgoldigital.com/futbol/valencia-cf/javier-aguirre-valencia-entrenador-indemnizacion-braulio-2027/",
+          "outlet": "El Gol Digital",
+          "date": null
+        },
+        {
+          "title": "Misión permanencia: el Valencia de Aguirre",
+          "url": "https://www.clarosports.com/futbol/laliga/mision-permanencia-valencia-aguirre/",
+          "outlet": "Claro Sports",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Getafe",
+      "formation": "4-4-2",
+      "summary": "El Getafe de Bordalás mantiene su sello: líneas compactas, juego directo y vertical, intensidad en el duelo y muchas interrupciones. Es el equipo con más amarillas de la liga (3 por partido) y de los que más faltas comete, pero apenas genera ocasiones (8 goles en 15 jornadas).",
+      "possession": 1,
+      "pressing": 4,
+      "directness": 5,
+      "setPieces": 4,
+      "aggression": 5,
+      "wingPlay": 2,
+      "homeNotes": "En casa genera algo más de córners (unos 4,5) y busca el balón parado.",
+      "awayNotes": "Fuera es aún más físico (casi 16 faltas por partido) y apenas ataca.",
+      "coach": "José Bordalás",
+      "sources": [
+        {
+          "title": "Bordalás, el rival más odiado de España",
+          "url": "https://trivela.com.br/espanha/la-liga/jose-bordalas-getafe-adversario-real-madrid-mais-odiado-espanha/",
+          "outlet": "Trivela",
+          "date": null
+        },
+        {
+          "title": "Bordalás analiza el empate y las expulsiones",
+          "url": "https://www.futbolfantasy.com/laliga/noticias/150785-bordalas-analiza-el-empate-las-expulsiones-el-cansancio-y-confirma-la-lesion-de-femenia",
+          "outlet": "Futbol Fantasy",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Celta",
+      "formation": "3-4-3 / 5-3-2",
+      "summary": "El Celta de Giráldez es camaleónico: base de tres centrales que con balón se convierte en 3-2-5 y sin él en 5-3-2, salida limpia desde atrás, presión y rotaciones constantes. Juega mucho por dentro y es el que menos córners genera de la liga (unos 3 por partido).",
+      "possession": 4,
+      "pressing": 4,
+      "directness": 2,
+      "setPieces": 2,
+      "aggression": 3,
+      "wingPlay": 1,
+      "homeNotes": "En Balaídos comete pocas faltas (unas 10) y lleva la iniciativa con balón.",
+      "awayNotes": "Fuera es más agresivo (unas 14 faltas) y deja espacio a la espalda de los carrileros a la contra.",
+      "coach": "Claudio Giráldez",
+      "sources": [
+        {
+          "title": "Las transformaciones de Claudio Giráldez",
+          "url": "https://www.ilfoglio.it/en/sport/2026/10/15/news/the-transformations-of-claudio-giraldez-the-manager-at-the-helm-of-celta-vigo--410538",
+          "outlet": "Il Foglio",
+          "date": "2026-10-15"
+        },
+        {
+          "title": "El Celta camaleónico de Giráldez",
+          "url": "https://es.soccerway.com/noticias/futbol-laliga-ea-sports-el-celta-camaleonico-de-giraldez/hzL5zUnm",
+          "outlet": "Soccerway",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Levante",
+      "formation": "4-1-4-1 / 4-4-2",
+      "summary": "Luís Castro plantea un sistema fluido (defiende con cuatro o con cinco) y un ataque que pasa mucho por bandas buscando centros a un delantero rematador. Es de los equipos más limpios (1,5 amarillas por partido), pero muy vulnerable atrás (27 goles encajados).",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 2,
+      "wingPlay": 3,
+      "homeNotes": "En casa genera unos 5 córners por partido.",
+      "awayNotes": "Fuera baja a unos 3 córners y sufre más sin balón.",
+      "coach": "Luís Castro",
+      "sources": [
+        {
+          "title": "Luís Castro: beneficiados y perjudicados en el Levante",
+          "url": "https://www.jornadaperfecta.com/blog/luis-castro-levante-analisis-25-26/",
+          "outlet": "Jornada Perfecta",
+          "date": null
+        },
+        {
+          "title": "Luís Castro sobre el sistema y la permanencia",
+          "url": "https://www.comuniate.com/noticias/36075/luis-castro-sobre-dela-tunde-carlos-alvarez-brugue-el-sistema-la-permanencia",
+          "outlet": "Comuniate",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Elche",
+      "formation": "Sin confirmar",
+      "summary": "El Elche destituyó a Anselmi el 6 de diciembre tras una sola victoria en 15 jornadas; el director deportivo Pepe Contreras dirige de forma interina. Con Anselmi seguía siendo un equipo de balón y asociativo, en la línea de Sarabia; no hay datos de cómo jugará el interino.",
+      "possession": 4,
+      "pressing": 3,
+      "directness": 2,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 3,
+      "homeNotes": "En casa genera unos 5 córners pero comete muchas faltas (unas 14).",
+      "awayNotes": "Fuera mantiene unos 5 córners y concede bastante.",
+      "coach": "José Antonio Contreras (interino)",
+      "sources": [
+        {
+          "title": "Martín Anselmi, destituido; Pepe Contreras, interino",
+          "url": "https://www.elgoldigital.com/futbol/elche-cf/martin-anselmi-destituido-entrenador-elche-pepe-contreras/",
+          "outlet": "El Gol Digital",
+          "date": "2026-12-06"
+        },
+        {
+          "title": "Anselmi analizó la derrota y el sistema con dos delanteros",
+          "url": "https://www.futbolfantasy.com/laliga/noticias/149989-anselmi-analizo-la-derrota-los-cambios-en-la-segunda-parte-y-el-sistema-con-dos-delanteros",
+          "outlet": "Futbol Fantasy",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Malaga",
+      "formation": "Sin confirmar",
+      "summary": "El Málaga de Funes apuesta por el juego interior y la verticalidad cuando supera la primera presión, con posesión moderada (cerca del 52% en Segunda). En Primera está sufriendo mucho: 5 puntos y 34 goles encajados en 15 jornadas. No hay análisis táctico reciente de su etapa en Primera.",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 3,
+      "homeNotes": "En La Rosaleda genera más córners (unos 6 por partido).",
+      "awayNotes": "Fuera baja a unos 4 córners y es muy frágil atrás.",
+      "coach": "Juan Francisco Funes",
+      "sources": [
+        {
+          "title": "How Málaga got back on track",
+          "url": "https://lapausapodcast.substack.com/p/how-malaga-got-back-on-track",
+          "outlet": "La Pausa",
+          "date": null
+        },
+        {
+          "title": "Funes: nos faltó un puntito más en la circulación del balón",
+          "url": "https://www.malagacf.com/en/news/funes-nos-falto-un-puntito-mas-en-la-circulacion-del-balon",
+          "outlet": "Málaga CF",
+          "date": null
+        },
+        {
+          "title": "Funes analiza la derrota y el arranque de curso",
+          "url": "https://www.futbolfantasy.com/laliga/noticias/150121-funes-analiza-la-derrota-el-arranque-de-curso-y-habla-de-lorenzo-pablo-martinez-y-el-mercado",
+          "outlet": "Futbol Fantasy",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    }
+  ]
+}

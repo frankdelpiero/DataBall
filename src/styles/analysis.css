@@ -1,0 +1,632 @@
+/*
+ * Análisis de datos. Reutiliza los tokens y componentes de la app; aquí solo va lo propio de las gráficas.
+ * is-a = local, is-b = visitante (mismos colores que la barra 1X2), is-hl = destacado, is-rest = contexto.
+ */
+/* Local y visitante toman el color de su equipo (ver teamColors.ts); sin equipos, los del tema */
+.is-a { --c: var(--team-a, var(--green)); }
+.is-b { --c: var(--team-b, var(--violet)); }
+.is-hl { --c: var(--amber); }
+.is-rest { --c: var(--slate); }
+.is-x { --c: var(--amber); }
+.is-y { --c: var(--cyan); }
+
+/* ---------- Conmutador de modo en la cabecera ---------- */
+.mode-nav {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  margin-left: auto;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.2);
+}
+.mode-nav button {
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.82);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.mode-nav button:hover {
+  color: #fff;
+}
+.mode-nav button[aria-pressed='true'] {
+  background: #fff;
+  color: #111;
+}
+@media (max-width: 699px) {
+  /* Con dos filas, fija taparía demasiado contenido */
+  .site-header {
+    position: static;
+  }
+  .site-header__inner {
+    flex-wrap: wrap;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .mode-nav {
+    order: 3;
+    width: 100%;
+    margin: 0;
+  }
+  .mode-nav button {
+    flex: 1;
+  }
+}
+
+/* ---------- Cobertura por liga ---------- */
+.coverage > summary {
+  margin: 0;
+  cursor: pointer;
+}
+.coverage-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 10px 0 0;
+  font-size: 0.82rem;
+  color: var(--text-2);
+}
+.coverage__group {
+  margin: 14px 0 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.coverage__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.coverage__list small {
+  font-weight: 500;
+  opacity: 0.75;
+}
+.coverage__none {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-2);
+}
+
+/* ---------- Filtros ---------- */
+.an-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.an-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 12px;
+}
+.an-filters .field {
+  flex: 1 1 170px;
+  max-width: 250px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.an-hint {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-2);
+}
+.an-vs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 12px;
+}
+.an-vs > span {
+  padding-bottom: 14px;
+  color: var(--text-3);
+  font-weight: 700;
+}
+@media (max-width: 560px) {
+  .an-vs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .an-vs > span {
+    display: none;
+  }
+}
+
+/* Azulejo cuyo valor es un nombre, no una cifra */
+.stat-tile--name .stat-tile__value {
+  font-size: 1.15rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+/*
+ * Colores de camiseta: los blancos y los negros se confunden con el fondo, así que las marcas con color de
+ * equipo (clase tc, o is-a / is-b cuando hay un enfrentamiento) llevan un contorno fino y neutro.
+ */
+:root {
+  --ink-line: color-mix(in srgb, var(--text) 45%, transparent);
+}
+.chart .dot.tc,
+.team-colors .chart .dot.is-a,
+.team-colors .chart .dot.is-b {
+  stroke: var(--ink-line);
+  stroke-width: 1.25;
+}
+.rank__bar.tc,
+.team-colors .rank__bar.is-a,
+.team-colors .rank__bar.is-b,
+.team-colors .mirror__track i:not(.is-neg),
+.team-colors .swatch.is-a,
+.team-colors .swatch.is-b,
+.team-colors .tip .key.is-a,
+.team-colors .tip .key.is-b {
+  box-shadow: inset 0 0 0 1px var(--ink-line);
+}
+.team-colors .chart .line.is-a,
+.team-colors .chart .line.is-b,
+.team-colors .chart .area.is-a,
+.team-colors .chart .area.is-b,
+.team-colors .gauge .arc.is-a,
+.team-colors .gauge .arc.is-b {
+  filter: drop-shadow(0 0 0.6px var(--ink-line)) drop-shadow(0 0 0.6px var(--ink-line));
+}
+.team-colors .team-card.is-a,
+.team-colors .team-card.is-b {
+  border-top-width: 4px;
+}
+
+/* ---------- Gráficas ---------- */
+.chart {
+  min-width: 0;
+}
+.chart svg,
+.gauge svg {
+  display: block;
+  max-width: 100%;
+  touch-action: pan-y;
+}
+.chart text,
+.gauge text {
+  fill: var(--text-2);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.chart text.axis {
+  font-size: 12.5px;
+  font-weight: 600;
+  fill: var(--text);
+}
+.chart text.name {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--text);
+}
+.chart text.halo {
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 3px;
+  pointer-events: none;
+}
+.card .card .chart text.halo {
+  stroke: var(--surface-2);
+}
+.chart .grid {
+  fill: none;
+  stroke: var(--border);
+}
+.chart .base {
+  stroke: var(--border-strong);
+}
+.chart .mean {
+  stroke: var(--text-3);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+.chart .dot {
+  fill: var(--c);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+.card .card .chart .dot {
+  stroke: var(--surface-2);
+}
+.chart .ring-mark {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.5;
+  opacity: 0;
+  pointer-events: none;
+}
+.chart .cross {
+  stroke: var(--border-strong);
+  opacity: 0;
+}
+.chart .ring-mark.is-on,
+.chart .cross.is-on {
+  opacity: 1;
+}
+.chart .line {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.chart .area {
+  fill: color-mix(in srgb, var(--c) 13%, transparent);
+  stroke: var(--c);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.chart .col {
+  fill: var(--c);
+}
+.chart .hit {
+  fill: transparent;
+}
+.chart .radar {
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-bottom: 8px;
+  font-size: 0.82rem;
+  color: var(--text-2);
+}
+.swatch {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  margin-right: 6px;
+  vertical-align: -1px;
+  background: var(--c);
+}
+
+/* Ranking */
+.rank__row {
+  display: grid;
+  grid-template-columns: minmax(100px, 34%) minmax(0, 1fr) 52px;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 4px;
+  border-radius: 6px;
+  font-size: 0.86rem;
+}
+.rank__row:hover,
+.mirror__row:hover {
+  background: var(--surface-3);
+}
+.rank__name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.rank__name > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rank__name .shirt {
+  width: 20px;
+  height: 20px;
+}
+.rank__name small {
+  margin-left: 6px;
+  color: var(--text-3);
+}
+.rank__row b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.rank__track {
+  position: relative;
+  height: 12px;
+}
+.rank__bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 1px;
+  border-radius: 0 4px 4px 0;
+  background: var(--c);
+}
+.rank__bar.is-neg {
+  border-radius: 4px 0 0 4px;
+}
+.rank__mean {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  border-left: 1.5px dashed var(--text-3);
+}
+.rank__note {
+  margin: 8px 0 0 4px;
+}
+.rank__note .rank__mean {
+  position: static;
+  display: inline-block;
+  height: 12px;
+  margin-right: 8px;
+  vertical-align: -2px;
+}
+
+/* Barras espejo */
+.mirror__row {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr) minmax(100px, 170px) minmax(0, 1fr) 62px;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 4px;
+  border-radius: 6px;
+  font-size: 0.86rem;
+}
+.mirror__row b {
+  font-weight: 400;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+.mirror__row b.is-best {
+  font-weight: 700;
+  color: var(--text);
+}
+.mirror__row b:last-child {
+  text-align: right;
+}
+.mirror__label {
+  text-align: center;
+  line-height: 1.2;
+}
+.mirror__track {
+  position: relative;
+  height: 12px;
+}
+.mirror__track i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--c);
+}
+.mirror__track--a i {
+  right: 0;
+  border-radius: 4px 0 0 4px;
+}
+.mirror__track--b i {
+  left: 0;
+  border-radius: 0 4px 4px 0;
+}
+/* Valor negativo: barra hueca */
+.mirror__track i.is-neg {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--c);
+}
+@media (max-width: 560px) {
+  .mirror__row {
+    grid-template-columns: 50px minmax(0, 1fr) 92px minmax(0, 1fr) 50px;
+    gap: 6px;
+  }
+}
+
+/* Medidor */
+.gauges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 10px;
+}
+.gauge {
+  margin: 0;
+  flex: 0 1 220px;
+}
+.gauge figcaption {
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.gauge svg {
+  width: 100%;
+  overflow: visible;
+}
+.gauge .arc {
+  fill: none;
+  stroke: var(--track);
+  stroke-width: 18;
+}
+.gauge .arc.is-a,
+.gauge .arc.is-b {
+  stroke: var(--c);
+}
+.gauge .arc-mean {
+  stroke: var(--amber);
+  stroke-width: 2.5;
+}
+.gauge text.figure {
+  font-size: 25px;
+  font-weight: 700;
+  fill: var(--text);
+}
+
+/* ---------- Equipos y listas ---------- */
+.team-card {
+  border-top: 3px solid var(--c);
+}
+.team-card__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.team-card__name {
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+.team-card .stat-tiles {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.5fr);
+  gap: 6px;
+}
+.team-card .stat-tile {
+  padding: 8px;
+}
+.team-card .stat-tile__value {
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.form-run {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: var(--text-2);
+}
+.form-run i {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  font-style: normal;
+  font-weight: 700;
+  background: var(--surface-3);
+  color: var(--text);
+}
+.form-run i:first-of-type {
+  margin-left: 4px;
+}
+.form-run .is-g {
+  background: var(--primary);
+  color: #fff;
+}
+.form-run .is-p {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--border-strong);
+}
+.tops {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 22px;
+}
+.tops h4 {
+  margin: 6px 0 2px;
+  font-size: 0.85rem;
+}
+.tops ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.88rem;
+}
+.tops li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Tabla de la sección: ordenable y con primera columna fija */
+.table-wrap--tall {
+  max-height: 540px;
+  overflow: auto;
+}
+.table--data thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.table--data th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--surface);
+  white-space: nowrap;
+}
+.table--data thead th:first-child {
+  z-index: 2;
+}
+.table--data th small {
+  margin-left: 6px;
+  color: var(--text-3);
+}
+.table--data button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-weight: 600;
+  text-align: right;
+  min-width: 62px;
+  cursor: pointer;
+}
+.table--data button:hover {
+  color: var(--text);
+}
+.table--data [aria-sort] button {
+  color: var(--green-text);
+}
+.table--data [aria-sort='descending'] button::after {
+  content: ' ↓';
+}
+.table--data [aria-sort='ascending'] button::after {
+  content: ' ↑';
+}
+
+.tip {
+  position: fixed;
+  z-index: 50;
+  max-width: 290px;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-solid);
+  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.6);
+  font-size: 0.82rem;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--t-fast) var(--ease);
+}
+.tip.is-on {
+  opacity: 1;
+  visibility: visible;
+}
+.tip strong {
+  display: block;
+  margin-bottom: 3px;
+}
+.tip div {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+.tip span {
+  color: var(--text-2);
+}
+.tip .key {
+  width: 12px;
+  height: 3px;
+  border-radius: 2px;
+  align-self: center;
+  flex: none;
+  background: var(--c);
+}

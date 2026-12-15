@@ -1,0 +1,801 @@
+{
+  "leagueId": "eng-1",
+  "teams": [
+    {
+      "team": "Arsenal",
+      "formation": "4-3-3",
+      "summary": "Campeón vigente y líder, con un bloque muy asentado: ronda el 59,5 % de posesión y es el equipo que más corre respecto a su rival, con y sin balón. El balón parado fue su gran arma la temporada pasada (récord de goles de córner), aunque en las primeras siete jornadas de 2026-27 no había marcado de córner y ha variado el tipo de saque. Comete pocas faltas para su volumen de juego.",
+      "possession": 4,
+      "pressing": 4,
+      "directness": 2,
+      "setPieces": 5,
+      "aggression": 2,
+      "wingPlay": 4,
+      "homeNotes": "En casa promedia 2,0 goles a favor, 0,7 en contra y 6,7 córners por partido.",
+      "awayNotes": "Fuera baja mucho su producción: 1,1 goles y 3,9 córners por partido, aunque sigue concediendo poco (0,9).",
+      "coach": "Mikel Arteta",
+      "sources": [
+        {
+          "title": "How every Premier League club could line up in 2026/27",
+          "url": "https://www.premierleague.com/en/news/4688364/how-every-premier-league-club-could-line-up-in-202627",
+          "outlet": "Premier League",
+          "date": "2026-08-17"
+        },
+        {
+          "title": "Premier League: one stat for each team 2026-27",
+          "url": "https://theanalyst.com/articles/premier-league-one-stat-for-each-team-2026-27",
+          "outlet": "Opta Analyst",
+          "date": "2026-10-08"
+        },
+        {
+          "title": "Arsenal corner struggles: no goals in the Premier League title defence",
+          "url": "https://theanalyst.com/articles/arsenal-corner-struggles-no-goals-premier-league-title",
+          "outlet": "Opta Analyst",
+          "date": null
+        },
+        {
+          "title": "Premier League 2026-27 (E0.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Aston Villa",
+      "formation": "4-2-3-1",
+      "summary": "Emery mantiene su apuesta por salir jugando desde atrás y dominar el balón (72 % de posesión ante Sunderland), pero el equipo genera poco: tras cinco jornadas era último en xG, tiros y tiros a puerta. La prensa local le pide más flexibilidad táctica; perdió además al especialista de balón parado del cuerpo técnico. Sistema exacto de esta temporada sin confirmar en las fuentes consultadas.",
+      "possession": 4,
+      "pressing": 3,
+      "directness": 2,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 3,
+      "homeNotes": "En casa 1,4 goles a favor y 1,4 en contra, con 6,1 córners por partido; domina territorialmente pero le cuesta convertir.",
+      "awayNotes": "Fuera marca algo más (1,7) pero encaja 2,0 por partido y saca solo 3,3 córners.",
+      "coach": "Unai Emery",
+      "sources": [
+        {
+          "title": "Premier League: one stat for each team 2026-27",
+          "url": "https://theanalyst.com/articles/premier-league-one-stat-for-each-team-2026-27",
+          "outlet": "Opta Analyst",
+          "date": "2026-10-08"
+        },
+        {
+          "title": "Unai Emery and Aston Villa's tactical problems",
+          "url": "https://readastonvilla.com/2026/11/26/unai-emery-aston-villa-tactical-problems/",
+          "outlet": "Read Aston Villa",
+          "date": "2026-11-26"
+        },
+        {
+          "title": "How every Premier League club could line up in 2026/27",
+          "url": "https://www.premierleague.com/en/news/4688364/how-every-premier-league-club-could-line-up-in-202627",
+          "outlet": "Premier League",
+          "date": "2026-08-17"
+        },
+        {
+          "title": "Premier League 2026-27 (E0.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Bournemouth",
+      "formation": "4-2-3-1 / 4-4-2 rombo",
+      "summary": "Con Marco Rose conserva la identidad de Iraola: presión alta agresiva, transiciones rápidas y juego vertical, con los dos puntas bajando a recibir pases directos desde atrás. Tuvo un arranque irregular (muchos puntos perdidos tras ir ganando y bajón en segundas partes) antes de enlazar una racha de victorias. Equipo que comete bastantes faltas y ve muchas tarjetas.",
+      "possession": 3,
+      "pressing": 5,
+      "directness": 4,
+      "setPieces": 3,
+      "aggression": 4,
+      "wingPlay": 3,
+      "homeNotes": "En casa es sólido: 1,1 goles a favor, 0,8 en contra y 5,5 córners por partido.",
+      "awayNotes": "Fuera los partidos son más abiertos (1,8 a favor y 1,8 en contra) y sube su dureza: 15,5 faltas y 3,0 amarillas por partido.",
+      "coach": "Marco Rose",
+      "sources": [
+        {
+          "title": "Marco Rose to Bournemouth: why Andoni Iraola is a fan of his replacement",
+          "url": "https://www.skysports.com/football/news/12040/13534056/marco-rose-to-bournemouth-why-andoni-iraola-is-a-fan-of-his-replacement-who-plays-a-similar-style-of-football",
+          "outlet": "Sky Sports",
+          "date": null
+        },
+        {
+          "title": "Bournemouth's intensity shows Iraola's philosophy is alive under Marco Rose",
+          "url": "https://roundtable.io/sports/soccer/premier-league/afc-bournemouth/news/bournemouth-s-intensity-shows-iraola-s-philosophy-is-alive-under-marco-rose",
+          "outlet": "Roundtable",
+          "date": "2026-09-22"
+        },
+        {
+          "title": "Bournemouth: from relegation zone to club-record winning run, how Marco Rose turned the season around",
+          "url": "https://www.sportsmole.co.uk/football/bournemouth/feature/from-relegation-zone-to-club-record-winning-run-how-rose-turned-bournemouth-season-around_610276.html",
+          "outlet": "Sports Mole",
+          "date": null
+        },
+        {
+          "title": "Premier League 2026-27 (E0.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Brentford",
+      "formation": "4-3-3 / 5-3-2",
+      "summary": "Equipo de transiciones muy rápidas y balones largos hacia Igor Thiago, con los extremos atacando las prolongaciones; Andrews alterna línea de cuatro y de cinco según el rival. El balón parado, sobre todo los saques de banda largos de Kayode, es un recurso clave. Casi nunca va por detrás en el marcador.",
+      "possession": 2,
+      "pressing": 3,
+      "directness": 4,
+      "setPieces": 5,
+      "aggression": 3,
+      "wingPlay": 3,
+      "homeNotes": "Muy fuerte en casa: 2,0 goles a favor y solo 0,6 en contra por partido.",
+      "awayNotes": "Fuera sigue siendo competitivo (1,7 a favor, 1,3 en contra) pero comete más faltas (13,8 por partido).",
+      "coach": "Keith Andrews",
+      "sources": [
+        {
+          "title": "Analysis: Brentford and Keith Andrews' start to the Premier League season",
+          "url": "https://www.brentfordfc.com/en/news/analysis-brentford-keith-andrews-start-to-premier-league-season",
+          "outlet": "Brentford FC",
+          "date": null
+        },
+        {
+          "title": "Why Brentford's unbeaten start is about more than just their best football",
+          "url": "https://roundtable.io/sports/soccer/premier-league/brentford/opinion/why-brentford-s-unbeaten-start-is-about-more-than-their-just-best-football",
+          "outlet": "Roundtable",
+          "date": "2026-09-21"
+        },
+        {
+          "title": "Premier League: one stat for each team 2026-27",
+          "url": "https://theanalyst.com/articles/premier-league-one-stat-for-each-team-2026-27",
+          "outlet": "Opta Analyst",
+          "date": "2026-10-08"
+        },
+        {
+          "title": "Premier League 2026-27 (E0.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Brighton",
+      "formation": "4-2-3-1",
+      "summary": "El equipo que más presiona de la liga con Hürzeler: menor PPDA (7,4) y más recuperaciones altas tras cinco jornadas, además de superar el 60 % de posesión. Reparte mucho el gol y es difícil de jugarle. Comete bastantes faltas y ve tarjetas por encima de la media por su agresividad en la presión.",
+      "possession": 5,
+      "pressing": 5,
+      "directness": 2,
+      "setPieces": 3,
+      "aggression": 4,
+      "wingPlay": 3,
+      "homeNotes": "En casa es demoledor: 2,5 goles a favor y solo 0,3 en contra por partido, con 5,8 córners.",
+      "awayNotes": "Fuera mantiene buen nivel (1,4 a favor, 1,0 en contra) pero con menos córners (4,3).",
+      "coach": "Fabian Hürzeler",
+      "sources": [
+        {
+          "title": "Premier League: one stat for each team 2026-27",
+          "url": "https://theanalyst.com/articles/premier-league-one-stat-for-each-team-2026-27",
+          "outlet": "Opta Analyst",
+          "date": "2026-10-08"
+        },
+        {
+          "title": "Possession in the Premier League: stats",
+          "url": "https://theanalyst.com/articles/possession-premier-league-stats",
+          "outlet": "Opta Analyst",
+          "date": null
+        },
+        {
+          "title": "How every Premier League club could line up in 2026/27",
+          "url": "https://www.premierleague.com/en/news/4688364/how-every-premier-league-club-could-line-up-in-202627",
+          "outlet": "Premier League",
+          "date": "2026-08-17"
+        },
+        {
+          "title": "Premier League 2026-27 (E0.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Chelsea",
+      "formation": "3-4-3 / 3-4-2-1",
+      "summary": "Xabi Alonso ha montado una defensa de tres con carrileros muy ofensivos; el equipo es muy goleador pero concede bastante y deja espacios en las bandas. Su posesión media (47,1 %) es la más baja de su historia en la Premier y brilla al contraataque (récord de la temporada en contras ante Brighton). Comete pocas faltas.",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 4,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 4,
+      "homeNotes": "En casa marca mucho (2,4 por partido) pero encaja 1,6; saca 6,1 córners por partido.",
+      "awayNotes": "Fuera rinde peor: 1,3 goles a favor, 1,8 en contra y más tarjetas (3,0 por partido).",
+      "coach": "Xabi Alonso",
+      "sources": [
+        {
+          "title": "More comebacks and quicker restarts: five trends from 2026/27 so far",
+          "url": "https://www.premierleague.com/en/news/4729254/more-comebacks-and-quicker-restarts-five-trends-from-202627-so-far",
+          "outlet": "Premier League / Opta",
+          "date": "2026-10-03"
+        },
+        {
+          "title": "The Premier League after week 5: a data-driven tactical audit (Pt I)",
+          "url": "https://www.vavel.com/en-us/soccer/2026/09/26/1272794-the-premier-league-after-week-5-a-data-driven-tactical-audit-pt-i.html",
+          "outlet": "VAVEL",
+          "date": "2026-09-29"
+        },
+        {
+          "title": "Premier League: one stat for each team 2026-27",
+          "url": "https://theanalyst.com/articles/premier-league-one-stat-for-each-team-2026-27",
+          "outlet": "Opta Analyst",
+          "date": "2026-10-08"
+        },
+        {
+          "title": "Premier League 2026-27 (E0.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Coventry",
+      "formation": "4-2-3-1 / 3-4-2-1",
+      "summary": "Recién ascendido con Lampard, que alterna línea de cuatro y de cinco según el rival. Su arma histórica son los centros y el balón parado (muy goleador así en Championship), pero en la Premier ha reducido mucho su creación y sufre defendiendo jugadas a balón parado y transiciones. Es el equipo que menos tarjetas ve de la liga.",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 4,
+      "aggression": 1,
+      "wingPlay": 3,
+      "homeNotes": "En casa compite bien (1,7 goles a favor, 1,6 en contra por partido).",
+      "awayNotes": "Fuera es de los peores: 0,6 goles a favor, 2,3 en contra y solo 3,3 córners por partido.",
+      "coach": "Frank Lampard",
+      "sources": [
+        {
+          "title": "Tactical analysis: what has gone wrong at Coventry City and how Frank Lampard can fix things",
+          "url": "https://www.squawka.com/en/features/tactical-analysis-what-has-gone-wrong-coventry-city-how-frank-lampard-can-fix-things-2026/",
+          "outlet": "Squawka",
+          "date": null
+        },
+        {
+          "title": "Lampard looking for momentum against Forest",
+          "url": "https://www.vavel.com/en/football/2026/09/17/premier-league/1271873-lampard-looking-for-momentum-against-forest.html",
+          "outlet": "VAVEL",
+          "date": "2026-09-17"
+        },
+        {
+          "title": "How every Premier League club could line up in 2026/27",
+          "url": "https://www.premierleague.com/en/news/4688364/how-every-premier-league-club-could-line-up-in-202627",
+          "outlet": "Premier League",
+          "date": "2026-08-17"
+        },
+        {
+          "title": "Premier League 2026-27 (E0.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Crystal Palace",
+      "formation": "3-4-2-1 (en transición)",
+      "summary": "Colista y en plena transición: Thomas Frank sustituyó a Pierre Sage el 16 de noviembre y su prioridad declarada es estabilizar la defensa, muy expuesta entre centrales. Sage había mantenido el 3-4-2-1 de Glasner; Frank ha usado en su carrera 4-3-3, 3-5-2 y 4-2-3-1, así que el sistema definitivo está por ver. Pocos datos aún sobre su versión del equipo.",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 2,
+      "wingPlay": 2,
+      "homeNotes": "En casa encaja muchísimo: 2,7 goles en contra por partido (1,5 a favor).",
+      "awayNotes": "Fuera genera muy poco (2,0 córners y 1,1 goles por partido) y concede 2,4.",
+      "coach": "Thomas Frank",
+      "sources": [
+        {
+          "title": "Thomas Frank appointed Crystal Palace manager",
+          "url": "https://www.cpfc.co.uk/news/first-team/thomas-frank-appointed-crystal-palace-manager/",
+          "outlet": "Crystal Palace FC",
+          "date": "2026-11-16"
+        },
+        {
+          "title": "Attacking football, defensive organisation: how might Frank set up at Palace?",
+          "url": "https://www.cpfc.co.uk/news/first-team/attacking-football-defensive-organisation-how-might-frank-set-up-at-palace/",
+          "outlet": "Crystal Palace FC",
+          "date": "2026-11-18"
+        },
+        {
+          "title": "Crystal Palace fires Pierre Sage",
+          "url": "https://www.nbcsportsbayarea.com/soccer/crystal-palace-fires-pierre-sage-premier-league/1979594/",
+          "outlet": "NBC Sports",
+          "date": "2026-11-12"
+        },
+        {
+          "title": "Premier League 2026-27 (E0.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Everton",
+      "formation": "4-2-3-1",
+      "summary": "Moyes presiona más arriba de lo habitual: tras cinco jornadas lideraba presiones en campo rival y recuperaciones altas que acaban en tiro. Sigue siendo un equipo sólido sin balón y de juego bastante directo, que necesita más amenaza ofensiva. Es el equipo que menos faltas comete de la liga.",
+      "possession": 2,
+      "pressing": 4,
+      "directness": 4,
+      "setPieces": 3,
+      "aggression": 2,
+      "wingPlay": 3,
+      "homeNotes": "En casa 1,6 goles a favor y 1,1 en contra por partido.",
+      "awayNotes": "Fuera le cuesta marcar (0,7 por partido) aunque mantiene 5,1 córners; la temporada pasada fue de las mejores defensas a domicilio.",
+      "coach": "David Moyes",
+      "sources": [
+        {
+          "title": "Premier League: one stat for each team 2026-27",
+          "url": "https://theanalyst.com/articles/premier-league-one-stat-for-each-team-2026-27",
+          "outlet": "Opta Analyst",
+          "date": "2026-10-08"
+        },
+        {
+          "title": "How every Premier League club could line up in 2026/27",
+          "url": "https://www.premierleague.com/en/news/4688364/how-every-premier-league-club-could-line-up-in-202627",
+          "outlet": "Premier League",
+          "date": "2026-08-17"
+        },
+        {
+          "title": "Premier League 2026-27 (E0.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Fulham",
+      "formation": "4-2-3-1",
+      "summary": "Arbeloa apuesta por la amplitud: busca superioridades 2v1 y 3v2 en banda con laterales que doblan constantemente, sobre todo por la izquierda, para alimentar a Gonzalo García. Defensivamente es frágil: tras cinco jornadas era el que más ocasiones claras concedía. Datos de presión y balón parado sin información reciente fiable.",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 5,
+      "homeNotes": "En casa concede más de lo que marca (1,3 a favor, 1,7 en contra) con 5,3 córners por partido.",
+      "awayNotes": "Fuera es más cerrado (1,0 en contra) pero marca poco (0,9) y ve más tarjetas (2,4).",
+      "coach": "Álvaro Arbeloa",
+      "sources": [
+        {
+          "title": "How every Premier League club could line up in 2026/27",
+          "url": "https://www.premierleague.com/en/news/4688364/how-every-premier-league-club-could-line-up-in-202627",
+          "outlet": "Premier League",
+          "date": "2026-08-17"
+        },
+        {
+          "title": "Premier League: one stat for each team 2026-27",
+          "url": "https://theanalyst.com/articles/premier-league-one-stat-for-each-team-2026-27",
+          "outlet": "Opta Analyst",
+          "date": "2026-10-08"
+        },
+        {
+          "title": "Premier League 2026-27 (E0.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Hull",
+      "formation": "Sin confirmar (bloque y contraataque)",
+      "summary": "Recién ascendido y el equipo más directo de la liga con Jakirović: casi no construye desde atrás y ataca rápido por las bandas buscando centros a McBurnie. Se siente cómodo cediendo el balón y saliendo a la contra, como en su victoria 2-3 en Selhurst Park. Ve muchas tarjetas.",
+      "possession": 2,
+      "pressing": 2,
+      "directness": 5,
+      "setPieces": 3,
+      "aggression": 4,
+      "wingPlay": 3,
+      "homeNotes": "En casa 1,4 goles a favor y 0,9 en contra por partido.",
+      "awayNotes": "Fuera mantiene el rendimiento (1,3 a favor, 1,1 en contra) pero se dispara en tarjetas (3,4 por partido).",
+      "coach": "Sergej Jakirović",
+      "sources": [
+        {
+          "title": "Premier League: one stat for each team 2026-27",
+          "url": "https://theanalyst.com/articles/premier-league-one-stat-for-each-team-2026-27",
+          "outlet": "Opta Analyst",
+          "date": "2026-10-08"
+        },
+        {
+          "title": "Crystal Palace 2 Hull City 3: Jakirovic very happy as not even a late lull can stop Tigers",
+          "url": "https://www.yorkshirepost.co.uk/sport/football/crystal-palace-2-hull-city-3-jakirovic-very-happy-as-not-even-a-late-lull-can-stop-tigers-9381140",
+          "outlet": "Yorkshire Post",
+          "date": null
+        },
+        {
+          "title": "How every Premier League club could line up in 2026/27",
+          "url": "https://www.premierleague.com/en/news/4688364/how-every-premier-league-club-could-line-up-in-202627",
+          "outlet": "Premier League",
+          "date": "2026-08-17"
+        },
+        {
+          "title": "Premier League 2026-27 (E0.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Ipswich",
+      "formation": "4-2-3-1 / 5-4-1",
+      "summary": "O'Neil es pragmático: doble pivote defensivo y bloque bajo, incluso 5-4-1, ante rivales superiores. Destaca por su amenaza en los minutos finales (varios goles decisivos en el 90). Información táctica reciente escasa más allá de la previa de temporada.",
+      "possession": 2,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 2,
+      "homeNotes": "La previa apuntaba a más presión y fluidez en casa; los datos muestran 1,3 goles a favor, 1,5 en contra y solo 2,5 córners por partido.",
+      "awayNotes": "Fuera repliega más pero encaja 2,4 goles por partido y comete más faltas (13,8).",
+      "coach": "Gary O'Neil",
+      "sources": [
+        {
+          "title": "How every Premier League club could line up in 2026/27",
+          "url": "https://www.premierleague.com/en/news/4688364/how-every-premier-league-club-could-line-up-in-202627",
+          "outlet": "Premier League",
+          "date": "2026-08-17"
+        },
+        {
+          "title": "Premier League: one stat for each team 2026-27",
+          "url": "https://theanalyst.com/articles/premier-league-one-stat-for-each-team-2026-27",
+          "outlet": "Opta Analyst",
+          "date": "2026-10-08"
+        },
+        {
+          "title": "Premier League 2026-27 (E0.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Leeds",
+      "formation": "3-4-2-1",
+      "summary": "Equipo físico con calidad técnica en la mediapunta (Harry Wilson como uno de los dos 10). El balón parado es su gran recurso con Farke: tras cinco jornadas lideraba la liga en porcentaje de tiros y xG generados a balón parado. Comete bastantes faltas pero ve pocas tarjetas.",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 5,
+      "aggression": 3,
+      "wingPlay": 3,
+      "homeNotes": "Muy fiable en casa: 1,7 goles a favor y 0,6 en contra por partido (incluido un 4-1 al Newcastle).",
+      "awayNotes": "Fuera marca menos (1,0) y su número de faltas sube a 15,4 por partido.",
+      "coach": "Daniel Farke",
+      "sources": [
+        {
+          "title": "Premier League: one stat for each team 2026-27",
+          "url": "https://theanalyst.com/articles/premier-league-one-stat-for-each-team-2026-27",
+          "outlet": "Opta Analyst",
+          "date": "2026-10-08"
+        },
+        {
+          "title": "How every Premier League club could line up in 2026/27",
+          "url": "https://www.premierleague.com/en/news/4688364/how-every-premier-league-club-could-line-up-in-202627",
+          "outlet": "Premier League",
+          "date": "2026-08-17"
+        },
+        {
+          "title": "More comebacks and quicker restarts: five trends from 2026/27 so far",
+          "url": "https://www.premierleague.com/en/news/4729254/more-comebacks-and-quicker-restarts-five-trends-from-202627-so-far",
+          "outlet": "Premier League / Opta",
+          "date": "2026-10-03"
+        },
+        {
+          "title": "Premier League 2026-27 (E0.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Liverpool",
+      "formation": "4-2-3-1",
+      "summary": "Iraola ha traído presión, energía y contraataque, con menos obsesión por la posesión: es el equipo que menos distancia recorre pero el que más sprints acumula. Genera mucho volumen de tiro y córners. Comete bastantes faltas y ve tarjetas por encima de la media.",
+      "possession": 3,
+      "pressing": 4,
+      "directness": 4,
+      "setPieces": 3,
+      "aggression": 4,
+      "wingPlay": 4,
+      "homeNotes": "En casa saca 7,0 córners por partido, con 1,4 goles a favor y 1,0 en contra.",
+      "awayNotes": "Fuera es algo más goleador (1,6) y ve más tarjetas (3,0 por partido).",
+      "coach": "Andoni Iraola",
+      "sources": [
+        {
+          "title": "Premier League: one stat for each team 2026-27",
+          "url": "https://theanalyst.com/articles/premier-league-one-stat-for-each-team-2026-27",
+          "outlet": "Opta Analyst",
+          "date": "2026-10-08"
+        },
+        {
+          "title": "How every Premier League club could line up in 2026/27",
+          "url": "https://www.premierleague.com/en/news/4688364/how-every-premier-league-club-could-line-up-in-202627",
+          "outlet": "Premier League",
+          "date": "2026-08-17"
+        },
+        {
+          "title": "Premier League 2026-27 (E0.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Man City",
+      "formation": "4-2-3-1 (3-2-2-3 con balón)",
+      "summary": "Maresca necesita mucho balón: dibuja un 4-2-3-1 que en salida se convierte en 3-2-2-3 con un lateral metido por dentro, buscando superioridades interiores para Doku, Semenyo y Haaland. Arrancó con cinco victorias y la mejor eficacia de cara a puerta de la liga. Equipo limpio, de pocas tarjetas.",
+      "possession": 5,
+      "pressing": 4,
+      "directness": 1,
+      "setPieces": 3,
+      "aggression": 2,
+      "wingPlay": 3,
+      "homeNotes": "En casa 2,0 goles a favor y 1,1 en contra, con apenas 0,6 amarillas por partido.",
+      "awayNotes": "Fuera casi igual de productivo (1,9 goles) pero con más faltas y tarjetas (2,4 amarillas).",
+      "coach": "Enzo Maresca",
+      "sources": [
+        {
+          "title": "How every Premier League club could line up in 2026/27",
+          "url": "https://www.premierleague.com/en/news/4688364/how-every-premier-league-club-could-line-up-in-202627",
+          "outlet": "Premier League",
+          "date": "2026-08-17"
+        },
+        {
+          "title": "Premier League: one stat for each team 2026-27",
+          "url": "https://theanalyst.com/articles/premier-league-one-stat-for-each-team-2026-27",
+          "outlet": "Opta Analyst",
+          "date": "2026-10-08"
+        },
+        {
+          "title": "The Premier League after week 5: a data-driven tactical audit (Pt I)",
+          "url": "https://www.vavel.com/en-us/soccer/2026/09/26/1272794-the-premier-league-after-week-5-a-data-driven-tactical-audit-pt-i.html",
+          "outlet": "VAVEL",
+          "date": "2026-09-29"
+        },
+        {
+          "title": "Premier League 2026-27 (E0.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Man United",
+      "formation": "4-2-3-1",
+      "summary": "Pochettino llegó a mediados de noviembre tras la destitución de Carrick con el equipo en descenso. Con Carrick dominaba territorialmente (más toques en área rival y el que más tira de la liga) pero era frágil atrás; se espera continuidad del 4-2-3-1 y un estilo más intenso, aunque aún hay pocos datos de su etapa.",
+      "possession": 4,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 4,
+      "homeNotes": "En casa marca (1,9 por partido) pero encaja 2,3; saca 5,7 córners por partido.",
+      "awayNotes": "Fuera apenas marca (0,7 goles por partido) y concede 2,0, aunque mantiene 5,7 córners.",
+      "coach": "Mauricio Pochettino",
+      "sources": [
+        {
+          "title": "Mauricio Pochettino announced as new Manchester United manager",
+          "url": "https://www.aljazeera.com/sports/2026/11/13/manchester-united-new-manager-mauricio-pochettino-usa-soccer",
+          "outlet": "Al Jazeera",
+          "date": "2026-11-13"
+        },
+        {
+          "title": "How would Manchester United play under Mauricio Pochettino?",
+          "url": "https://www.fourfourtwo.com/news/how-would-manchester-united-play-under-mauricio-pochettino",
+          "outlet": "FourFourTwo",
+          "date": null
+        },
+        {
+          "title": "Premier League: one stat for each team 2026-27",
+          "url": "https://theanalyst.com/articles/premier-league-one-stat-for-each-team-2026-27",
+          "outlet": "Opta Analyst",
+          "date": "2026-10-08"
+        },
+        {
+          "title": "Premier League 2026-27 (E0.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Newcastle",
+      "formation": "4-2-3-1 / 4-3-3",
+      "summary": "Jaissle propone fútbol de alta intensidad: presión alta y estrecha para forzar errores en la salida rival y transiciones muy rápidas, con el once más joven de la liga. El centro del campo, renovado tras muchas salidas, es su punto débil. Es el equipo que más tarjetas ve de la Premier.",
+      "possession": 3,
+      "pressing": 5,
+      "directness": 4,
+      "setPieces": 3,
+      "aggression": 5,
+      "wingPlay": 3,
+      "homeNotes": "En casa 1,3 goles a favor y 1,4 en contra, con 14,3 faltas y 3,4 amarillas por partido.",
+      "awayNotes": "Fuera rinde de forma parecida (1,3 a favor, 1,5 en contra) y sigue con muchas tarjetas (2,8).",
+      "coach": "Matthias Jaissle",
+      "sources": [
+        {
+          "title": "Matthias Jaissle's style of play",
+          "url": "https://www.newcastleunited.com/en/news/matthias-jaissles-style-of-play",
+          "outlet": "Newcastle United",
+          "date": null
+        },
+        {
+          "title": "Matthias Jaissle is stuck in a dangerous tactical limbo",
+          "url": "https://www.fourfourtwo.com/person/coaches-managers/matthias-jaissle-is-stuck-in-a-dangerous-tactical-limbo-and-newcastle-united-are-in-for-an-extremely-bumpy-ride",
+          "outlet": "FourFourTwo",
+          "date": null
+        },
+        {
+          "title": "Premier League: one stat for each team 2026-27",
+          "url": "https://theanalyst.com/articles/premier-league-one-stat-for-each-team-2026-27",
+          "outlet": "Opta Analyst",
+          "date": "2026-10-08"
+        },
+        {
+          "title": "Premier League 2026-27 (E0.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Nott'm Forest",
+      "formation": "3-4-2-1",
+      "summary": "Glasner implanta su 3-4-2-1 con carrileros que dan amplitud y Gibbs-White por dentro, y una presión de marcajes individuales. Tira bastante pero le cuesta convertir; comete muchas faltas. Por tercera temporada seguida rinde mejor lejos de casa que en su estadio.",
+      "possession": 3,
+      "pressing": 4,
+      "directness": 4,
+      "setPieces": 3,
+      "aggression": 4,
+      "wingPlay": 3,
+      "homeNotes": "En casa partidos cerrados: 0,9 goles a favor y 0,9 en contra por partido, con 14,3 faltas.",
+      "awayNotes": "Fuera marca algo más (1,0) pero encaja 1,7 y ve más tarjetas (2,4 por partido).",
+      "coach": "Oliver Glasner",
+      "sources": [
+        {
+          "title": "How every Premier League club could line up in 2026/27",
+          "url": "https://www.premierleague.com/en/news/4688364/how-every-premier-league-club-could-line-up-in-202627",
+          "outlet": "Premier League",
+          "date": "2026-08-17"
+        },
+        {
+          "title": "Premier League: one stat for each team 2026-27",
+          "url": "https://theanalyst.com/articles/premier-league-one-stat-for-each-team-2026-27",
+          "outlet": "Opta Analyst",
+          "date": "2026-10-08"
+        },
+        {
+          "title": "The key tactical tweak Roberto De Zerbi made in Nottingham Forest draw",
+          "url": "https://www.livescore.com/en/news/football/premier-league/the-key-tactical-tweak-roberto-de-zerbi-made-in-nottingham-forest-draw-hotspur-hq/",
+          "outlet": "LiveScore / Hotspur HQ",
+          "date": null
+        },
+        {
+          "title": "Premier League 2026-27 (E0.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Sunderland",
+      "formation": "4-2-3-1 (variable)",
+      "summary": "Con Le Bris es un bloque trabajador y compacto que cede el balón y busca robar empujando al rival a banda; fue muy sólido atrás la pasada temporada. Le falta pegada y ha cometido varios errores que acabaron en gol. Sistema variable según rival; datos tácticos específicos de 2026-27 escasos.",
+      "possession": 2,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 2,
+      "homeNotes": "En casa apenas marca: 0,3 goles por partido (1,0 en contra) y 3,5 córners.",
+      "awayNotes": "Fuera marca algo más (1,0) pero encaja 1,9; capaz de resistir con poco balón (0-0 en Villa Park con 28 % de posesión).",
+      "coach": "Régis Le Bris",
+      "sources": [
+        {
+          "title": "How every Premier League club could line up in 2026/27",
+          "url": "https://www.premierleague.com/en/news/4688364/how-every-premier-league-club-could-line-up-in-202627",
+          "outlet": "Premier League",
+          "date": "2026-08-17"
+        },
+        {
+          "title": "Premier League: one stat for each team 2026-27",
+          "url": "https://theanalyst.com/articles/premier-league-one-stat-for-each-team-2026-27",
+          "outlet": "Opta Analyst",
+          "date": "2026-10-08"
+        },
+        {
+          "title": "Emery and Kamara after Aston Villa's draw with Sunderland",
+          "url": "https://readastonvilla.com/2026/11/24/emery-kamara-aston-villa-sunderland-draw/",
+          "outlet": "Read Aston Villa",
+          "date": "2026-11-24"
+        },
+        {
+          "title": "Premier League 2026-27 (E0.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Tottenham",
+      "formation": "4-2-3-1",
+      "summary": "De Zerbi busca atraer la presión con salida desde el portero y centrales abiertos, con más del 60 % de posesión, aunque recurre al balón largo cuando el rival presiona al hombre. Tras el peor arranque de su historia en la Premier, el equipo ha ido mejorando. Es el que más córners saca de la liga y comete bastantes faltas.",
+      "possession": 5,
+      "pressing": 4,
+      "directness": 2,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 4,
+      "homeNotes": "En casa saca 8,0 córners por partido, con 1,4 goles a favor y 1,0 en contra.",
+      "awayNotes": "Fuera partidos de pocos goles (0,8 a favor y 0,8 en contra) y más faltas (14,5).",
+      "coach": "Roberto De Zerbi",
+      "sources": [
+        {
+          "title": "Roberto De Zerbi Tottenham: style of play, tactics and stats",
+          "url": "https://theanalyst.com/articles/roberto-de-zerbi-tottenham-style-of-play-tactics-stats",
+          "outlet": "Opta Analyst",
+          "date": null
+        },
+        {
+          "title": "Spurs are surging as De Zerbi-ball finally takes full effect",
+          "url": "https://www.sportinglife.com/football/news/spurs-are-surging-as-de-zerbi-ball-finally-takes-full-effect/235775",
+          "outlet": "Sporting Life",
+          "date": null
+        },
+        {
+          "title": "Premier League: one stat for each team 2026-27",
+          "url": "https://theanalyst.com/articles/premier-league-one-stat-for-each-team-2026-27",
+          "outlet": "Opta Analyst",
+          "date": "2026-10-08"
+        },
+        {
+          "title": "Premier League 2026-27 (E0.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    }
+  ]
+}

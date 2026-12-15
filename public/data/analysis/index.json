@@ -1,0 +1,128 @@
+[
+  {
+    "leagueId": "esp-1",
+    "level": "completo",
+    "season": "2026-27",
+    "until": "2026-12-14",
+    "updatedAt": "2026-12-15T16:20:08.753Z"
+  },
+  {
+    "leagueId": "esp-2",
+    "level": "parcial",
+    "season": "2026-27",
+    "until": "2026-12-14",
+    "updatedAt": "2026-12-15T16:20:37.365Z"
+  },
+  {
+    "leagueId": "eng-1",
+    "level": "completo",
+    "season": "2026-27",
+    "until": "2026-12-14",
+    "updatedAt": "2026-12-15T16:20:59.043Z"
+  },
+  {
+    "leagueId": "eng-2",
+    "level": "completo",
+    "season": "2026-27",
+    "until": "2026-12-13",
+    "updatedAt": "2026-12-15T16:21:27.876Z"
+  },
+  {
+    "leagueId": "eng-3",
+    "level": "parcial",
+    "season": "2026-27",
+    "until": "2026-12-12",
+    "updatedAt": "2026-12-15T16:21:55.692Z"
+  },
+  {
+    "leagueId": "eng-4",
+    "level": "parcial",
+    "season": "2026-27",
+    "until": "2026-12-12",
+    "updatedAt": "2026-12-15T16:22:24.474Z"
+  },
+  {
+    "leagueId": "ita-1",
+    "level": "completo",
+    "season": "2026-27",
+    "until": "2026-12-14",
+    "updatedAt": "2026-12-15T16:22:50.817Z"
+  },
+  {
+    "leagueId": "ita-2",
+    "level": "parcial",
+    "season": "2026-27",
+    "until": "2026-12-13",
+    "updatedAt": "2026-12-15T16:23:16.272Z"
+  },
+  {
+    "leagueId": "ger-1",
+    "level": "completo",
+    "season": "2026-27",
+    "until": "2026-12-13",
+    "updatedAt": "2026-12-15T16:23:35.481Z"
+  },
+  {
+    "leagueId": "ger-2",
+    "level": "parcial",
+    "season": "2026-27",
+    "until": "2026-12-13",
+    "updatedAt": "2026-12-15T16:23:56.791Z"
+  },
+  {
+    "leagueId": "fra-1",
+    "level": "completo",
+    "season": "2026-27",
+    "until": "2026-12-13",
+    "updatedAt": "2026-12-15T16:24:19.052Z"
+  },
+  {
+    "leagueId": "fra-2",
+    "level": "parcial",
+    "season": "2026-27",
+    "until": "2026-12-14",
+    "updatedAt": "2026-12-15T16:24:42.146Z"
+  },
+  {
+    "leagueId": "ned-1",
+    "level": "completo",
+    "season": "2026-27",
+    "until": "2026-12-13",
+    "updatedAt": "2026-12-15T16:25:03.144Z"
+  },
+  {
+    "leagueId": "por-1",
+    "level": "completo",
+    "season": "2026-27",
+    "until": "2026-12-14",
+    "updatedAt": "2026-12-15T16:25:24.165Z"
+  },
+  {
+    "leagueId": "bel-1",
+    "level": "parcial",
+    "season": "2026-27",
+    "until": "2026-12-13",
+    "updatedAt": "2026-12-15T16:25:47.508Z"
+  },
+  {
+    "leagueId": "sco-1",
+    "level": "parcial",
+    "season": "2026-27",
+    "until": "2026-12-13",
+    "updatedAt": "2026-12-15T16:26:04.189Z"
+  },
+  {
+    "leagueId": "tur-1",
+    "level": "parcial",
+    "season": "2026-27",
+    "until": "2026-12-14",
+    "updatedAt": "2026-12-15T16:26:27.346Z"
+  },
+  {
+    "leagueId": "gre-1",
+    "level": "parcial",
+    "season": "2026-27",
+    "until": "2026-12-14",
+    "updatedAt": "2026-12-15T16:26:47.054Z"
+  }
+]

@@ -1,0 +1,51 @@
+# Actualiza public/data cada lunes y sube el cambio; Netlify republica solo al detectar el commit.
+name: Actualizar datos
+
+on:
+  schedule:
+    - cron: '0 7 * * 1' # lunes 07:00 UTC
+  workflow_dispatch: # botón "Run workflow" para lanzarlo a mano
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-datos
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Conserva lo descargado de las APIs entre semanas
+      - uses: actions/cache@v4
+        with:
+          path: data/cache
+          key: datos-cache-${{ github.run_id }}
+          restore-keys: datos-cache-
+      - name: Contar ligas antes
+        run: echo "ANTES=$(ls public/data/leagues | wc -l)" >> "$GITHUB_ENV"
+      - run: npm run ingest
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          FOOTYSTATS_API_KEY: ${{ secrets.FOOTYSTATS_API_KEY }}
+          FOOTYSTATS_LEAGUES: ${{ vars.FOOTYSTATS_LEAGUES }}
+      - name: No publicar si faltan ligas
+        run: |
+          DESPUES=$(ls public/data/leagues | wc -l)
+          echo "Ligas: $ANTES -> $DESPUES"
+          test "$DESPUES" -ge "$ANTES"
+      - run: npm test
+      - run: npm run build
+      - name: Subir datos nuevos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data
+          git diff --cached --quiet || git commit -m "Actualizar datos semanales"
+          git push

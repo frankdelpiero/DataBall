@@ -1,0 +1,629 @@
+{
+  "leagueId": "ger-1",
+  "teams": [
+    {
+      "team": "Bayern Munich",
+      "formation": "4-2-3-1",
+      "summary": "Equipo de posesión dominante (históricamente 60-75 %) con presión alta y agresiva tras pérdida y defensa con muchos duelos individuales. Es el que más tira (≈22 por partido) y más córners saca de la liga (≈7,8). Desde noviembre pierde a Kane por lesión durante meses, lo que puede restar remate en el área.",
+      "possession": 5,
+      "pressing": 5,
+      "directness": 2,
+      "setPieces": 3,
+      "aggression": 1,
+      "wingPlay": 5,
+      "homeNotes": "En casa arrolla: ≈3,7 goles por partido y unos 7,7 córners a favor.",
+      "awayNotes": "Fuera mantiene el volumen de córners (≈7,8) pero su producción goleadora cae a ≈1,5 por partido.",
+      "coach": "Vincent Kompany",
+      "sources": [
+        {
+          "title": "Vincent Kompany: \"Quiero un equipo con la fuerza de un huracán\"",
+          "url": "https://fcbayern.com/es/noticias/2025/11/vincent-kompany-entrevista-revista-51-quiero-un-equipo-con-la-fuerza-de-un-huracan",
+          "outlet": "FC Bayern",
+          "date": "2025-11-01"
+        },
+        {
+          "title": "Análisis del partido FC Bayern - 1. FC Köln",
+          "url": "https://fcbayern.com/es/noticias/2026/11/analisis-partido-bundesliga-fc-bayern-1-fc-koeln",
+          "outlet": "FC Bayern",
+          "date": "2026-11-20"
+        },
+        {
+          "title": "Bundesliga 2026-27: resultados y estadísticas (D1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/D1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Dortmund",
+      "formation": "3-4-2-1",
+      "summary": "Bloque pragmático con línea de tres centrales, muy sólido atrás (≈0,75 goles encajados por partido) y ataque directo y vertical. La prensa alemana critica su estilo poco vistoso y que suele desperdiciar las primeras partes. Ahora mismo es líder.",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 4,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 3,
+      "homeNotes": "En casa es más ofensivo: ≈1,8 goles y ≈6,7 córners por partido.",
+      "awayNotes": "Fuera es mucho más conservador: ≈3,8 córners a favor y menos llegada (≈1,3 goles).",
+      "coach": "Niko Kovač",
+      "sources": [
+        {
+          "title": "Borussia Dortmund weiter oben auf: Warum der BVB von Niko Kovac so erfolgreich ist",
+          "url": "https://ran.joyn.de/sports/fussball/bundesliga/borussia-dortmund-weiter-oben-auf-warum-der-bvb-von-niko-kovac-so-erfolgreich-ist-und-vielleicht-bald-nicht-mehr-74258",
+          "outlet": "ran.de",
+          "date": null
+        },
+        {
+          "title": "Bellingham, Nmecha, Veerman: Das neue Power-Dreieck im BVB-Zentrum",
+          "url": "https://www.bundesliga.com/de/bundesliga/news/video-borussia-dortmund-bvb-bellingham-nmecha-veerman-analyse-taktik-39978",
+          "outlet": "bundesliga.com",
+          "date": null
+        },
+        {
+          "title": "Bundesliga 2026-27: resultados y estadísticas (D1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/D1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Leverkusen",
+      "formation": "3-4-2-1",
+      "summary": "El nuevo técnico español quiere un equipo proactivo, de posesión y presión intensa, con contrapresión y sistema flexible (línea de tres asimétrica o de cuatro). Mucho volumen ofensivo: ≈20 tiros y ≈7,7 córners por partido, de los más altos de la liga.",
+      "possession": 4,
+      "pressing": 4,
+      "directness": 2,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 5,
+      "homeNotes": "En casa es una máquina de córners (≈9,7 por partido, máximo de la liga) y marca ≈2,8 goles.",
+      "awayNotes": "Fuera baja a ≈5,7 córners, aunque sigue marcando unos 2 goles por partido; debutó perdiendo en Elversberg.",
+      "coach": "Carles Martínez Novell",
+      "sources": [
+        {
+          "title": "Nach Sieg gegen Union: Martínez erklärt Flügel-Plan",
+          "url": "https://www.ligainsider.de/bayer-04-leverkusen/4/nach-sieg-gegen-union-martinez-erklaert-fluegel-plan-417714/",
+          "outlet": "LigaInsider",
+          "date": null
+        },
+        {
+          "title": "How will the Bundesliga's new coaches fare in 2026/27?",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/new-head-coaches-2026-2027-eintracht-frankfurt-rb-leipzig-38611",
+          "outlet": "bundesliga.com",
+          "date": "2026-08-13"
+        },
+        {
+          "title": "Bundesliga 2026-27: resultados y estadísticas (D1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/D1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Freiburg",
+      "formation": "4-2-3-1 (sin confirmar)",
+      "summary": "Equipo colectivo, compacto y con buena presión, cuya gran arma es el balón parado: cerca del 40 % de sus goles llegan a balón parado y uno de cada tres córners acaba en tiro. Pocos córners a favor en volumen (≈4,4) pero muy bien aprovechados.",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 5,
+      "aggression": 3,
+      "wingPlay": 3,
+      "homeNotes": "Muy fuerte en casa: en sus primeros partidos como local abrió el marcador tras córner; ≈2,4 goles por partido.",
+      "awayNotes": "Fuera produce menos (≈1,4 goles y ≈3,4 córners) y se apoya más en la solidez.",
+      "coach": "Julian Schuster",
+      "sources": [
+        {
+          "title": "Heimstärke, Standards, Selbstvertrauen: der SC Freiburg im Gegnercheck",
+          "url": "https://fcbayern.com/de/news/2026/10/heimstaerke-standards-selbstvertrauen-der-sc-freiburg-im-gegnercheck",
+          "outlet": "FC Bayern",
+          "date": "2026-10-01"
+        },
+        {
+          "title": "Sport-Club Freiburg: Video-Analyse Standards, Pressing, Kollektiv",
+          "url": "https://www.bundesliga.com/de/bundesliga/news/sport-club-freiburg-video-analyse-standards-pressing-schuster-kollektiv-37377",
+          "outlet": "bundesliga.com",
+          "date": null
+        },
+        {
+          "title": "Bundesliga 2026-27: resultados y estadísticas (D1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/D1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "RB Leipzig",
+      "formation": "4-3-3",
+      "summary": "Mantiene el 4-3-3 con ideas propias del club: alta intensidad, recuperación agresiva y ataques verticales rápidos, con extremos muy protagonistas. Es el máximo goleador de la liga (35 goles), aunque le cuesta sostener el nivel y concede bastantes córners.",
+      "possession": 4,
+      "pressing": 4,
+      "directness": 4,
+      "setPieces": 3,
+      "aggression": 2,
+      "wingPlay": 3,
+      "homeNotes": "En casa es demoledor: ≈4 goles por partido.",
+      "awayNotes": "Fuera marca bastante menos (≈1,8) pero saca algo más de córners (≈5,8).",
+      "coach": "Martín Demichelis",
+      "sources": [
+        {
+          "title": "Demichelis widmet sich bei RB den Details",
+          "url": "https://www.ligainsider.de/rb-leipzig/1311/demichelis-widmet-sich-bei-rb-den-details-415006/",
+          "outlet": "LigaInsider",
+          "date": null
+        },
+        {
+          "title": "Bayern next opponent: what threats do RB Leipzig pose?",
+          "url": "https://fcbayern.com/en/news/2026/10/bayern-next-opponent-what-threats-do-rb-leipzig-pose",
+          "outlet": "FC Bayern",
+          "date": "2026-10-01"
+        },
+        {
+          "title": "Bundesliga 2026-27: resultados y estadísticas (D1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/D1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Ein Frankfurt",
+      "formation": "3-4-1-2 (sin confirmar)",
+      "summary": "Hütter vuelve para recuperar el fútbol de alta intensidad y presión agresiva de su primera etapa; la prensa local habla de un equipo que recupera su ADN poco a poco. Sin análisis táctico detallado reciente: el sistema de tres centrales es su referencia histórica. Saca bastantes córners (≈6,3) pero defiende con dudas (23 goles encajados).",
+      "possession": 3,
+      "pressing": 4,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 4,
+      "homeNotes": "En casa genera mucho por fuera: ≈7,8 córners por partido.",
+      "awayNotes": "Fuera mantiene el gol (≈1,7) pero reduce los córners a ≈4,7.",
+      "coach": "Adi Hütter",
+      "sources": [
+        {
+          "title": "Einordnung des Frankfurter Saisonstarts: Die Eintracht erarbeitet sich ihre DNA mühsam zurück",
+          "url": "https://www.hessenschau.de/sport/fussball/eintracht-frankfurt/startbilanz-von-eintracht-frankfurt-die-dna-kehrt-langsam-zurueck-v1,eintracht-bilanz-start100.html",
+          "outlet": "hessenschau",
+          "date": null
+        },
+        {
+          "title": "How will the Bundesliga's new coaches fare in 2026/27?",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/new-head-coaches-2026-2027-eintracht-frankfurt-rb-leipzig-38611",
+          "outlet": "bundesliga.com",
+          "date": "2026-08-13"
+        },
+        {
+          "title": "Bundesliga 2026-27: resultados y estadísticas (D1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/D1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Werder Bremen",
+      "formation": "4-2-3-1 (sin confirmar)",
+      "summary": "Thioune adapta el sistema al perfil de la plantilla y busca un fútbol valiente, intenso y emocional; Werder vive su mejor arranque en años. Sin análisis táctico detallado reciente. Saca pocos córners (≈4,1) y concede muchos (≈6,2), señal de que a menudo cede territorio.",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 2,
+      "homeNotes": "En casa es muy goleador (≈2,8 goles por partido).",
+      "awayNotes": "Fuera cae a ≈1,3 goles y unos 4 córners por partido.",
+      "coach": "Daniel Thioune",
+      "sources": [
+        {
+          "title": "Bremen feiert seinen Status nach dem Derbysieg",
+          "url": "https://www.bundesliga.com/de/bundesliga/news/werder-bremen-weekly-matchday-11-thioune-fullkrug-bester-saisonstart-aufschwung-wandlung-40122",
+          "outlet": "bundesliga.com",
+          "date": null
+        },
+        {
+          "title": "Zwischen Aufbruch und Abstiegskampf: Wie Thioune den neuen SV Werder ausrichtet",
+          "url": "https://fcbayern.com/de/news/2026/02/zwischen-aufbruch-und-abstiegskampf-wie-thioune-den-neuen-sv-werder-ausrichtet",
+          "outlet": "FC Bayern",
+          "date": "2026-02-01"
+        },
+        {
+          "title": "Bundesliga 2026-27: resultados y estadísticas (D1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/D1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Augsburg",
+      "formation": "sin datos recientes",
+      "summary": "Fútbol simple y directo, con muchos balones largos y altos hacia un delantero referencia (Gregoritsch), duelos agresivos y transiciones rápidas. Equipo goleador (29 goles) y algo más peligroso en el juego aéreo. Las bajas en defensa pueden llevar a Baum a cambiar de sistema.",
+      "possession": 2,
+      "pressing": 3,
+      "directness": 5,
+      "setPieces": 4,
+      "aggression": 3,
+      "wingPlay": 3,
+      "homeNotes": "En casa marca ≈2 goles por partido con ≈5,3 córners.",
+      "awayNotes": "Curiosamente rinde mejor fuera en ataque (≈3 goles por partido), con un volumen de córners similar.",
+      "coach": "Manuel Baum",
+      "sources": [
+        {
+          "title": "Augsburg 2026-27 season preview",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/augsburg-2026-27-season-preview-michael-gregoritsch-manuel-baum-38845",
+          "outlet": "bundesliga.com",
+          "date": null
+        },
+        {
+          "title": "Baum erwägt Systemwechsel als Reaktion auf Ausfälle",
+          "url": "https://www.ligainsider.de/fc-augsburg/21/baum-erwaegt-systemwechsel-als-reaktion-auf-ausfaelle-420935/",
+          "outlet": "LigaInsider",
+          "date": "2026-11-01"
+        },
+        {
+          "title": "Bundesliga 2026-27: resultados y estadísticas (D1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/D1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Elversberg",
+      "formation": "sin datos recientes",
+      "summary": "Recién ascendido que suele ceder el balón (≈48 % de posesión), se defiende cerca de su área y busca goles rápidos y contraataques. Hay poca información táctica fiable en primera división. Concede muchos córners (≈7 por partido, el que más de la liga).",
+      "possession": 2,
+      "pressing": 2,
+      "directness": 4,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 3,
+      "homeNotes": "En casa es muy competitivo (≈2,8 goles por partido; ganó 3-2 al Leverkusen en la primera jornada).",
+      "awayNotes": "Fuera apenas marca (≈0,8 goles), aunque saca algo más de córners (≈5,5).",
+      "coach": "Vincent Wagner",
+      "sources": [
+        {
+          "title": "SV Elversberg ist vielleicht doch mehr als ein klarer Absteiger (Kommentar)",
+          "url": "https://ran.joyn.de/sports/fussball/bundesliga/sv-elversberg-ist-vielleicht-doch-mehr-als-ein-klarer-absteiger-kommentar-177908",
+          "outlet": "ran.de",
+          "date": null
+        },
+        {
+          "title": "Bundesliga 2026-27: resultados y estadísticas (D1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/D1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Mainz",
+      "formation": "sin datos recientes",
+      "summary": "Con Fischer, Mainz es un bloque defensivo incómodo y \"desagradable\" para el rival, sin complejos para jugar en largo. Es uno de los equipos que más faltas hace (≈13,3) y más amonestaciones recibe (≈2,6 por partido). A finales de noviembre llegó a encadenar cinco derrotas seguidas.",
+      "possession": 2,
+      "pressing": 3,
+      "directness": 4,
+      "setPieces": 3,
+      "aggression": 5,
+      "wingPlay": 3,
+      "homeNotes": "En casa marca poco (≈1,5 goles) aunque saca ≈6,3 córners.",
+      "awayNotes": "Fuera es más eficaz de lo habitual (≈2,5 goles por partido) con ≈4,5 córners.",
+      "coach": "Urs Fischer",
+      "sources": [
+        {
+          "title": "Down-to-earth and disgusting: how Urs Fischer wants to save Mainz",
+          "url": "https://www.bluewin.ch/en/sport/football/down-to-earth-and-disgusting-how-urs-fischer-wants-to-save-mainz-3000024.html",
+          "outlet": "blue News",
+          "date": null
+        },
+        {
+          "title": "Mainz und Fischer unter Druck: Sieg gegen Union notwendig",
+          "url": "https://www.volksstimme.de/panorama/mainz-und-fischer-unter-druck-sieg-gegen-union-notwendig-4364001",
+          "outlet": "Volksstimme (dpa)",
+          "date": "2026-11-27"
+        },
+        {
+          "title": "Bundesliga 2026-27: resultados y estadísticas (D1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/D1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Hamburg",
+      "formation": "3-4-3",
+      "summary": "Prioriza la seguridad frente al espectáculo: enfoque controlado que se adapta al rival, repliegue y juego más directo ante los grandes. Es de los que menos corre y menos tira (≈12 por partido), y hace bastantes faltas (≈12,9). Polzin ha reajustado este verano el perfil de sus carrileros.",
+      "possession": 2,
+      "pressing": 2,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 4,
+      "wingPlay": 3,
+      "homeNotes": "En casa marca poco (≈1,2 goles) y saca ≈4,2 córners.",
+      "awayNotes": "Fuera es similar en córners (≈4,6) y también ofensivamente pobre (≈0,9 goles).",
+      "coach": "Merlin Polzin",
+      "sources": [
+        {
+          "title": "Polzin schwärmt von seinen Schienenspielern",
+          "url": "https://www.ligainsider.de/hamburger-sv/9/polzin-schwaermt-von-seinen-schienenspielern-420055/",
+          "outlet": "LigaInsider",
+          "date": "2026-10-31"
+        },
+        {
+          "title": "Solid but harmless: opposition analysis of HSV",
+          "url": "https://fcbayern.com/en/news/2026/01/solid-but-harmless-opposition-analysis-of-hsv",
+          "outlet": "FC Bayern",
+          "date": "2026-01-01"
+        },
+        {
+          "title": "Bundesliga 2026-27: resultados y estadísticas (D1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/D1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Stuttgart",
+      "formation": "3-4-2-1 (sin confirmar)",
+      "summary": "Equipo de salida elaborada que mueve mucho el balón atrás para atraer la presión, con línea de tres y carrileros ofensivos. Atraviesa su primera crisis seria con Hoeneß: ha perdido fluidez en el juego de posesión y se critican las rotaciones. Volumen de córners por encima de la media (≈5,9).",
+      "possession": 4,
+      "pressing": 3,
+      "directness": 2,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 4,
+      "homeNotes": "En casa saca ≈6,4 córners pero marca solo ≈1,8 goles.",
+      "awayNotes": "Fuera rinde algo peor (≈1,4 goles) con ≈5,6 córners.",
+      "coach": "Sebastian Hoeneß",
+      "sources": [
+        {
+          "title": "VfB Stuttgart: Wo ist das schöne VfB-Spiel geblieben?",
+          "url": "https://www.stuttgarter-zeitung.de/sport/vfb-stuttgart/vfb-stuttgart-wo-ist-das-schoene-vfb-spiel-geblieben-79051658.html",
+          "outlet": "Stuttgarter Zeitung",
+          "date": null
+        },
+        {
+          "title": "VfB Stuttgart: Der Krisenmanager – wie Hoeneß mit der schwierigen Lage umgeht",
+          "url": "https://www.stuttgarter-zeitung.de/sport/vfb-stuttgart/vfb-stuttgart-der-krisenmanager-wie-hoeness-mit-der-schwierigen-lage-umgeht-79614463.html",
+          "outlet": "Stuttgarter Zeitung",
+          "date": null
+        },
+        {
+          "title": "Bundesliga 2026-27: resultados y estadísticas (D1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/D1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "FC Koln",
+      "formation": "4-2-2-2",
+      "summary": "Wagner, confirmado tras salvar al equipo la temporada pasada, ha usado sobre todo un 4-2-2-2 y pasó de línea de tres a línea de cuatro para ganar orden. Sin análisis táctico detallado de esta temporada. Encaja poco (17 goles) pero concede bastantes córners (≈6,1) y ve muchas tarjetas (≈2,3).",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 3,
+      "homeNotes": "En casa marca ≈2 goles por partido con ≈5,5 córners.",
+      "awayNotes": "Fuera apenas genera (≈0,7 goles y ≈4 córners).",
+      "coach": "René Wagner",
+      "sources": [
+        {
+          "title": "Wagner reagiert früh: Viererkette bringt Ordnung",
+          "url": "https://ligainsider.de/1-fc-koeln/15/wagner-reagiert-frueh-viererkette-bringt-ordnung-411472/",
+          "outlet": "LigaInsider",
+          "date": null
+        },
+        {
+          "title": "Opposition profile: Köln's mood as they prepare to take on FC Bayern",
+          "url": "https://fcbayern.com/en/news/2026/05/opposition-profile-koelns-mood-as-they-prepare-to-take-on-fc-bayern",
+          "outlet": "FC Bayern",
+          "date": "2026-05-01"
+        },
+        {
+          "title": "Bundesliga 2026-27: resultados y estadísticas (D1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/D1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Hoffenheim",
+      "formation": "4-4-2",
+      "summary": "El fútbol de Ilzer gira en torno a la presión y la energía: presión alta orientada desde un 4-4-2, con delanteros que salen en diagonal hacia las bandas. Esa intensidad tiene un coste: muchas faltas (≈12,4) y cuatro expulsiones, el máximo de la liga. Volumen de córners por encima de la media (≈6,1).",
+      "possession": 3,
+      "pressing": 5,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 4,
+      "wingPlay": 4,
+      "homeNotes": "En casa saca ≈6,8 córners y marca ≈1,8 goles.",
+      "awayNotes": "Fuera produce poco (≈1 gol), aunque mantiene ≈5,3 córners.",
+      "coach": "Christian Ilzer",
+      "sources": [
+        {
+          "title": "Ilzer spricht über seinen TSG-Plan",
+          "url": "https://ligainsider.de/tsg-hoffenheim/10/ilzer-spricht-ueber-seinen-tsg-plan-prass-amp-stach-in-neuer-position-366869/",
+          "outlet": "LigaInsider",
+          "date": null
+        },
+        {
+          "title": "Ilzer wechselt den Sieg ein und lobt seine Joker",
+          "url": "https://www.ligainsider.de/tsg-hoffenheim/10/ilzer-wechselt-den-sieg-ein-und-lobt-seine-joker-421250/",
+          "outlet": "LigaInsider",
+          "date": "2026-11-27"
+        },
+        {
+          "title": "Bundesliga 2026-27: resultados y estadísticas (D1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/D1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Paderborn",
+      "formation": "3-4-3",
+      "summary": "Recién ascendido con un 3-4-3 / 3-4-2-1 flexible, de mucho trabajo e intensidad en la presión. Muchos jugadores intercambian posiciones según el rival. Hay poca información táctica de esta temporada en primera división. Juega limpio (≈1,1 amarillas) y saca pocos córners (≈4,2).",
+      "possession": 3,
+      "pressing": 4,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 2,
+      "wingPlay": 2,
+      "homeNotes": "En casa compite bien (≈2,3 goles por partido).",
+      "awayNotes": "Fuera es de los peores ataques (≈0,3 goles por partido, ≈3,7 córners).",
+      "coach": "Ralf Kettemann",
+      "sources": [
+        {
+          "title": "Paderborn 2026-27 season preview",
+          "url": "https://bundesliga.com/en/bundesliga/news/paderborn-2026-27-season-preview-promotion-relegation-38794",
+          "outlet": "bundesliga.com",
+          "date": null
+        },
+        {
+          "title": "Bundesliga 2026/27 Tactical Previews | SC Paderborn 07",
+          "url": "https://www.getfootballnewsgermany.com/2026/bundesliga-paderborn-prev-26/",
+          "outlet": "Get German Football News",
+          "date": null
+        },
+        {
+          "title": "Bundesliga 2026-27: resultados y estadísticas (D1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/D1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Union Berlin",
+      "formation": "sin datos recientes",
+      "summary": "Thorup llegó el 30 de noviembre para evitar el descenso, tras el fracaso del intento de Lustrinelli de pasar a un juego más ofensivo y de presión. Todavía no hay datos de su Union; lo esperable es una vuelta al bloque compacto. Es de los peores ataques (≈11,5 tiros y ≈3,3 córners) y ve muchas tarjetas (≈2,4).",
+      "possession": 2,
+      "pressing": 3,
+      "directness": 4,
+      "setPieces": 3,
+      "aggression": 4,
+      "wingPlay": 2,
+      "homeNotes": "En casa marca poco (≈1,1 goles) con ≈4,3 córners.",
+      "awayNotes": "Fuera es casi inofensivo: ≈0,4 goles y ≈1,8 córners por partido.",
+      "coach": "Jess Thorup",
+      "sources": [
+        {
+          "title": "Jess Thorup appointed Union Berlin head coach",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/jess-thorup-appointed-union-berlin-head-coach-40211",
+          "outlet": "bundesliga.com",
+          "date": "2026-11-30"
+        },
+        {
+          "title": "How will the Bundesliga's new coaches fare in 2026/27?",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/new-head-coaches-2026-2027-eintracht-frankfurt-rb-leipzig-38611",
+          "outlet": "bundesliga.com",
+          "date": "2026-08-13"
+        },
+        {
+          "title": "Bundesliga 2026-27: resultados y estadísticas (D1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/D1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Schalke 04",
+      "formation": "3-4-2-1 (sin confirmar)",
+      "summary": "Recién ascendido que basa su juego en la presión alta, la intensidad y las transiciones, pero le falta acierto para culminar tras recuperar. Es el peor ataque de la liga (6 goles) y casi no saca córners (≈3,3).",
+      "possession": 2,
+      "pressing": 4,
+      "directness": 4,
+      "setPieces": 3,
+      "aggression": 2,
+      "wingPlay": 2,
+      "homeNotes": "En casa no ha marcado ningún gol y saca solo ≈2,8 córners por partido.",
+      "awayNotes": "Fuera es algo más productivo (≈1 gol, ≈3,7 córners).",
+      "coach": "Miron Muslić",
+      "sources": [
+        {
+          "title": "Bundesliga 2026/27 Tactical Previews | FC Schalke 04",
+          "url": "https://www.getfootballnewsgermany.com/2026/bundesliga-schalke-preview-26/",
+          "outlet": "Get German Football News",
+          "date": null
+        },
+        {
+          "title": "Muslic-Magic oder Mogelpackung? Was über Schalke mal gesagt werden muss",
+          "url": "https://www.90min.de/muslic-magic-oder-mogelpackung-was-uber-schalke-mal-gesagt-werden-muss",
+          "outlet": "90min",
+          "date": null
+        },
+        {
+          "title": "Bundesliga 2026-27: resultados y estadísticas (D1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/D1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "M'gladbach",
+      "formation": "sin datos recientes",
+      "summary": "Blessin (desde finales de septiembre) ha cambiado de forma radical el sistema hacia un fútbol de presión y verticalidad de estilo Red Bull. Ha mejorado en defensa, pero el ataque con balón sigue flojo. Es el equipo más duro de la liga: ≈13,8 faltas y ≈2,8 amarillas por partido, además de dos rojas. Es colista.",
+      "possession": 3,
+      "pressing": 4,
+      "directness": 4,
+      "setPieces": 3,
+      "aggression": 5,
+      "wingPlay": 3,
+      "homeNotes": "En casa saca bastantes córners (≈6,6) pero solo marca ≈1,4 goles.",
+      "awayNotes": "Fuera saca ≈4 córners y marca ≈1,3 goles.",
+      "coach": "Alexander Blessin",
+      "sources": [
+        {
+          "title": "Gladbach lebt noch: Was sich unter Blessin bereits verbessert hat",
+          "url": "https://www.90min.de/gladbach-lebt-noch-was-sich-unter-blessin-bereits-verbessert-hat",
+          "outlet": "90min",
+          "date": null
+        },
+        {
+          "title": "Unfaire Borussia? So bewertet Blessin die Negativ-Statistik der Gladbacher",
+          "url": "https://www.90min.de/unfaire-borussia-so-bewertet-blessin-die-negativ-statistik-der-gladbacher",
+          "outlet": "90min",
+          "date": null
+        },
+        {
+          "title": "Bundesliga 2026-27: resultados y estadísticas (D1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/D1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    }
+  ]
+}

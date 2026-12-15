@@ -1,0 +1,637 @@
+{
+  "leagueId": "esp-2",
+  "teams": [
+    {
+      "team": "Almeria",
+      "formation": "4-3-3",
+      "summary": "García Pimienta llegó para ascender con un modelo de posesión, juego combinativo y protagonismo con balón. Es líder y uno de los equipos más fiables atrás (15 goles encajados), aunque genera pocos córners porque ataca más por dentro.",
+      "possession": 5,
+      "pressing": 4,
+      "directness": 1,
+      "setPieces": 3,
+      "aggression": 2,
+      "wingPlay": 2,
+      "homeNotes": "En casa domina con balón y genera algo más de córners (unos 4).",
+      "awayNotes": "Fuera produce muy pocos córners (unos 3) y comete algo más de faltas.",
+      "coach": "Óscar García Pimienta",
+      "sources": [
+        {
+          "title": "García Pimienta, el elegido para intentar volver a Primera",
+          "url": "https://www.udalmeriasad.com/en/news/garcia-pimienta-el-elegido-para-intentar-volver-a-primera",
+          "outlet": "UD Almería",
+          "date": null
+        },
+        {
+          "title": "Todo pasa por tener el balón",
+          "url": "https://www.udalmeriasad.com/en/news/todo-pasa-por-tener-el-balon-y-que-ocurra-lo-que-nosotros-queramos",
+          "outlet": "UD Almería",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Castellon",
+      "formation": "Sin confirmar",
+      "summary": "Castellón quiere ser protagonista con balón y presionar alto, con circulación rápida. Es la mejor defensa de la categoría con diferencia (5 goles encajados en 16 jornadas) y el que menos xG concede. Las descripciones de estilo son sobre todo de la temporada pasada.",
+      "possession": 5,
+      "pressing": 5,
+      "directness": 2,
+      "setPieces": 3,
+      "aggression": 2,
+      "wingPlay": 4,
+      "homeNotes": "En casa genera unos 4,5 córners por partido.",
+      "awayNotes": "Fuera es incluso más ofensivo por bandas (unos 5,5 córners).",
+      "coach": "Pablo Hernández",
+      "sources": [
+        {
+          "title": "Pablo Hernández, nuevo entrenador del CD Castellón: estilo de juego",
+          "url": "https://www.elgoldigital.com/futbol/cd-castellon/pablo-hernandez-nuevo-entrenador-del-cd-castellon-estilo-de-juego-y-proyecto-en-castalia/",
+          "outlet": "El Gol Digital",
+          "date": null
+        },
+        {
+          "title": "Fuimos protagonistas y supimos controlar el partido",
+          "url": "https://officialpress.es/fuimos-protagonistas-y-supimos-controlar-el-partido/amp/",
+          "outlet": "Official Press",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Granada",
+      "formation": "Sin confirmar",
+      "summary": "No se encontró análisis táctico reciente del Granada de Pacheta (sin datos recientes de estilo). Por números es un equipo sólido (16 goles encajados), en la media de faltas y con pocos córners a favor.",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 2,
+      "homeNotes": "En casa genera unos 5 córners por partido.",
+      "awayNotes": "Fuera produce pocos córners (unos 3).",
+      "coach": "Pacheta",
+      "sources": [
+        {
+          "title": "Pacheta: estamos capacitados para competir en la Liga ya",
+          "url": "https://www.infobae.com/espana/agencias/2026/08/06/pacheta-estamos-capacitados-para-competir-en-la-liga-ya/",
+          "outlet": "Infobae (EFE)",
+          "date": "2026-08-06"
+        },
+        {
+          "title": "Temporada 2026-27 de Segunda División",
+          "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Segunda_Divisi%C3%B3n",
+          "outlet": "Wikipedia",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Burgos",
+      "formation": "Sin confirmar",
+      "summary": "Sergio Francisco llegó desde la estructura de la Real Sociedad con una propuesta de protagonismo con balón, juego posicional y salida desde atrás. Sin análisis táctico de partidos en la prensa consultada. Es de los equipos que más faltas cometen (unas 15).",
+      "possession": 4,
+      "pressing": 3,
+      "directness": 2,
+      "setPieces": 3,
+      "aggression": 4,
+      "wingPlay": 3,
+      "homeNotes": "En casa genera unos 4,5 córners por partido.",
+      "awayNotes": "Fuera es más agresivo (unas 16 faltas) y mantiene unos 5 córners.",
+      "coach": "Sergio Francisco",
+      "sources": [
+        {
+          "title": "Sergio Francisco, nuevo entrenador del Burgos CF",
+          "url": "https://kirolakeitb.eus/en/football/competitions/laliga-hypermotion/2026/06/16/former-royal-society-coach-sergio-francisco-new-burgos-cf-coach/",
+          "outlet": "EITB Kirolak",
+          "date": "2026-06-16"
+        },
+        {
+          "title": "Sergio Francisco, nuevo entrenador del Burgos",
+          "url": "https://www.elgoldigital.com/futbol/burgos-cf/sergio-francisco-nuevo-entrenador-burgos-cf/",
+          "outlet": "El Gol Digital",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Girona",
+      "formation": "Sin confirmar (4-2-3-1)",
+      "summary": "Quique Álvarez, ascendido del filial, aún no ha dado una identidad clara al Girona según la prensa catalana. Por números ataca bastante (30 goles) y comete pocas faltas; no hay datos tácticos recientes fiables.",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 2,
+      "wingPlay": 3,
+      "homeNotes": "En Montilivi genera unos 5 córners por partido.",
+      "awayNotes": "Fuera apenas genera córners (menos de 3).",
+      "coach": "Quique Álvarez",
+      "sources": [
+        {
+          "title": "Quique Álvarez se juega la credibilidad en el Girona",
+          "url": "https://es.ara.cat/deportes/girona-fc/quique-alvarez-juega-credibilidad-cosa-girona_1_5909508.html",
+          "outlet": "Ara",
+          "date": null
+        },
+        {
+          "title": "Quique Álvarez, nuevo entrenador del Girona FC",
+          "url": "https://www.gironafc.cat/en/news/quique-alvarez-new-coach-of-girona-fc",
+          "outlet": "Girona FC",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Cordoba",
+      "formation": "Sin confirmar",
+      "summary": "El Córdoba de Ania es el equipo más goleador de la categoría (35 goles), llega mucho y concede bastante; presiona para robar arriba y ha sacado partido del balón parado. Es el que más faltas comete (unas 17 y 3,4 amarillas). Las crónicas de estilo disponibles son de temporadas anteriores.",
+      "possession": 4,
+      "pressing": 4,
+      "directness": 3,
+      "setPieces": 4,
+      "aggression": 5,
+      "wingPlay": 5,
+      "homeNotes": "En casa es muy ofensivo: más de 7 córners y unas 18 faltas por partido.",
+      "awayNotes": "Fuera baja algo el volumen (unos 5 córners) pero mantiene la intensidad.",
+      "coach": "Iván Ania",
+      "sources": [
+        {
+          "title": "Llegamos mucho pero concedemos: Iván Ania analiza el empate ante el Zaragoza",
+          "url": "https://www.elgoldigital.com/futbol/cordoba-liga/llegamos-mucho-pero-concedemos-y-nos-cuesta-ganar-ivan-ania-analiza-el-empate-ante-el-zaragoza-y-mira-al-futuro-del-cordoba/",
+          "outlet": "El Gol Digital",
+          "date": null
+        },
+        {
+          "title": "Ania celebra la victoria ante el Castellón",
+          "url": "https://www.elgoldigital.com/futbol/cordoba-liga/ania-celebra-la-victoria-del-cordoba-ante-castellon-como-un-paso-hacia-la-tranquilidad/",
+          "outlet": "El Gol Digital",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Mallorca",
+      "formation": "Sin confirmar",
+      "summary": "Luis García (ex Las Palmas) sustituyó a Demichelis en verano; no se encontraron análisis tácticos de su Mallorca (sin datos recientes de estilo). Por números es una de las mejores defensas (10 goles encajados), con córners por encima de la media y bastantes amarillas.",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 4,
+      "wingPlay": 4,
+      "homeNotes": "En casa genera unos 5 córners por partido.",
+      "awayNotes": "Fuera mantiene unos 5 córners y comete algo más de faltas.",
+      "coach": "Luis García Fernández",
+      "sources": [
+        {
+          "title": "Luis García, nuevo entrenador del RCD Mallorca",
+          "url": "https://www.rcdmallorca.es/en/news/luis-garcia-nuevo-entrenador-del-rcd-mallorca",
+          "outlet": "RCD Mallorca",
+          "date": null
+        },
+        {
+          "title": "Luis García se acerca al Real Mallorca",
+          "url": "https://www.ultimahora.es/deportes/real-mallorca/2026/06/20/2654427/luis-garcia-acerca-real-mallorca.html",
+          "outlet": "Última Hora",
+          "date": "2026-06-20"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Eibar",
+      "formation": "Sin confirmar",
+      "summary": "Aranbarri, que viene de la cantera del club y del Bilbao Athletic, debuta en el fútbol profesional; no hay descripción fiable de su modelo (sin datos recientes de estilo). El Eibar es de los equipos más limpios (unas 11 faltas) y genera pocos córners.",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 1,
+      "wingPlay": 2,
+      "homeNotes": "En Ipurua genera unos 5 córners por partido.",
+      "awayNotes": "Fuera apenas genera córners (unos 2) y concede más (6 en contra de media).",
+      "coach": "Jokin Aranbarri",
+      "sources": [
+        {
+          "title": "Aranbarri, nuevo entrenador del Eibar",
+          "url": "https://www.elgoldigital.com/futbol/eibar/aranbarri-nuevo-entrenador-eibar-11-jugadores-conocidos/",
+          "outlet": "El Gol Digital",
+          "date": null
+        },
+        {
+          "title": "Arranca el Eibar 26/27 con una plantilla casi cerrada",
+          "url": "https://www.ondavasca.com/arranca-el-eibar-2627-con-una-plantilla-casi-cerrada/",
+          "outlet": "Onda Vasca",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Las Palmas",
+      "formation": "Sin confirmar",
+      "summary": "Albert Sánchez llegó a finales de octubre desde el Dunkerque; la prensa lo sitúa en una línea de juego parecida a Setién o Pimienta (balón y asociación). Ha empezado con buena racha. Sin análisis táctico detallado.",
+      "possession": 4,
+      "pressing": 3,
+      "directness": 2,
+      "setPieces": 3,
+      "aggression": 2,
+      "wingPlay": 2,
+      "homeNotes": "En casa genera unos 4,5 córners por partido.",
+      "awayNotes": "Fuera produce unos 4 córners y ha ganado con él en Oviedo.",
+      "coach": "Albert Sánchez",
+      "sources": [
+        {
+          "title": "Albert Sánchez, nuevo entrenador de la UD Las Palmas",
+          "url": "https://rtvc.es/albert-sanchez-nuevo-entrenador-ud-las-palmas-29-octubre-2026/",
+          "outlet": "RTVC",
+          "date": "2026-10-29"
+        },
+        {
+          "title": "Albert Sánchez pide contundencia y eficacia ante el Andorra",
+          "url": "https://rtvc.es/albert-sanchez-pide-contundencia-y-eficacia-a-su-equipo-ante-el-andorra-27-noviembre-2026/",
+          "outlet": "RTVC",
+          "date": "2026-11-27"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Sp Gijon",
+      "formation": "5-3-2 / 3-4-2-1",
+      "summary": "Larcamón suele usar tres centrales y carrileros, con presión alta y transiciones rápidas, aunque ha retocado el dibujo en partidos concretos. Equipo de pocos goles a favor y en contra y bastantes amarillas (3 por partido).",
+      "possession": 3,
+      "pressing": 4,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 3,
+      "homeNotes": "En El Molinón genera unos 5 córners por partido.",
+      "awayNotes": "Fuera produce unos 4 córners.",
+      "coach": "Nicolás Larcamón",
+      "sources": [
+        {
+          "title": "Planificación del Sporting y el sistema de Larcamón",
+          "url": "https://www.elgoldigital.com/futbol/sporting-gijon/planificacion-parada-negociacion-larcamon/",
+          "outlet": "El Gol Digital",
+          "date": null
+        },
+        {
+          "title": "Larcamón: necesitamos dos fichajes que nos den jerarquía",
+          "url": "https://www.abc.com.py/deportes/futbol/internacional/2026/08/01/larcamon-tecnico-del-sporting-necesitamos-dos-fichajes-que-nos-den-jerarquia/",
+          "outlet": "ABC Color (EFE)",
+          "date": "2026-08-01"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Oviedo",
+      "formation": "Sin confirmar",
+      "summary": "Raúl llegó el 9 de noviembre en su primer banquillo profesional tras el Castilla y empezó con un punto de nueve; no hay datos sobre su modelo en el Oviedo (sin datos recientes de estilo). Es un equipo de muchas amarillas (3,3 por partido) y córners por encima de la media.",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 4,
+      "wingPlay": 4,
+      "homeNotes": "En casa genera más de 6 córners por partido.",
+      "awayNotes": "Fuera es más duro (unas 15 faltas) y baja a unos 5 córners.",
+      "coach": "Raúl González",
+      "sources": [
+        {
+          "title": "Raúl González es nuevo DT del Real Oviedo",
+          "url": "https://www.record.com.mx/historia/raul-gonzalez-es-nuevo-dt-del-real-oviedo-2026110914094099054",
+          "outlet": "Récord",
+          "date": "2026-11-09"
+        },
+        {
+          "title": "Raúl González: un punto de nueve en el Real Oviedo",
+          "url": "https://www.elgoldigital.com/futbol/oviedo/raul-gonzalez-real-oviedo-un-punto-de-nueve-calero/",
+          "outlet": "El Gol Digital",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Valladolid",
+      "formation": "Sin confirmar",
+      "summary": "Escribá prioriza orden y gestión y suele poblar el centro del campo; no se encontraron análisis tácticos de esta temporada. Por números, genera córners por encima de la media y comete bastantes faltas fuera.",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 4,
+      "homeNotes": "En casa genera unos 5 córners y comete menos faltas (unas 12).",
+      "awayNotes": "Fuera es más agresivo (unas 15 faltas) y mantiene casi 6 córners.",
+      "coach": "Fran Escribá",
+      "sources": [
+        {
+          "title": "Escribá: mentalidad y táctica en su debut en El Molinón",
+          "url": "https://www.elgoldigital.com/futbol/real-valladolid/escriba-valladolid-debut-molinon-mentalidad-tactica/",
+          "outlet": "El Gol Digital",
+          "date": null
+        },
+        {
+          "title": "Fran Escribá",
+          "url": "https://en.wikipedia.org/wiki/Fran_Escrib%C3%A1",
+          "outlet": "Wikipedia",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Sabadell",
+      "formation": "Sin confirmar",
+      "summary": "El Sabadell recién ascendido de Ferran Costa compite con pocas rotaciones: se repliega en bloque bajo ante rivales fuertes y asume el peso del juego ante otros, aunque le falta pegada. Es muy sólido (14 goles encajados) y de los que más faltas comete.",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 5,
+      "wingPlay": 4,
+      "homeNotes": "En casa genera unos 6,5 córners por partido.",
+      "awayNotes": "Fuera se protege más con bloque bajo, pero sigue generando unos 5 córners.",
+      "coach": "Ferran Costa",
+      "sources": [
+        {
+          "title": "El Sabadell no conoce el miedo y vuelve de Castellón con un punto de oro",
+          "url": "https://es.ara.cat/deportes/futbol/sabadell-no-conoce-miedo-vuelve-castellon-punto-oro_1_5830523.html",
+          "outlet": "Ara",
+          "date": null
+        },
+        {
+          "title": "El Sabadell sigue sumando y vuelve de Vigo con un punto (1-1)",
+          "url": "https://es.ara.cat/deportes/futbol/sabadell-sigue-sumando-vuelve-vigo-punto-1-1_1_5861985.html",
+          "outlet": "Ara",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Eldense",
+      "formation": "Sin confirmar",
+      "summary": "Calleja llegó a mediados de septiembre y ha señalado la defensa como el problema principal: el equipo necesita marcar dos goles para ganar. No hay análisis táctico detallado (sin datos recientes de estilo).",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 3,
+      "homeNotes": "En casa genera casi 6 córners por partido.",
+      "awayNotes": "Fuera baja a unos 4 córners.",
+      "coach": "Javier Calleja",
+      "sources": [
+        {
+          "title": "Calleja señala a la defensa del CD Eldense",
+          "url": "https://alicanteplaza.es/alicanteplaza/deportesalicante/calleja-senala-a-la-defensa-y-pide-al-cd-eldense-que-deje-de-necesitar-dos-goles-para-ganar",
+          "outlet": "Alicante Plaza",
+          "date": null
+        },
+        {
+          "title": "El CD Eldense y Javi Calleja, montados en una montaña rusa",
+          "url": "https://alicanteplaza.es/alicanteplaza/deportesalicante/el-cd-eldense-y-javi-calleja-montados-en-una-montana-rusa",
+          "outlet": "Alicante Plaza",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Tenerife",
+      "formation": "Sin confirmar",
+      "summary": "Cervera ha pedido más solidez y que el equipo no esté tan a merced del rival; por trayectoria sus equipos son pragmáticos y directos, aunque no hay análisis táctico reciente. Es el equipo con menos xG de la categoría (0,9 por partido).",
+      "possession": 2,
+      "pressing": 3,
+      "directness": 4,
+      "setPieces": 4,
+      "aggression": 3,
+      "wingPlay": 3,
+      "homeNotes": "En casa genera pocos córners (unos 4) y comete muchas faltas (unas 14).",
+      "awayNotes": "Fuera genera algo más de córners (unos 5,5).",
+      "coach": "Álvaro Cervera",
+      "sources": [
+        {
+          "title": "Álvaro Cervera: no podemos ser un equipo tan a merced del contrario",
+          "url": "https://rtvc.es/cervera-pide-mas-solidez-ante-el-rival/",
+          "outlet": "RTVC",
+          "date": null
+        },
+        {
+          "title": "David Rodríguez, un fijo para Cervera en la defensa",
+          "url": "https://rtvc.es/david-rodriguez-un-fijo-para-cervera-en-la-defensa-del-cd-tenerife-16-octubre-2026/",
+          "outlet": "RTVC",
+          "date": "2026-10-16"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Leganes",
+      "formation": "Sin confirmar",
+      "summary": "Carrión sustituyó a Albés a mediados de octubre con el equipo en la zona baja y poco gol; no hay análisis de su modelo en el Leganés (sin datos recientes de estilo). Es de los equipos más duros de la categoría (3,4 amarillas por partido) y con pocos córners a favor.",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 5,
+      "wingPlay": 2,
+      "homeNotes": "En Butarque genera unos 5 córners por partido.",
+      "awayNotes": "Fuera apenas genera córners (unos 3) y comete muchas faltas (unas 16).",
+      "coach": "Luis Carrión",
+      "sources": [
+        {
+          "title": "Luis Carrión, nuevo entrenador del Leganés",
+          "url": "https://www.elgoldigital.com/futbol/leganes/luis-carrion-nuevo-entrenador-leganes-sustituto-albes/",
+          "outlet": "El Gol Digital",
+          "date": null
+        },
+        {
+          "title": "Leganés - Mallorca: debut de Luis Carrión en Butarque",
+          "url": "https://www.elgoldigital.com/futbol/leganes/leganes-mallorca-hoy-luis-carrion-debut-butarque-hypermotion/",
+          "outlet": "El Gol Digital",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Albacete",
+      "formation": "Sin confirmar",
+      "summary": "Etxeberria llegó a principios de octubre con una propuesta de velocidad, verticalidad y presión muy intensa arriba. Según datos de la prensa local, el equipo centra mucho menos que antes y gana más duelos ofensivos.",
+      "possession": 3,
+      "pressing": 5,
+      "directness": 4,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 3,
+      "homeNotes": "En casa genera muchos córners (unos 6,5 por partido).",
+      "awayNotes": "Fuera baja a unos 5 córners y comete más faltas (unas 14).",
+      "coach": "Joseba Etxeberria",
+      "sources": [
+        {
+          "title": "Etxeberria en el Albacete: estilo y presión",
+          "url": "https://www.elgoldigital.com/futbol/albacete/etxeberria-albacete-entrenador-estilo-presion-segunda-2026/",
+          "outlet": "El Gol Digital",
+          "date": null
+        },
+        {
+          "title": "Albacete de Etxeberria: datos de goles y centros",
+          "url": "https://www.elgoldigital.com/futbol/albacete/albacete-joseba-etxeberria-datos-goles-centros-segunda-2026/",
+          "outlet": "El Gol Digital",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Sociedad B",
+      "formation": "Sin confirmar",
+      "summary": "Filial de la Real Sociedad recién ascendido; no se encontró información táctica reciente (sin datos recientes de estilo). Es el equipo que más faltas comete de la categoría (unas 17,6 por partido) y concede mucho (30 goles).",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 5,
+      "wingPlay": 3,
+      "homeNotes": "En casa genera unos 5 córners y comete muchísimas faltas.",
+      "awayNotes": "Fuera mantiene unos 4,5 córners y la misma agresividad.",
+      "coach": "Ion Ansotegi",
+      "sources": [
+        {
+          "title": "Temporada 2026-27 de Segunda División",
+          "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Segunda_Divisi%C3%B3n",
+          "outlet": "Wikipedia",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Celta B",
+      "formation": "Sin confirmar",
+      "summary": "El Celta Fortuna de Fredi Álvarez es un equipo joven y atrevido, con ritmo alto y vocación ofensiva clara, organizado alrededor de un mediocentro como Hugo Burcio. Le cuesta defender (30 goles encajados) y genera pocos córners.",
+      "possession": 4,
+      "pressing": 4,
+      "directness": 3,
+      "setPieces": 2,
+      "aggression": 3,
+      "wingPlay": 2,
+      "homeNotes": "En casa genera pocos córners (unos 3).",
+      "awayNotes": "Fuera genera algo más (unos 4).",
+      "coach": "Fredi Álvarez",
+      "sources": [
+        {
+          "title": "Hugo Burcio, el metrónomo del Celta Fortuna de Fredi Álvarez",
+          "url": "https://www.elgoldigital.com/futbol/rc-celta-de-vigo/hugo-burcio-el-metronomo-del-celta-fortuna-que-marca-el-ritmo-del-futuro-celeste-bajo-el-mando-de-fredi-alvarez/",
+          "outlet": "El Gol Digital",
+          "date": null
+        },
+        {
+          "title": "Celta Fortuna's preseason also tastes like a comeback",
+          "url": "https://rccelta.es/en/fundacion/actualidad/celta-fortunas-preseason-also-tastes-like-a-comeback/",
+          "outlet": "RC Celta",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Andorra",
+      "formation": "Sin confirmar",
+      "summary": "El Andorra de Manso mantiene la filosofía del club de los últimos años, con preferencia por la posesión aunque el técnico ha dicho que se siente cómodo sin balón. Es de los que más faltas cometen (casi 17) y de los que más rematan. Las fuentes de estilo son de la temporada pasada.",
+      "possession": 4,
+      "pressing": 3,
+      "directness": 2,
+      "setPieces": 3,
+      "aggression": 5,
+      "wingPlay": 3,
+      "homeNotes": "En casa genera unos 6 córners por partido.",
+      "awayNotes": "Fuera baja a unos 4 córners y es aún más agresivo (17,5 faltas).",
+      "coach": "Carles Manso",
+      "sources": [
+        {
+          "title": "FC Andorra mantiene a Carles Manso",
+          "url": "https://www.alto.ad/sports/2025/12/fc-andorra-sticks-with-carles-manso-as-head",
+          "outlet": "Alto.ad",
+          "date": "2025-12-16"
+        },
+        {
+          "title": "Manso: un equipo que se siente cómodo sin balón",
+          "url": "https://www.diariodeleon.es/deportes/260109/2071876/equipo-ziganda-siente-balon.html",
+          "outlet": "Diario de León",
+          "date": "2026-01-09"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Cadiz",
+      "formation": "Sin confirmar",
+      "summary": "Borja Jiménez llegó en octubre: es un técnico de rigor defensivo que construye desde la portería a cero y antepone el orden a la posesión, lo que choca con una plantilla hecha para tener el balón. Ha dado minutos a centrales muy jóvenes de la cantera.",
+      "possession": 2,
+      "pressing": 3,
+      "directness": 4,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 2,
+      "homeNotes": "En casa genera unos 5 córners por partido.",
+      "awayNotes": "Fuera apenas genera córners (unos 3).",
+      "coach": "Borja Jiménez",
+      "sources": [
+        {
+          "title": "El bandazo de modelo del Cádiz con Borja Jiménez",
+          "url": "https://www.elgoldigital.com/futbol/opinion/cadiz-borja-jimenez-entrenador-bandazo-modelo/",
+          "outlet": "El Gol Digital",
+          "date": null
+        },
+        {
+          "title": "Cádiz 3-1 Ceuta: debut de Borja Jiménez",
+          "url": "https://www.elgoldigital.com/futbol/cadiz-cf/cadiz-ceuta-3-1-cronica-borja-jimenez-ibon-sanchez-antonito-jornada-11/",
+          "outlet": "El Gol Digital",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Ceuta",
+      "formation": "Sin confirmar",
+      "summary": "Lobera llegó a principios de noviembre con el Ceuta colista; su idea es atrevida, de balón y ritmo alto. Genera muchos córners (más de 6 por partido) y bastantes remates, pero es la peor defensa de la categoría (38 goles encajados).",
+      "possession": 4,
+      "pressing": 3,
+      "directness": 2,
+      "setPieces": 3,
+      "aggression": 4,
+      "wingPlay": 5,
+      "homeNotes": "En casa genera casi 7 córners y comete muchas faltas (unas 15).",
+      "awayNotes": "Fuera sigue generando bastante por bandas (unos 5,5 córners).",
+      "coach": "Sergio Lobera",
+      "sources": [
+        {
+          "title": "Sergio Lobera, nuevo entrenador del Ceuta",
+          "url": "https://www.elgoldigital.com/futbol/ceuta/sergio-lobera-nuevo-entrenador-ceuta/",
+          "outlet": "El Gol Digital",
+          "date": null
+        },
+        {
+          "title": "Sergio Lobera afronta un gran reto con la AD Ceuta",
+          "url": "https://elfarodeceuta.es/sergio-lobera-afronta-un-qgran-retoq-con-la-ad-ceuta/",
+          "outlet": "El Faro de Ceuta",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    }
+  ]
+}

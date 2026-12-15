@@ -1,0 +1,1322 @@
+{
+  "season": "2026-27",
+  "updatedAt": "2026-12-09",
+  "sources": [
+    "https://www.uefa.com/uefachampionsleague/news/02a8-21717d0c6cb5-03a9a5ff1552-1000--champions-league-league-phase-draw-pots-confirmed/",
+    "https://en.wikipedia.org/wiki/2026%E2%80%9327_UEFA_Champions_League_league_phase",
+    "https://www.si.com/soccer/2026-27-champions-league-draw-confirmed-league-phase-pots",
+    "https://www.uefa.com/uefaeuropaleague/news/02a8-21736c090a44-d0fdd9f91599-1000--europa-league-league-phase-draw-pots-confirmed/",
+    "https://en.wikipedia.org/wiki/2026%E2%80%9327_UEFA_Europa_League_league_phase",
+    "https://www.uefa.com/uefaconferenceleague/news/02a8-21737b647a3a-5340384ad5f6-1000--conference-league-league-phase-draw-pots-confirmed/",
+    "https://en.wikipedia.org/wiki/2026%E2%80%9327_UEFA_Conference_League_league_phase"
+  ],
+  "competitions": {
+    "uefa-cl": [
+      {
+        "name": "Bayern Múnich",
+        "country": "Alemania",
+        "countryCode": "de",
+        "leagueId": "ger-1",
+        "dataName": "Bayern Munich",
+        "kit": {
+          "primary": "#dc052d",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Borussia Dortmund",
+        "country": "Alemania",
+        "countryCode": "de",
+        "leagueId": "ger-1",
+        "dataName": "Dortmund",
+        "kit": {
+          "primary": "#fde100",
+          "secondary": "#000000",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "RB Leipzig",
+        "country": "Alemania",
+        "countryCode": "de",
+        "leagueId": "ger-1",
+        "dataName": "RB Leipzig",
+        "kit": {
+          "primary": "#ffffff",
+          "secondary": "#dd0741",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Stuttgart",
+        "country": "Alemania",
+        "countryCode": "de",
+        "leagueId": "ger-1",
+        "dataName": "Stuttgart",
+        "kit": {
+          "primary": "#ffffff",
+          "secondary": "#e32219",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "LASK Linz",
+        "country": "Austria",
+        "countryCode": "at",
+        "leagueId": "aut-1",
+        "dataName": "LASK",
+        "kit": {
+          "primary": "#000000",
+          "secondary": "#ffffff",
+          "pattern": "stripes"
+        }
+      },
+      {
+        "name": "Sabah",
+        "country": "Azerbaiyán",
+        "countryCode": "az",
+        "leagueId": null,
+        "dataName": null,
+        "kit": {
+          "primary": "#111111",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Brujas",
+        "country": "Bélgica",
+        "countryCode": "be",
+        "leagueId": "bel-1",
+        "dataName": "Club Brugge",
+        "kit": {
+          "primary": "#0067b1",
+          "secondary": "#000000",
+          "pattern": "stripes"
+        }
+      },
+      {
+        "name": "Slavia de Praga",
+        "country": "Chequia",
+        "countryCode": "cz",
+        "leagueId": null,
+        "dataName": null,
+        "kit": {
+          "primary": "#c8102e",
+          "secondary": "#ffffff",
+          "pattern": "halves"
+        }
+      },
+      {
+        "name": "Slovan Bratislava",
+        "country": "Eslovaquia",
+        "countryCode": "sk",
+        "leagueId": null,
+        "dataName": null,
+        "kit": {
+          "primary": "#6cace4",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Atlético de Madrid",
+        "country": "España",
+        "countryCode": "es",
+        "leagueId": "esp-1",
+        "dataName": "Ath Madrid",
+        "kit": {
+          "primary": "#cb3524",
+          "secondary": "#ffffff",
+          "pattern": "stripes"
+        }
+      },
+      {
+        "name": "Barcelona",
+        "country": "España",
+        "countryCode": "es",
+        "leagueId": "esp-1",
+        "dataName": "Barcelona",
+        "kit": {
+          "primary": "#004d98",
+          "secondary": "#a50044",
+          "pattern": "stripes"
+        }
+      },
+      {
+        "name": "Real Betis",
+        "country": "España",
+        "countryCode": "es",
+        "leagueId": "esp-1",
+        "dataName": "Betis",
+        "kit": {
+          "primary": "#00954c",
+          "secondary": "#ffffff",
+          "pattern": "stripes"
+        }
+      },
+      {
+        "name": "Real Madrid",
+        "country": "España",
+        "countryCode": "es",
+        "leagueId": "esp-1",
+        "dataName": "Real Madrid",
+        "kit": {
+          "primary": "#ffffff",
+          "secondary": "#febe10",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Villarreal",
+        "country": "España",
+        "countryCode": "es",
+        "leagueId": "esp-1",
+        "dataName": "Villarreal",
+        "kit": {
+          "primary": "#ffe114",
+          "secondary": "#005187",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Lens",
+        "country": "Francia",
+        "countryCode": "fr",
+        "leagueId": "fra-1",
+        "dataName": "Lens",
+        "kit": {
+          "primary": "#ffd400",
+          "secondary": "#e3000f",
+          "pattern": "sleeves",
+          "sleeves": "#e3000f"
+        }
+      },
+      {
+        "name": "Lille",
+        "country": "Francia",
+        "countryCode": "fr",
+        "leagueId": "fra-1",
+        "dataName": "Lille",
+        "kit": {
+          "primary": "#e01e13",
+          "secondary": "#1a2a5a",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "PSG",
+        "country": "Francia",
+        "countryCode": "fr",
+        "leagueId": "fra-1",
+        "dataName": "Paris SG",
+        "kit": {
+          "primary": "#004170",
+          "secondary": "#da291c",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "AEK Atenas",
+        "country": "Grecia",
+        "countryCode": "gr",
+        "leagueId": "gre-1",
+        "dataName": "AEK",
+        "kit": {
+          "primary": "#ffd700",
+          "secondary": "#000000",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Arsenal",
+        "country": "Inglaterra",
+        "countryCode": "gb",
+        "leagueId": "eng-1",
+        "dataName": "Arsenal",
+        "kit": {
+          "primary": "#ef0107",
+          "secondary": "#ffffff",
+          "pattern": "sleeves",
+          "sleeves": "#ffffff"
+        }
+      },
+      {
+        "name": "Aston Villa",
+        "country": "Inglaterra",
+        "countryCode": "gb",
+        "leagueId": "eng-1",
+        "dataName": "Aston Villa",
+        "kit": {
+          "primary": "#670e36",
+          "secondary": "#95bfe5",
+          "pattern": "sleeves",
+          "sleeves": "#95bfe5"
+        }
+      },
+      {
+        "name": "Liverpool",
+        "country": "Inglaterra",
+        "countryCode": "gb",
+        "leagueId": "eng-1",
+        "dataName": "Liverpool",
+        "kit": {
+          "primary": "#c8102e",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Manchester City",
+        "country": "Inglaterra",
+        "countryCode": "gb",
+        "leagueId": "eng-1",
+        "dataName": "Man City",
+        "kit": {
+          "primary": "#6cabdd",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Manchester United",
+        "country": "Inglaterra",
+        "countryCode": "gb",
+        "leagueId": "eng-1",
+        "dataName": "Man United",
+        "kit": {
+          "primary": "#da291c",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Como",
+        "country": "Italia",
+        "countryCode": "it",
+        "leagueId": "ita-1",
+        "dataName": "Como",
+        "kit": {
+          "primary": "#003e7e",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Inter de Milán",
+        "country": "Italia",
+        "countryCode": "it",
+        "leagueId": "ita-1",
+        "dataName": "Inter",
+        "kit": {
+          "primary": "#0068a8",
+          "secondary": "#000000",
+          "pattern": "stripes"
+        }
+      },
+      {
+        "name": "Nápoles",
+        "country": "Italia",
+        "countryCode": "it",
+        "leagueId": "ita-1",
+        "dataName": "Napoli",
+        "kit": {
+          "primary": "#12a0d7",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Roma",
+        "country": "Italia",
+        "countryCode": "it",
+        "leagueId": "ita-1",
+        "dataName": "Roma",
+        "kit": {
+          "primary": "#8e1f2f",
+          "secondary": "#f0bc42",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Bodø/Glimt",
+        "country": "Noruega",
+        "countryCode": "no",
+        "leagueId": "nor-1",
+        "dataName": "Bodo/Glimt",
+        "kit": {
+          "primary": "#ffd200",
+          "secondary": "#000000",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Viking",
+        "country": "Noruega",
+        "countryCode": "no",
+        "leagueId": "nor-1",
+        "dataName": "Viking",
+        "kit": {
+          "primary": "#002f6c",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Feyenoord",
+        "country": "Países Bajos",
+        "countryCode": "nl",
+        "leagueId": "ned-1",
+        "dataName": "Feyenoord",
+        "kit": {
+          "primary": "#e30613",
+          "secondary": "#ffffff",
+          "pattern": "halves"
+        }
+      },
+      {
+        "name": "PSV Eindhoven",
+        "country": "Países Bajos",
+        "countryCode": "nl",
+        "leagueId": "ned-1",
+        "dataName": "PSV Eindhoven",
+        "kit": {
+          "primary": "#ed1c24",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Oporto",
+        "country": "Portugal",
+        "countryCode": "pt",
+        "leagueId": "por-1",
+        "dataName": "Porto",
+        "kit": {
+          "primary": "#003893",
+          "secondary": "#ffffff",
+          "pattern": "stripes"
+        }
+      },
+      {
+        "name": "Sporting de Portugal",
+        "country": "Portugal",
+        "countryCode": "pt",
+        "leagueId": "por-1",
+        "dataName": "Sp Lisbon",
+        "kit": {
+          "primary": "#008057",
+          "secondary": "#ffffff",
+          "pattern": "hoops"
+        }
+      },
+      {
+        "name": "Fenerbahçe",
+        "country": "Turquía",
+        "countryCode": "tr",
+        "leagueId": "tur-1",
+        "dataName": "Fenerbahce",
+        "kit": {
+          "primary": "#163962",
+          "secondary": "#ffed00",
+          "pattern": "stripes"
+        }
+      },
+      {
+        "name": "Galatasaray",
+        "country": "Turquía",
+        "countryCode": "tr",
+        "leagueId": "tur-1",
+        "dataName": "Galatasaray",
+        "kit": {
+          "primary": "#fdb912",
+          "secondary": "#a90432",
+          "pattern": "halves"
+        }
+      },
+      {
+        "name": "Shakhtar Donetsk",
+        "country": "Ucrania",
+        "countryCode": "ua",
+        "leagueId": null,
+        "dataName": null,
+        "kit": {
+          "primary": "#f47321",
+          "secondary": "#000000",
+          "pattern": "stripes"
+        }
+      }
+    ],
+    "uefa-el": [
+      {
+        "name": "Bayer Leverkusen",
+        "country": "Alemania",
+        "countryCode": "de",
+        "leagueId": "ger-1",
+        "dataName": "Leverkusen",
+        "kit": {
+          "primary": "#e32221",
+          "secondary": "#000000",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Hoffenheim",
+        "country": "Alemania",
+        "countryCode": "de",
+        "leagueId": "ger-1",
+        "dataName": "Hoffenheim",
+        "kit": {
+          "primary": "#1961b5",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Ararat-Armenia",
+        "country": "Armenia",
+        "countryCode": "am",
+        "leagueId": null,
+        "dataName": null,
+        "kit": {
+          "primary": "#ffffff",
+          "secondary": "#c9a227",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Red Bull Salzburgo",
+        "country": "Austria",
+        "countryCode": "at",
+        "leagueId": "aut-1",
+        "dataName": "Salzburg",
+        "kit": {
+          "primary": "#ffffff",
+          "secondary": "#e2001a",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Sturm Graz",
+        "country": "Austria",
+        "countryCode": "at",
+        "leagueId": "aut-1",
+        "dataName": "Sturm Graz",
+        "kit": {
+          "primary": "#000000",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Anderlecht",
+        "country": "Bélgica",
+        "countryCode": "be",
+        "leagueId": "bel-1",
+        "dataName": "Anderlecht",
+        "kit": {
+          "primary": "#4b2e83",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Union Saint-Gilloise",
+        "country": "Bélgica",
+        "countryCode": "be",
+        "leagueId": "bel-1",
+        "dataName": "St. Gilloise",
+        "kit": {
+          "primary": "#ffd700",
+          "secondary": "#003da5",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Levski Sofía",
+        "country": "Bulgaria",
+        "countryCode": "bg",
+        "leagueId": null,
+        "dataName": null,
+        "kit": {
+          "primary": "#0047ab",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Sparta de Praga",
+        "country": "Chequia",
+        "countryCode": "cz",
+        "leagueId": null,
+        "dataName": null,
+        "kit": {
+          "primary": "#a50021",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Viktoria Plzeň",
+        "country": "Chequia",
+        "countryCode": "cz",
+        "leagueId": null,
+        "dataName": null,
+        "kit": {
+          "primary": "#c8102e",
+          "secondary": "#0033a0",
+          "pattern": "halves"
+        }
+      },
+      {
+        "name": "Omonia",
+        "country": "Chipre",
+        "countryCode": "cy",
+        "leagueId": null,
+        "dataName": null,
+        "kit": {
+          "primary": "#00843d",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Dinamo Zagreb",
+        "country": "Croacia",
+        "countryCode": "hr",
+        "leagueId": null,
+        "dataName": null,
+        "kit": {
+          "primary": "#0033a0",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Celtic",
+        "country": "Escocia",
+        "countryCode": "gb",
+        "leagueId": "sco-1",
+        "dataName": "Celtic",
+        "kit": {
+          "primary": "#018749",
+          "secondary": "#ffffff",
+          "pattern": "hoops"
+        }
+      },
+      {
+        "name": "Celje",
+        "country": "Eslovenia",
+        "countryCode": "si",
+        "leagueId": null,
+        "dataName": null,
+        "kit": {
+          "primary": "#0b1f4b",
+          "secondary": "#f2c200",
+          "pattern": "sleeves",
+          "sleeves": "#1d4fd8"
+        }
+      },
+      {
+        "name": "Celta de Vigo",
+        "country": "España",
+        "countryCode": "es",
+        "leagueId": "esp-1",
+        "dataName": "Celta",
+        "kit": {
+          "primary": "#8ac3ee",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Real Sociedad",
+        "country": "España",
+        "countryCode": "es",
+        "leagueId": "esp-1",
+        "dataName": "Sociedad",
+        "kit": {
+          "primary": "#0067b1",
+          "secondary": "#ffffff",
+          "pattern": "stripes"
+        }
+      },
+      {
+        "name": "Olympique de Lyon",
+        "country": "Francia",
+        "countryCode": "fr",
+        "leagueId": "fra-1",
+        "dataName": "Lyon",
+        "kit": {
+          "primary": "#ffffff",
+          "secondary": "#1d3d8e",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Olympique de Marsella",
+        "country": "Francia",
+        "countryCode": "fr",
+        "leagueId": "fra-1",
+        "dataName": "Marseille",
+        "kit": {
+          "primary": "#ffffff",
+          "secondary": "#2faee0",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Rennes",
+        "country": "Francia",
+        "countryCode": "fr",
+        "leagueId": "fra-1",
+        "dataName": "Rennes",
+        "kit": {
+          "primary": "#e2001a",
+          "secondary": "#000000",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "OFI Creta",
+        "country": "Grecia",
+        "countryCode": "gr",
+        "leagueId": "gre-1",
+        "dataName": "OFI Crete",
+        "kit": {
+          "primary": "#000000",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Olympiacos",
+        "country": "Grecia",
+        "countryCode": "gr",
+        "leagueId": "gre-1",
+        "dataName": "Olympiakos",
+        "kit": {
+          "primary": "#e30613",
+          "secondary": "#ffffff",
+          "pattern": "stripes"
+        }
+      },
+      {
+        "name": "Ferencváros",
+        "country": "Hungría",
+        "countryCode": "hu",
+        "leagueId": null,
+        "dataName": null,
+        "kit": {
+          "primary": "#00843d",
+          "secondary": "#ffffff",
+          "pattern": "stripes"
+        }
+      },
+      {
+        "name": "Bournemouth",
+        "country": "Inglaterra",
+        "countryCode": "gb",
+        "leagueId": "eng-1",
+        "dataName": "Bournemouth",
+        "kit": {
+          "primary": "#da291c",
+          "secondary": "#000000",
+          "pattern": "stripes"
+        }
+      },
+      {
+        "name": "Crystal Palace",
+        "country": "Inglaterra",
+        "countryCode": "gb",
+        "leagueId": "eng-1",
+        "dataName": "Crystal Palace",
+        "kit": {
+          "primary": "#1b458f",
+          "secondary": "#c4122e",
+          "pattern": "stripes"
+        }
+      },
+      {
+        "name": "Sunderland",
+        "country": "Inglaterra",
+        "countryCode": "gb",
+        "leagueId": "eng-1",
+        "dataName": "Sunderland",
+        "kit": {
+          "primary": "#eb172b",
+          "secondary": "#ffffff",
+          "pattern": "stripes"
+        }
+      },
+      {
+        "name": "Hapoel Beer Sheva",
+        "country": "Israel",
+        "countryCode": "il",
+        "leagueId": null,
+        "dataName": null,
+        "kit": {
+          "primary": "#e30613",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Juventus",
+        "country": "Italia",
+        "countryCode": "it",
+        "leagueId": "ita-1",
+        "dataName": "Juventus",
+        "kit": {
+          "primary": "#ffffff",
+          "secondary": "#000000",
+          "pattern": "stripes"
+        }
+      },
+      {
+        "name": "Milan",
+        "country": "Italia",
+        "countryCode": "it",
+        "leagueId": "ita-1",
+        "dataName": "Milan",
+        "kit": {
+          "primary": "#fb090b",
+          "secondary": "#000000",
+          "pattern": "stripes"
+        }
+      },
+      {
+        "name": "Lillestrøm",
+        "country": "Noruega",
+        "countryCode": "no",
+        "leagueId": "nor-1",
+        "dataName": "Lillestrom",
+        "kit": {
+          "primary": "#ffd700",
+          "secondary": "#000000",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "AZ Alkmaar",
+        "country": "Países Bajos",
+        "countryCode": "nl",
+        "leagueId": "ned-1",
+        "dataName": "AZ Alkmaar",
+        "kit": {
+          "primary": "#e30613",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "NEC Nijmegen",
+        "country": "Países Bajos",
+        "countryCode": "nl",
+        "leagueId": "ned-1",
+        "dataName": "Nijmegen",
+        "kit": {
+          "primary": "#e30613",
+          "secondary": "#00843d",
+          "pattern": "halves"
+        }
+      },
+      {
+        "name": "Jagiellonia",
+        "country": "Polonia",
+        "countryCode": "pl",
+        "leagueId": "pol-1",
+        "dataName": "Jagiellonia",
+        "kit": {
+          "primary": "#ffd200",
+          "secondary": "#d71920",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Lech Poznań",
+        "country": "Polonia",
+        "countryCode": "pl",
+        "leagueId": "pol-1",
+        "dataName": "Lech Poznan",
+        "kit": {
+          "primary": "#005aa7",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Benfica",
+        "country": "Portugal",
+        "countryCode": "pt",
+        "leagueId": "por-1",
+        "dataName": "Benfica",
+        "kit": {
+          "primary": "#e30613",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Torreense",
+        "country": "Portugal",
+        "countryCode": "pt",
+        "leagueId": null,
+        "dataName": null,
+        "kit": {
+          "primary": "#1c3f94",
+          "secondary": "#8b1a2b",
+          "pattern": "halves"
+        }
+      },
+      {
+        "name": "Beşiktaş",
+        "country": "Turquía",
+        "countryCode": "tr",
+        "leagueId": "tur-1",
+        "dataName": "Besiktas",
+        "kit": {
+          "primary": "#000000",
+          "secondary": "#ffffff",
+          "pattern": "stripes"
+        }
+      }
+    ],
+    "uefa-ecl": [
+      {
+        "name": "Egnatia",
+        "country": "Albania",
+        "countryCode": "al",
+        "leagueId": null,
+        "dataName": null,
+        "kit": {
+          "primary": "#d71920",
+          "secondary": "#000000",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Friburgo",
+        "country": "Alemania",
+        "countryCode": "de",
+        "leagueId": "ger-1",
+        "dataName": "Freiburg",
+        "kit": {
+          "primary": "#e2001a",
+          "secondary": "#000000",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Inter Club d'Escaldes",
+        "country": "Andorra",
+        "countryCode": "ad",
+        "leagueId": null,
+        "dataName": null,
+        "kit": {
+          "primary": "#0047ab",
+          "secondary": "#000000",
+          "pattern": "stripes"
+        }
+      },
+      {
+        "name": "Gante",
+        "country": "Bélgica",
+        "countryCode": "be",
+        "leagueId": "bel-1",
+        "dataName": "Gent",
+        "kit": {
+          "primary": "#0055a4",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Sint-Truiden",
+        "country": "Bélgica",
+        "countryCode": "be",
+        "leagueId": "bel-1",
+        "dataName": "St Truiden",
+        "kit": {
+          "primary": "#ffde00",
+          "secondary": "#0033a0",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Borac Banja Luka",
+        "country": "Bosnia y Herzegovina",
+        "countryCode": "ba",
+        "leagueId": null,
+        "dataName": null,
+        "kit": {
+          "primary": "#e30613",
+          "secondary": "#0033a0",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "CSKA Sofía",
+        "country": "Bulgaria",
+        "countryCode": "bg",
+        "leagueId": null,
+        "dataName": null,
+        "kit": {
+          "primary": "#e30613",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Jablonec",
+        "country": "Chequia",
+        "countryCode": "cz",
+        "leagueId": null,
+        "dataName": null,
+        "kit": {
+          "primary": "#006a35",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Pafos",
+        "country": "Chipre",
+        "countryCode": "cy",
+        "leagueId": null,
+        "dataName": null,
+        "kit": {
+          "primary": "#1f3f8b",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Hajduk Split",
+        "country": "Croacia",
+        "countryCode": "hr",
+        "leagueId": null,
+        "dataName": null,
+        "kit": {
+          "primary": "#ffffff",
+          "secondary": "#003da5",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Aarhus",
+        "country": "Dinamarca",
+        "countryCode": "dk",
+        "leagueId": "den-1",
+        "dataName": "Aarhus",
+        "kit": {
+          "primary": "#ffffff",
+          "secondary": "#0033a0",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Copenhague",
+        "country": "Dinamarca",
+        "countryCode": "dk",
+        "leagueId": "den-1",
+        "dataName": "FC Copenhagen",
+        "kit": {
+          "primary": "#ffffff",
+          "secondary": "#0a2a6b",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Midtjylland",
+        "country": "Dinamarca",
+        "countryCode": "dk",
+        "leagueId": "den-1",
+        "dataName": "Midtjylland",
+        "kit": {
+          "primary": "#000000",
+          "secondary": "#e30613",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Nordsjælland",
+        "country": "Dinamarca",
+        "countryCode": "dk",
+        "leagueId": "den-1",
+        "dataName": "Nordsjaelland",
+        "kit": {
+          "primary": "#e2001a",
+          "secondary": "#ffd200",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Hearts",
+        "country": "Escocia",
+        "countryCode": "gb",
+        "leagueId": "sco-1",
+        "dataName": "Hearts",
+        "kit": {
+          "primary": "#8b1a3a",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Getafe",
+        "country": "España",
+        "countryCode": "es",
+        "leagueId": "esp-1",
+        "dataName": "Getafe",
+        "kit": {
+          "primary": "#005999",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "KuPS",
+        "country": "Finlandia",
+        "countryCode": "fi",
+        "leagueId": "fin-1",
+        "dataName": "KuPS",
+        "kit": {
+          "primary": "#ffd200",
+          "secondary": "#000000",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Mónaco",
+        "country": "Francia",
+        "countryCode": "fr",
+        "leagueId": "fra-1",
+        "dataName": "Monaco",
+        "kit": {
+          "primary": "#e7192d",
+          "secondary": "#ffffff",
+          "pattern": "halves"
+        }
+      },
+      {
+        "name": "Iberia 1999",
+        "country": "Georgia",
+        "countryCode": "ge",
+        "leagueId": null,
+        "dataName": null,
+        "kit": {
+          "primary": "#c8102e",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Lincoln Red Imps",
+        "country": "Gibraltar",
+        "countryCode": "gi",
+        "leagueId": null,
+        "dataName": null,
+        "kit": {
+          "primary": "#e30613",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Panathinaikos",
+        "country": "Grecia",
+        "countryCode": "gr",
+        "leagueId": "gre-1",
+        "dataName": "Panathinaikos",
+        "kit": {
+          "primary": "#007a3d",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Brighton",
+        "country": "Inglaterra",
+        "countryCode": "gb",
+        "leagueId": "eng-1",
+        "dataName": "Brighton",
+        "kit": {
+          "primary": "#0057b8",
+          "secondary": "#ffffff",
+          "pattern": "stripes"
+        }
+      },
+      {
+        "name": "Atalanta",
+        "country": "Italia",
+        "countryCode": "it",
+        "leagueId": "ita-1",
+        "dataName": "Atalanta",
+        "kit": {
+          "primary": "#1e71b8",
+          "secondary": "#000000",
+          "pattern": "stripes"
+        }
+      },
+      {
+        "name": "Kairat Almaty",
+        "country": "Kazajistán",
+        "countryCode": "kz",
+        "leagueId": null,
+        "dataName": null,
+        "kit": {
+          "primary": "#ffd200",
+          "secondary": "#000000",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Riga FC",
+        "country": "Letonia",
+        "countryCode": "lv",
+        "leagueId": null,
+        "dataName": null,
+        "kit": {
+          "primary": "#0b2265",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Kauno Žalgiris",
+        "country": "Lituania",
+        "countryCode": "lt",
+        "leagueId": null,
+        "dataName": null,
+        "kit": {
+          "primary": "#006633",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Brann",
+        "country": "Noruega",
+        "countryCode": "no",
+        "leagueId": "nor-1",
+        "dataName": "Brann",
+        "kit": {
+          "primary": "#e30613",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Ajax",
+        "country": "Países Bajos",
+        "countryCode": "nl",
+        "leagueId": "ned-1",
+        "dataName": "Ajax",
+        "kit": {
+          "primary": "#ffffff",
+          "secondary": "#d2122e",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Twente",
+        "country": "Países Bajos",
+        "countryCode": "nl",
+        "leagueId": "ned-1",
+        "dataName": "Twente",
+        "kit": {
+          "primary": "#e30613",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Sporting de Braga",
+        "country": "Portugal",
+        "countryCode": "pt",
+        "leagueId": "por-1",
+        "dataName": "Sp Braga",
+        "kit": {
+          "primary": "#d4001c",
+          "secondary": "#ffffff",
+          "pattern": "sleeves",
+          "sleeves": "#ffffff"
+        }
+      },
+      {
+        "name": "Universitatea Craiova",
+        "country": "Rumanía",
+        "countryCode": "ro",
+        "leagueId": "rou-1",
+        "dataName": "Univ. Craiova",
+        "kit": {
+          "primary": "#00a0e3",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Estrella Roja",
+        "country": "Serbia",
+        "countryCode": "rs",
+        "leagueId": null,
+        "dataName": null,
+        "kit": {
+          "primary": "#e30613",
+          "secondary": "#ffffff",
+          "pattern": "stripes"
+        }
+      },
+      {
+        "name": "Mjällby",
+        "country": "Suecia",
+        "countryCode": "se",
+        "leagueId": "swe-1",
+        "dataName": "Mjallby",
+        "kit": {
+          "primary": "#ffd200",
+          "secondary": "#000000",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Lugano",
+        "country": "Suiza",
+        "countryCode": "ch",
+        "leagueId": "sui-1",
+        "dataName": "Lugano",
+        "kit": {
+          "primary": "#000000",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Thun",
+        "country": "Suiza",
+        "countryCode": "ch",
+        "leagueId": "sui-1",
+        "dataName": "Thun",
+        "kit": {
+          "primary": "#e30613",
+          "secondary": "#ffffff",
+          "pattern": "plain"
+        }
+      },
+      {
+        "name": "Trabzonspor",
+        "country": "Turquía",
+        "countryCode": "tr",
+        "leagueId": "tur-1",
+        "dataName": "Trabzonspor",
+        "kit": {
+          "primary": "#821a3d",
+          "secondary": "#6cbde9",
+          "pattern": "stripes"
+        }
+      }
+    ]
+  }
+}

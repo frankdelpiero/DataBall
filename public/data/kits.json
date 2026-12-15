@@ -1,0 +1,2728 @@
+{
+  "esp-1": {
+    "Alaves": {
+      "primary": "#1f4fa3",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Ath Bilbao": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Ath Madrid": {
+      "primary": "#cb3524",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Barcelona": {
+      "primary": "#004d98",
+      "secondary": "#a50044",
+      "pattern": "stripes"
+    },
+    "Betis": {
+      "primary": "#00954c",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Celta": {
+      "primary": "#8ac3ee",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Elche": {
+      "primary": "#ffffff",
+      "secondary": "#00843d",
+      "pattern": "plain"
+    },
+    "Espanol": {
+      "primary": "#1f5fb4",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Getafe": {
+      "primary": "#005999",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "La Coruna": {
+      "primary": "#1f5fb4",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Levante": {
+      "primary": "#004b9b",
+      "secondary": "#a50044",
+      "pattern": "stripes"
+    },
+    "Malaga": {
+      "primary": "#5aa0e0",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Osasuna": {
+      "primary": "#d1001f",
+      "secondary": "#0a1f44",
+      "pattern": "plain"
+    },
+    "Real Madrid": {
+      "primary": "#ffffff",
+      "secondary": "#c9a227",
+      "pattern": "plain"
+    },
+    "Santander": {
+      "primary": "#ffffff",
+      "secondary": "#00843d",
+      "pattern": "plain"
+    },
+    "Sevilla": {
+      "primary": "#ffffff",
+      "secondary": "#d4011d",
+      "pattern": "plain"
+    },
+    "Sociedad": {
+      "primary": "#0067b1",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Valencia": {
+      "primary": "#ffffff",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Vallecano": {
+      "primary": "#ffffff",
+      "secondary": "#e2001a",
+      "pattern": "sash"
+    },
+    "Villarreal": {
+      "primary": "#ffe667",
+      "secondary": "#005187",
+      "pattern": "plain"
+    }
+  },
+  "esp-2": {
+    "Albacete": {
+      "primary": "#ffffff",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Almeria": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Andorra": {
+      "primary": "#1a2a6c",
+      "secondary": "#c8102e",
+      "pattern": "plain"
+    },
+    "Burgos": {
+      "primary": "#ffffff",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Cadiz": {
+      "primary": "#ffd200",
+      "secondary": "#004b9b",
+      "pattern": "plain"
+    },
+    "Castellon": {
+      "primary": "#111111",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Celta B": {
+      "primary": "#8ac3ee",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Ceuta": {
+      "primary": "#ffffff",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Cordoba": {
+      "primary": "#00843d",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Eibar": {
+      "primary": "#004b9b",
+      "secondary": "#a50034",
+      "pattern": "stripes"
+    },
+    "Eldense": {
+      "primary": "#d1001f",
+      "secondary": "#003b8e",
+      "pattern": "stripes"
+    },
+    "Girona": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Granada": {
+      "primary": "#d1001f",
+      "secondary": "#ffffff",
+      "pattern": "hoops"
+    },
+    "Las Palmas": {
+      "primary": "#ffe000",
+      "secondary": "#0055a5",
+      "pattern": "plain"
+    },
+    "Leganes": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Mallorca": {
+      "primary": "#d1001f",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Oviedo": {
+      "primary": "#0047ab",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Sabadell": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "halves"
+    },
+    "Sociedad B": {
+      "primary": "#0067b1",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Sp Gijon": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Tenerife": {
+      "primary": "#ffffff",
+      "secondary": "#0047ab",
+      "pattern": "plain"
+    },
+    "Valladolid": {
+      "primary": "#5b2a86",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    }
+  },
+  "eng-1": {
+    "Arsenal": {
+      "primary": "#ef0107",
+      "secondary": "#ffffff",
+      "pattern": "sleeves",
+      "sleeves": "#ffffff"
+    },
+    "Aston Villa": {
+      "primary": "#7a003c",
+      "secondary": "#95bfe5",
+      "pattern": "sleeves",
+      "sleeves": "#95bfe5"
+    },
+    "Bournemouth": {
+      "primary": "#da291c",
+      "secondary": "#111111",
+      "pattern": "stripes"
+    },
+    "Brentford": {
+      "primary": "#e30613",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Brighton": {
+      "primary": "#0057b8",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Chelsea": {
+      "primary": "#034694",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Coventry": {
+      "primary": "#6cace4",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Crystal Palace": {
+      "primary": "#1b458f",
+      "secondary": "#c4122e",
+      "pattern": "stripes"
+    },
+    "Everton": {
+      "primary": "#003399",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Fulham": {
+      "primary": "#ffffff",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Hull": {
+      "primary": "#f5a12d",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Ipswich": {
+      "primary": "#0044a9",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Leeds": {
+      "primary": "#ffffff",
+      "secondary": "#1d428a",
+      "pattern": "plain"
+    },
+    "Liverpool": {
+      "primary": "#c8102e",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Man City": {
+      "primary": "#6cabdd",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Man United": {
+      "primary": "#da291c",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Newcastle": {
+      "primary": "#111111",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Nott'm Forest": {
+      "primary": "#dd0000",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Sunderland": {
+      "primary": "#eb172b",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Tottenham": {
+      "primary": "#ffffff",
+      "secondary": "#132257",
+      "pattern": "plain"
+    }
+  },
+  "eng-2": {
+    "Birmingham": {
+      "primary": "#0000ff",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Blackburn": {
+      "primary": "#009ee0",
+      "secondary": "#ffffff",
+      "pattern": "halves"
+    },
+    "Bolton": {
+      "primary": "#ffffff",
+      "secondary": "#263c7e",
+      "pattern": "plain"
+    },
+    "Bristol City": {
+      "primary": "#e21b23",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Burnley": {
+      "primary": "#6c1d45",
+      "secondary": "#99d6ea",
+      "pattern": "sleeves",
+      "sleeves": "#99d6ea"
+    },
+    "Cardiff": {
+      "primary": "#0070b5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Charlton": {
+      "primary": "#d4021d",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Derby": {
+      "primary": "#ffffff",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Lincoln": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Middlesbrough": {
+      "primary": "#e11b22",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Millwall": {
+      "primary": "#001d5e",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Norwich": {
+      "primary": "#fff200",
+      "secondary": "#00a650",
+      "pattern": "plain"
+    },
+    "Portsmouth": {
+      "primary": "#001489",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Preston": {
+      "primary": "#ffffff",
+      "secondary": "#0a1f5c",
+      "pattern": "plain"
+    },
+    "QPR": {
+      "primary": "#1d5ba4",
+      "secondary": "#ffffff",
+      "pattern": "hoops"
+    },
+    "Sheffield United": {
+      "primary": "#ee2737",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Southampton": {
+      "primary": "#d71920",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Stoke": {
+      "primary": "#e03a3e",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Swansea": {
+      "primary": "#ffffff",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Watford": {
+      "primary": "#fbee23",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "West Brom": {
+      "primary": "#122f67",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "West Ham": {
+      "primary": "#7a263a",
+      "secondary": "#1bb1e7",
+      "pattern": "sleeves",
+      "sleeves": "#1bb1e7"
+    },
+    "Wolves": {
+      "primary": "#fdb913",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Wrexham": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    }
+  },
+  "ita-1": {
+    "Atalanta": {
+      "primary": "#1e71b8",
+      "secondary": "#111111",
+      "pattern": "stripes"
+    },
+    "Bologna": {
+      "primary": "#a21c26",
+      "secondary": "#1a2f48",
+      "pattern": "stripes"
+    },
+    "Cagliari": {
+      "primary": "#a50f2d",
+      "secondary": "#002350",
+      "pattern": "halves"
+    },
+    "Como": {
+      "primary": "#003b7a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Fiorentina": {
+      "primary": "#5b2a86",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Frosinone": {
+      "primary": "#ffd700",
+      "secondary": "#0047ab",
+      "pattern": "plain"
+    },
+    "Genoa": {
+      "primary": "#a50f2d",
+      "secondary": "#002350",
+      "pattern": "halves"
+    },
+    "Inter": {
+      "primary": "#0068a8",
+      "secondary": "#111111",
+      "pattern": "stripes"
+    },
+    "Juventus": {
+      "primary": "#111111",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Lazio": {
+      "primary": "#87d8f7",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Lecce": {
+      "primary": "#ffd700",
+      "secondary": "#e2001a",
+      "pattern": "stripes"
+    },
+    "Milan": {
+      "primary": "#fb090b",
+      "secondary": "#111111",
+      "pattern": "stripes"
+    },
+    "Monza": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Napoli": {
+      "primary": "#12a0d7",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Parma": {
+      "primary": "#ffffff",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Roma": {
+      "primary": "#8e1f2f",
+      "secondary": "#f0bc42",
+      "pattern": "plain"
+    },
+    "Sassuolo": {
+      "primary": "#00a752",
+      "secondary": "#111111",
+      "pattern": "stripes"
+    },
+    "Torino": {
+      "primary": "#8a1e03",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Udinese": {
+      "primary": "#111111",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Venezia": {
+      "primary": "#111111",
+      "secondary": "#f47920",
+      "pattern": "plain"
+    }
+  },
+  "ita-2": {
+    "Arezzo": {
+      "primary": "#8b1a2f",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Ascoli": {
+      "primary": "#111111",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Avellino": {
+      "primary": "#00843d",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Benevento": {
+      "primary": "#ffd200",
+      "secondary": "#d1001f",
+      "pattern": "stripes"
+    },
+    "Carrarese": {
+      "primary": "#ffd200",
+      "secondary": "#003b8e",
+      "pattern": "stripes"
+    },
+    "Catanzaro": {
+      "primary": "#ffd200",
+      "secondary": "#d1001f",
+      "pattern": "halves"
+    },
+    "Cesena": {
+      "primary": "#ffffff",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Cremonese": {
+      "primary": "#9c9c9c",
+      "secondary": "#d1001f",
+      "pattern": "stripes"
+    },
+    "Empoli": {
+      "primary": "#005bac",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Juve Stabia": {
+      "primary": "#ffd200",
+      "secondary": "#003b8e",
+      "pattern": "plain"
+    },
+    "Mantova": {
+      "primary": "#ffffff",
+      "secondary": "#d1001f",
+      "pattern": "sash"
+    },
+    "Modena": {
+      "primary": "#ffd200",
+      "secondary": "#003b8e",
+      "pattern": "plain"
+    },
+    "Padova": {
+      "primary": "#ffffff",
+      "secondary": "#d1001f",
+      "pattern": "plain"
+    },
+    "Palermo": {
+      "primary": "#f5a9c4",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Pisa": {
+      "primary": "#111111",
+      "secondary": "#0047ab",
+      "pattern": "stripes"
+    },
+    "Sampdoria": {
+      "primary": "#1b5fac",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Sudtirol": {
+      "primary": "#ffffff",
+      "secondary": "#d1001f",
+      "pattern": "plain"
+    },
+    "Verona": {
+      "primary": "#002f6c",
+      "secondary": "#ffd200",
+      "pattern": "plain"
+    },
+    "Vicenza": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Virtus Entella": {
+      "primary": "#7ec8f0",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    }
+  },
+  "ger-1": {
+    "Augsburg": {
+      "primary": "#ffffff",
+      "secondary": "#ba3733",
+      "pattern": "plain"
+    },
+    "Bayern Munich": {
+      "primary": "#dc052d",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Dortmund": {
+      "primary": "#fde100",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Ein Frankfurt": {
+      "primary": "#111111",
+      "secondary": "#e1000f",
+      "pattern": "plain"
+    },
+    "Elversberg": {
+      "primary": "#ffffff",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "FC Koln": {
+      "primary": "#ffffff",
+      "secondary": "#ed1c24",
+      "pattern": "plain"
+    },
+    "Freiburg": {
+      "primary": "#e2001a",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Hamburg": {
+      "primary": "#ffffff",
+      "secondary": "#e2001a",
+      "pattern": "plain"
+    },
+    "Hoffenheim": {
+      "primary": "#1961b5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Leverkusen": {
+      "primary": "#e32221",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "M'gladbach": {
+      "primary": "#ffffff",
+      "secondary": "#00a650",
+      "pattern": "plain"
+    },
+    "Mainz": {
+      "primary": "#c3141e",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Paderborn": {
+      "primary": "#00387b",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "RB Leipzig": {
+      "primary": "#ffffff",
+      "secondary": "#dd0741",
+      "pattern": "plain"
+    },
+    "Schalke 04": {
+      "primary": "#004d9d",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Stuttgart": {
+      "primary": "#ffffff",
+      "secondary": "#e32219",
+      "pattern": "plain"
+    },
+    "Union Berlin": {
+      "primary": "#eb1923",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Werder Bremen": {
+      "primary": "#1d9053",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    }
+  },
+  "ger-2": {
+    "Bielefeld": {
+      "primary": "#004e95",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Bochum": {
+      "primary": "#005ca9",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Braunschweig": {
+      "primary": "#ffd200",
+      "secondary": "#003b8e",
+      "pattern": "plain"
+    },
+    "Cottbus": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Darmstadt": {
+      "primary": "#004e9e",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Dresden": {
+      "primary": "#ffd200",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Greuther Furth": {
+      "primary": "#00843d",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Heidenheim": {
+      "primary": "#e2001a",
+      "secondary": "#0055a5",
+      "pattern": "plain"
+    },
+    "Hannover": {
+      "primary": "#c8102e",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Hertha": {
+      "primary": "#005ca9",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Holstein Kiel": {
+      "primary": "#00418f",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Kaiserslautern": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Karlsruhe": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Magdeburg": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Nurnberg": {
+      "primary": "#9b1b30",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Osnabruck": {
+      "primary": "#5b2a86",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "St Pauli": {
+      "primary": "#6b3e26",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Wolfsburg": {
+      "primary": "#65b32e",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    }
+  },
+  "fra-1": {
+    "Angers": {
+      "primary": "#111111",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Auxerre": {
+      "primary": "#ffffff",
+      "secondary": "#0055a5",
+      "pattern": "plain"
+    },
+    "Brest": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Le Havre": {
+      "primary": "#7ec8f0",
+      "secondary": "#002a5c",
+      "pattern": "halves"
+    },
+    "Le Mans": {
+      "primary": "#d1001f",
+      "secondary": "#ffd200",
+      "pattern": "plain"
+    },
+    "Lens": {
+      "primary": "#ffd200",
+      "secondary": "#e2001a",
+      "pattern": "sleeves",
+      "sleeves": "#e2001a"
+    },
+    "Lille": {
+      "primary": "#e01e13",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Lorient": {
+      "primary": "#f58220",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Lyon": {
+      "primary": "#ffffff",
+      "secondary": "#0047ab",
+      "pattern": "plain"
+    },
+    "Marseille": {
+      "primary": "#ffffff",
+      "secondary": "#2faee0",
+      "pattern": "plain"
+    },
+    "Monaco": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "halves"
+    },
+    "Nice": {
+      "primary": "#e2001a",
+      "secondary": "#111111",
+      "pattern": "stripes"
+    },
+    "Paris FC": {
+      "primary": "#0a1f44",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Paris SG": {
+      "primary": "#004170",
+      "secondary": "#da291c",
+      "pattern": "plain"
+    },
+    "Rennes": {
+      "primary": "#e2001a",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Strasbourg": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Toulouse": {
+      "primary": "#5b2a86",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Troyes": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    }
+  },
+  "fra-2": {
+    "Annecy": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Boulogne": {
+      "primary": "#e2001a",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Clermont": {
+      "primary": "#c8102e",
+      "secondary": "#003b8e",
+      "pattern": "plain"
+    },
+    "Dijon": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Dunkerque": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Grenoble": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Guingamp": {
+      "primary": "#e2001a",
+      "secondary": "#111111",
+      "pattern": "stripes"
+    },
+    "Laval": {
+      "primary": "#f58220",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Metz": {
+      "primary": "#8b1a2f",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Montpellier": {
+      "primary": "#0a1f44",
+      "secondary": "#f58220",
+      "pattern": "plain"
+    },
+    "Nancy": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Nantes": {
+      "primary": "#fce300",
+      "secondary": "#00843d",
+      "pattern": "plain"
+    },
+    "Pau FC": {
+      "primary": "#ffd200",
+      "secondary": "#003b8e",
+      "pattern": "plain"
+    },
+    "Red Star": {
+      "primary": "#00843d",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Reims": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "sleeves",
+      "sleeves": "#ffffff"
+    },
+    "Rodez": {
+      "primary": "#e2001a",
+      "secondary": "#ffd200",
+      "pattern": "plain"
+    },
+    "Sochaux": {
+      "primary": "#ffd200",
+      "secondary": "#003b8e",
+      "pattern": "plain"
+    },
+    "St Etienne": {
+      "primary": "#009639",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    }
+  },
+  "ned-1": {
+    "AZ Alkmaar": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Ajax": {
+      "primary": "#ffffff",
+      "secondary": "#d2122e",
+      "pattern": "stripes"
+    },
+    "Cambuur": {
+      "primary": "#ffd200",
+      "secondary": "#0055a5",
+      "pattern": "plain"
+    },
+    "Den Haag": {
+      "primary": "#00843d",
+      "secondary": "#ffd200",
+      "pattern": "halves"
+    },
+    "Excelsior": {
+      "primary": "#e2001a",
+      "secondary": "#111111",
+      "pattern": "stripes"
+    },
+    "Feyenoord": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "halves"
+    },
+    "For Sittard": {
+      "primary": "#ffd200",
+      "secondary": "#00843d",
+      "pattern": "plain"
+    },
+    "Go Ahead Eagles": {
+      "primary": "#e2001a",
+      "secondary": "#ffd200",
+      "pattern": "halves"
+    },
+    "Groningen": {
+      "primary": "#00843d",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Heerenveen": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Nijmegen": {
+      "primary": "#e2001a",
+      "secondary": "#00843d",
+      "pattern": "stripes"
+    },
+    "PSV Eindhoven": {
+      "primary": "#ed1c24",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Sparta Rotterdam": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Telstar": {
+      "primary": "#ffffff",
+      "secondary": "#0055a5",
+      "pattern": "plain"
+    },
+    "Twente": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Utrecht": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Willem II": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Zwolle": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    }
+  },
+  "por-1": {
+    "Academico Viseu": {
+      "primary": "#111111",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Alverca": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Arouca": {
+      "primary": "#ffd200",
+      "secondary": "#003b8e",
+      "pattern": "plain"
+    },
+    "Benfica": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Casa Pia": {
+      "primary": "#111111",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Estoril": {
+      "primary": "#ffd200",
+      "secondary": "#0055a5",
+      "pattern": "stripes"
+    },
+    "Estrela": {
+      "primary": "#e2001a",
+      "secondary": "#00843d",
+      "pattern": "plain"
+    },
+    "Famalicao": {
+      "primary": "#ffffff",
+      "secondary": "#0055a5",
+      "pattern": "plain"
+    },
+    "Gil Vicente": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Guimaraes": {
+      "primary": "#ffffff",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Maritimo": {
+      "primary": "#e2001a",
+      "secondary": "#00843d",
+      "pattern": "stripes"
+    },
+    "Moreirense": {
+      "primary": "#00843d",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Nacional": {
+      "primary": "#111111",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Porto": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Rio Ave": {
+      "primary": "#00843d",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Santa Clara": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Sp Braga": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "sleeves",
+      "sleeves": "#ffffff"
+    },
+    "Sp Lisbon": {
+      "primary": "#008057",
+      "secondary": "#ffffff",
+      "pattern": "hoops"
+    }
+  },
+  "bel-1": {
+    "Anderlecht": {
+      "primary": "#5b2a86",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Antwerp": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Beveren": {
+      "primary": "#ffd200",
+      "secondary": "#003b8e",
+      "pattern": "plain"
+    },
+    "Cercle Brugge": {
+      "primary": "#00843d",
+      "secondary": "#111111",
+      "pattern": "stripes"
+    },
+    "Charleroi": {
+      "primary": "#111111",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Club Brugge": {
+      "primary": "#0055a5",
+      "secondary": "#111111",
+      "pattern": "stripes"
+    },
+    "Genk": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Gent": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Kortrijk": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Lommel SK": {
+      "primary": "#00843d",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Mechelen": {
+      "primary": "#ffd200",
+      "secondary": "#e2001a",
+      "pattern": "stripes"
+    },
+    "Oud-Heverlee Leuven": {
+      "primary": "#ffffff",
+      "secondary": "#00843d",
+      "pattern": "plain"
+    },
+    "RAAL La Louviere": {
+      "primary": "#00843d",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "St Truiden": {
+      "primary": "#ffd200",
+      "secondary": "#003b8e",
+      "pattern": "plain"
+    },
+    "St. Gilloise": {
+      "primary": "#ffd200",
+      "secondary": "#003b8e",
+      "pattern": "plain"
+    },
+    "Standard": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Waregem": {
+      "primary": "#e2001a",
+      "secondary": "#00843d",
+      "pattern": "plain"
+    },
+    "Westerlo": {
+      "primary": "#ffd200",
+      "secondary": "#0055a5",
+      "pattern": "plain"
+    }
+  },
+  "sco-1": {
+    "Aberdeen": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Celtic": {
+      "primary": "#018749",
+      "secondary": "#ffffff",
+      "pattern": "hoops"
+    },
+    "Dundee": {
+      "primary": "#0a1f44",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Dundee United": {
+      "primary": "#f58220",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Falkirk": {
+      "primary": "#0a1f44",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Hearts": {
+      "primary": "#7a1f3d",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Hibernian": {
+      "primary": "#00843d",
+      "secondary": "#ffffff",
+      "pattern": "sleeves",
+      "sleeves": "#ffffff"
+    },
+    "Kilmarnock": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Motherwell": {
+      "primary": "#f5a12d",
+      "secondary": "#7a1f3d",
+      "pattern": "hoops"
+    },
+    "Rangers": {
+      "primary": "#1b458f",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "St Johnstone": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "St Mirren": {
+      "primary": "#111111",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    }
+  },
+  "tur-1": {
+    "Alanyaspor": {
+      "primary": "#f58220",
+      "secondary": "#00843d",
+      "pattern": "plain"
+    },
+    "Amedspor": {
+      "primary": "#00843d",
+      "secondary": "#e2001a",
+      "pattern": "plain"
+    },
+    "Besiktas": {
+      "primary": "#ffffff",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Buyuksehyr": {
+      "primary": "#f58220",
+      "secondary": "#0a1f44",
+      "pattern": "plain"
+    },
+    "Corum": {
+      "primary": "#e2001a",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Erzurumspor": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Eyupspor": {
+      "primary": "#5b2a86",
+      "secondary": "#ffd200",
+      "pattern": "plain"
+    },
+    "Fenerbahce": {
+      "primary": "#ffed00",
+      "secondary": "#0a1f5c",
+      "pattern": "stripes"
+    },
+    "Galatasaray": {
+      "primary": "#a90432",
+      "secondary": "#fdb912",
+      "pattern": "halves"
+    },
+    "Gaziantep": {
+      "primary": "#e2001a",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Genclerbirligi": {
+      "primary": "#e2001a",
+      "secondary": "#111111",
+      "pattern": "stripes"
+    },
+    "Goztep": {
+      "primary": "#ffd200",
+      "secondary": "#e2001a",
+      "pattern": "halves"
+    },
+    "Kasimpasa": {
+      "primary": "#0a1f44",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Kocaelispor": {
+      "primary": "#00843d",
+      "secondary": "#111111",
+      "pattern": "stripes"
+    },
+    "Konyaspor": {
+      "primary": "#00843d",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Rizespor": {
+      "primary": "#00843d",
+      "secondary": "#0055a5",
+      "pattern": "stripes"
+    },
+    "Samsunspor": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Trabzonspor": {
+      "primary": "#8b1a2f",
+      "secondary": "#6cace4",
+      "pattern": "stripes"
+    }
+  },
+  "gre-1": {
+    "AEK": {
+      "primary": "#ffd200",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Aris": {
+      "primary": "#ffd200",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Asteras Tripolis": {
+      "primary": "#ffd200",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Atromitos": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Iraklis": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Kalamata": {
+      "primary": "#111111",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Kifisia": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Levadeiakos": {
+      "primary": "#00843d",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "OFI Crete": {
+      "primary": "#111111",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Olympiakos": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "PAOK": {
+      "primary": "#111111",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Panathinaikos": {
+      "primary": "#007a3d",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Panetolikos": {
+      "primary": "#ffd200",
+      "secondary": "#0055a5",
+      "pattern": "plain"
+    },
+    "Volos NFC": {
+      "primary": "#0055a5",
+      "secondary": "#e2001a",
+      "pattern": "plain"
+    }
+  },
+  "aut-1": {
+    "A. Lustenau": {
+      "primary": "#00843d",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Altach": {
+      "primary": "#111111",
+      "secondary": "#ffd200",
+      "pattern": "plain"
+    },
+    "Austria Vienna": {
+      "primary": "#5b2a86",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Grazer AK": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Hartberg": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "LASK": {
+      "primary": "#111111",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Ried": {
+      "primary": "#00843d",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "SK Rapid": {
+      "primary": "#00843d",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Salzburg": {
+      "primary": "#ffffff",
+      "secondary": "#e2001a",
+      "pattern": "plain"
+    },
+    "Sturm Graz": {
+      "primary": "#111111",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Tirol": {
+      "primary": "#00843d",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Wolfsberger AC": {
+      "primary": "#111111",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    }
+  },
+  "sui-1": {
+    "Basel": {
+      "primary": "#e2001a",
+      "secondary": "#0055a5",
+      "pattern": "halves"
+    },
+    "Grasshoppers": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "halves"
+    },
+    "Lausanne": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Lugano": {
+      "primary": "#111111",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Luzern": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Servette": {
+      "primary": "#8b1a2f",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Sion": {
+      "primary": "#ffffff",
+      "secondary": "#e2001a",
+      "pattern": "plain"
+    },
+    "St. Gallen": {
+      "primary": "#00843d",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Thun": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Vaduz": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Young Boys": {
+      "primary": "#ffd200",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Zurich": {
+      "primary": "#ffffff",
+      "secondary": "#0055a5",
+      "pattern": "plain"
+    }
+  },
+  "den-1": {
+    "Aarhus": {
+      "primary": "#ffffff",
+      "secondary": "#0055a5",
+      "pattern": "plain"
+    },
+    "Brondby": {
+      "primary": "#ffd200",
+      "secondary": "#0055a5",
+      "pattern": "plain"
+    },
+    "FC Copenhagen": {
+      "primary": "#ffffff",
+      "secondary": "#0055a5",
+      "pattern": "plain"
+    },
+    "Horsens": {
+      "primary": "#ffd200",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Lyngby": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Midtjylland": {
+      "primary": "#111111",
+      "secondary": "#e2001a",
+      "pattern": "plain"
+    },
+    "Nordsjaelland": {
+      "primary": "#e2001a",
+      "secondary": "#ffd200",
+      "pattern": "plain"
+    },
+    "Odense": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Randers FC": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Silkeborg": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Sonderjyske": {
+      "primary": "#6cace4",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Viborg": {
+      "primary": "#00843d",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    }
+  },
+  "nor-1": {
+    "Aalesund": {
+      "primary": "#f58220",
+      "secondary": "#0055a5",
+      "pattern": "plain"
+    },
+    "Bodo/Glimt": {
+      "primary": "#ffd200",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Brann": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Fredrikstad": {
+      "primary": "#ffffff",
+      "secondary": "#e2001a",
+      "pattern": "plain"
+    },
+    "HamKam": {
+      "primary": "#00843d",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "KFUM Oslo": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Kristiansund": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Lillestrom": {
+      "primary": "#ffd200",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Molde": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Rosenborg": {
+      "primary": "#ffffff",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Sandefjord": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Sarpsborg 08": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Start": {
+      "primary": "#ffd200",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Tromso": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Valerenga": {
+      "primary": "#0055a5",
+      "secondary": "#e2001a",
+      "pattern": "plain"
+    },
+    "Viking": {
+      "primary": "#0a1f5c",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    }
+  },
+  "swe-1": {
+    "AIK": {
+      "primary": "#111111",
+      "secondary": "#ffd200",
+      "pattern": "plain"
+    },
+    "Brommapojkarna": {
+      "primary": "#e2001a",
+      "secondary": "#111111",
+      "pattern": "stripes"
+    },
+    "Degerfors": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Djurgarden": {
+      "primary": "#0a1f5c",
+      "secondary": "#6cace4",
+      "pattern": "stripes"
+    },
+    "Elfsborg": {
+      "primary": "#ffd200",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "GAIS": {
+      "primary": "#00843d",
+      "secondary": "#111111",
+      "pattern": "stripes"
+    },
+    "Goteborg": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Hacken": {
+      "primary": "#ffd200",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Halmstad": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Hammarby": {
+      "primary": "#00843d",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Kalmar": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Malmo FF": {
+      "primary": "#6cace4",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Mjallby": {
+      "primary": "#ffd200",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Orgryte": {
+      "primary": "#e2001a",
+      "secondary": "#0055a5",
+      "pattern": "plain"
+    },
+    "Sirius": {
+      "primary": "#0055a5",
+      "secondary": "#111111",
+      "pattern": "stripes"
+    },
+    "Vasteras SK": {
+      "primary": "#00843d",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    }
+  },
+  "pol-1": {
+    "Cracovia": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "GKS Katowice": {
+      "primary": "#00843d",
+      "secondary": "#ffd200",
+      "pattern": "plain"
+    },
+    "Gornik Zabrze": {
+      "primary": "#0055a5",
+      "secondary": "#e2001a",
+      "pattern": "plain"
+    },
+    "Jagiellonia": {
+      "primary": "#ffd200",
+      "secondary": "#e2001a",
+      "pattern": "plain"
+    },
+    "Korona Kielce": {
+      "primary": "#ffd200",
+      "secondary": "#e2001a",
+      "pattern": "plain"
+    },
+    "Lech Poznan": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Legia": {
+      "primary": "#ffffff",
+      "secondary": "#00843d",
+      "pattern": "plain"
+    },
+    "Motor Lublin": {
+      "primary": "#ffd200",
+      "secondary": "#0055a5",
+      "pattern": "plain"
+    },
+    "Piast Gliwice": {
+      "primary": "#0055a5",
+      "secondary": "#e2001a",
+      "pattern": "stripes"
+    },
+    "Pogon Szczecin": {
+      "primary": "#0a1f5c",
+      "secondary": "#8b1a2f",
+      "pattern": "stripes"
+    },
+    "Radomiak Radom": {
+      "primary": "#00843d",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Rakow": {
+      "primary": "#e2001a",
+      "secondary": "#0055a5",
+      "pattern": "plain"
+    },
+    "Slask Wroclaw": {
+      "primary": "#00843d",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Widzew Lodz": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Wieczysta Krakow": {
+      "primary": "#ffd200",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Wisla": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Wisla Plock": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Zaglebie": {
+      "primary": "#f58220",
+      "secondary": "#00843d",
+      "pattern": "plain"
+    }
+  },
+  "rou-1": {
+    "CFR Cluj": {
+      "primary": "#7a1f3d",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Corvinul": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Csikszereda M. Ciuc": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Dinamo Bucuresti": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "FC Arges": {
+      "primary": "#5b2a86",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "FC Botosani": {
+      "primary": "#e2001a",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "FC Rapid Bucuresti": {
+      "primary": "#7a1f3d",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "FC Voluntari": {
+      "primary": "#ffd200",
+      "secondary": "#0055a5",
+      "pattern": "plain"
+    },
+    "FCSB": {
+      "primary": "#e2001a",
+      "secondary": "#0055a5",
+      "pattern": "plain"
+    },
+    "Farul Constanta": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Otelul": {
+      "primary": "#e2001a",
+      "secondary": "#0055a5",
+      "pattern": "plain"
+    },
+    "Petrolul": {
+      "primary": "#ffd200",
+      "secondary": "#0055a5",
+      "pattern": "plain"
+    },
+    "Sepsi Sf. Gheorghe": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "U. Cluj": {
+      "primary": "#111111",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "UTA Arad": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Univ. Craiova": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    }
+  },
+  "rus-1": {
+    "Akhmat Grozny": {
+      "primary": "#00843d",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Akron Togliatti": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Baltika": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "CSKA Moscow": {
+      "primary": "#c8102e",
+      "secondary": "#0055a5",
+      "pattern": "plain"
+    },
+    "Dynamo Makhachkala": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Dynamo Moscow": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "FK Rostov": {
+      "primary": "#ffd200",
+      "secondary": "#0055a5",
+      "pattern": "plain"
+    },
+    "Fakel Voronezh": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Krasnodar": {
+      "primary": "#111111",
+      "secondary": "#00843d",
+      "pattern": "plain"
+    },
+    "Krylya Sovetov": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Lokomotiv Moscow": {
+      "primary": "#e2001a",
+      "secondary": "#00843d",
+      "pattern": "plain"
+    },
+    "Orenburg": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Rodina Moscow": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Rubin Kazan": {
+      "primary": "#9b1b30",
+      "secondary": "#00843d",
+      "pattern": "plain"
+    },
+    "Spartak Moscow": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Zenit": {
+      "primary": "#0090d4",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    }
+  },
+  "usa-1": {
+    "Atlanta Utd": {
+      "primary": "#80000a",
+      "secondary": "#111111",
+      "pattern": "stripes"
+    },
+    "Austin FC": {
+      "primary": "#00b140",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "CF Montreal": {
+      "primary": "#111111",
+      "secondary": "#0033a1",
+      "pattern": "plain"
+    },
+    "Charlotte": {
+      "primary": "#1a85c8",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Chicago Fire": {
+      "primary": "#c8102e",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Colorado Rapids": {
+      "primary": "#862633",
+      "secondary": "#8bb8e8",
+      "pattern": "plain"
+    },
+    "Columbus Crew": {
+      "primary": "#fedd00",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "DC United": {
+      "primary": "#111111",
+      "secondary": "#ef3e42",
+      "pattern": "plain"
+    },
+    "FC Cincinnati": {
+      "primary": "#003087",
+      "secondary": "#fe5000",
+      "pattern": "plain"
+    },
+    "FC Dallas": {
+      "primary": "#e81f3e",
+      "secondary": "#2a4076",
+      "pattern": "hoops"
+    },
+    "Houston Dynamo": {
+      "primary": "#ff6b00",
+      "secondary": "#101820",
+      "pattern": "plain"
+    },
+    "Inter Miami": {
+      "primary": "#f7b5cd",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Los Angeles FC": {
+      "primary": "#111111",
+      "secondary": "#c39e6d",
+      "pattern": "plain"
+    },
+    "Los Angeles Galaxy": {
+      "primary": "#ffffff",
+      "secondary": "#00245d",
+      "pattern": "plain"
+    },
+    "Minnesota United": {
+      "primary": "#111111",
+      "secondary": "#8cd2f4",
+      "pattern": "plain"
+    },
+    "Nashville SC": {
+      "primary": "#ece83a",
+      "secondary": "#1f1646",
+      "pattern": "plain"
+    },
+    "New England Revolution": {
+      "primary": "#0a2240",
+      "secondary": "#ce0e2d",
+      "pattern": "plain"
+    },
+    "New York City": {
+      "primary": "#6cace4",
+      "secondary": "#041e42",
+      "pattern": "plain"
+    },
+    "New York Red Bulls": {
+      "primary": "#ffffff",
+      "secondary": "#ed1e36",
+      "pattern": "plain"
+    },
+    "Orlando City": {
+      "primary": "#633492",
+      "secondary": "#fdd116",
+      "pattern": "plain"
+    },
+    "Philadelphia Union": {
+      "primary": "#071b2c",
+      "secondary": "#b19b69",
+      "pattern": "plain"
+    },
+    "Portland Timbers": {
+      "primary": "#00482b",
+      "secondary": "#d69a00",
+      "pattern": "plain"
+    },
+    "Real Salt Lake": {
+      "primary": "#b30838",
+      "secondary": "#013a81",
+      "pattern": "plain"
+    },
+    "San Diego FC": {
+      "primary": "#0a1f44",
+      "secondary": "#f2c94c",
+      "pattern": "plain"
+    },
+    "San Jose Earthquakes": {
+      "primary": "#0067b1",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Seattle Sounders": {
+      "primary": "#5d9741",
+      "secondary": "#005595",
+      "pattern": "plain"
+    },
+    "Sporting Kansas City": {
+      "primary": "#93b1d7",
+      "secondary": "#002f65",
+      "pattern": "plain"
+    },
+    "St. Louis City": {
+      "primary": "#dd004a",
+      "secondary": "#0a1e5e",
+      "pattern": "plain"
+    },
+    "Toronto FC": {
+      "primary": "#b81137",
+      "secondary": "#455560",
+      "pattern": "plain"
+    },
+    "Vancouver Whitecaps": {
+      "primary": "#ffffff",
+      "secondary": "#00245e",
+      "pattern": "plain"
+    }
+  },
+  "mex-1": {
+    "Atl. San Luis": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Atlante": {
+      "primary": "#0055a5",
+      "secondary": "#e2001a",
+      "pattern": "stripes"
+    },
+    "Atlas": {
+      "primary": "#e2001a",
+      "secondary": "#111111",
+      "pattern": "stripes"
+    },
+    "Club America": {
+      "primary": "#ffd200",
+      "secondary": "#0a1f5c",
+      "pattern": "plain"
+    },
+    "Club Leon": {
+      "primary": "#00843d",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Club Tijuana": {
+      "primary": "#e2001a",
+      "secondary": "#111111",
+      "pattern": "stripes"
+    },
+    "Cruz Azul": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Guadalajara Chivas": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Juarez": {
+      "primary": "#e2001a",
+      "secondary": "#00843d",
+      "pattern": "plain"
+    },
+    "Monterrey": {
+      "primary": "#0a1f5c",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Necaxa": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Pachuca": {
+      "primary": "#0a1f5c",
+      "secondary": "#ffffff",
+      "pattern": "halves"
+    },
+    "Puebla": {
+      "primary": "#ffffff",
+      "secondary": "#0055a5",
+      "pattern": "sash"
+    },
+    "Queretaro": {
+      "primary": "#0055a5",
+      "secondary": "#111111",
+      "pattern": "stripes"
+    },
+    "Santos Laguna": {
+      "primary": "#00843d",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Tigres UANL": {
+      "primary": "#fdb913",
+      "secondary": "#0055a5",
+      "pattern": "plain"
+    },
+    "Toluca": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "UNAM Pumas": {
+      "primary": "#ffffff",
+      "secondary": "#0a1f5c",
+      "pattern": "plain"
+    }
+  },
+  "bra-1": {
+    "Athletico-PR": {
+      "primary": "#e2001a",
+      "secondary": "#111111",
+      "pattern": "stripes"
+    },
+    "Atletico-MG": {
+      "primary": "#111111",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Bahia": {
+      "primary": "#ffffff",
+      "secondary": "#0055a5",
+      "pattern": "plain"
+    },
+    "Botafogo RJ": {
+      "primary": "#111111",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Bragantino": {
+      "primary": "#ffffff",
+      "secondary": "#e2001a",
+      "pattern": "plain"
+    },
+    "Chapecoense-SC": {
+      "primary": "#00843d",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Corinthians": {
+      "primary": "#ffffff",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Coritiba": {
+      "primary": "#ffffff",
+      "secondary": "#00843d",
+      "pattern": "hoops"
+    },
+    "Cruzeiro": {
+      "primary": "#0047ab",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Flamengo RJ": {
+      "primary": "#c8102e",
+      "secondary": "#111111",
+      "pattern": "hoops"
+    },
+    "Fluminense": {
+      "primary": "#8a1538",
+      "secondary": "#006437",
+      "pattern": "stripes"
+    },
+    "Gremio": {
+      "primary": "#0d80bf",
+      "secondary": "#111111",
+      "pattern": "stripes"
+    },
+    "Internacional": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Mirassol": {
+      "primary": "#ffd200",
+      "secondary": "#00843d",
+      "pattern": "plain"
+    },
+    "Palmeiras": {
+      "primary": "#006437",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Remo": {
+      "primary": "#0a1f5c",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Santos": {
+      "primary": "#ffffff",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Sao Paulo": {
+      "primary": "#ffffff",
+      "secondary": "#e2001a",
+      "pattern": "plain"
+    },
+    "Vasco": {
+      "primary": "#111111",
+      "secondary": "#ffffff",
+      "pattern": "sash"
+    },
+    "Vitoria": {
+      "primary": "#e2001a",
+      "secondary": "#111111",
+      "pattern": "stripes"
+    }
+  },
+  "arg-1": {
+    "Aldosivi": {
+      "primary": "#00843d",
+      "secondary": "#ffd200",
+      "pattern": "stripes"
+    },
+    "Argentinos Jrs": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Atl. Tucuman": {
+      "primary": "#6cace4",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Banfield": {
+      "primary": "#00843d",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Barracas Central": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Belgrano": {
+      "primary": "#6cace4",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Boca Juniors": {
+      "primary": "#103f79",
+      "secondary": "#f3b229",
+      "pattern": "hoops"
+    },
+    "Central Cordoba": {
+      "primary": "#111111",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Defensa y Justicia": {
+      "primary": "#ffd200",
+      "secondary": "#00843d",
+      "pattern": "plain"
+    },
+    "Dep. Riestra": {
+      "primary": "#111111",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Estudiantes L.P.": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Estudiantes Rio Cuarto": {
+      "primary": "#6cace4",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Gimnasia L.P.": {
+      "primary": "#ffffff",
+      "secondary": "#0a1f5c",
+      "pattern": "hoops"
+    },
+    "Gimnasia Mendoza": {
+      "primary": "#111111",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Huracan": {
+      "primary": "#ffffff",
+      "secondary": "#e2001a",
+      "pattern": "plain"
+    },
+    "Ind. Rivadavia": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Independiente": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Instituto": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Lanus": {
+      "primary": "#7a1f3d",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Newells Old Boys": {
+      "primary": "#e2001a",
+      "secondary": "#111111",
+      "pattern": "halves"
+    },
+    "Platense": {
+      "primary": "#ffffff",
+      "secondary": "#5c3a1e",
+      "pattern": "hoops"
+    },
+    "Racing Club": {
+      "primary": "#6cace4",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "River Plate": {
+      "primary": "#ffffff",
+      "secondary": "#e2001a",
+      "pattern": "sash"
+    },
+    "Rosario Central": {
+      "primary": "#0055a5",
+      "secondary": "#ffd200",
+      "pattern": "stripes"
+    },
+    "San Lorenzo": {
+      "primary": "#0a1f5c",
+      "secondary": "#e2001a",
+      "pattern": "stripes"
+    },
+    "Sarmiento Junin": {
+      "primary": "#00843d",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Talleres Cordoba": {
+      "primary": "#0a1f5c",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Tigre": {
+      "primary": "#0a1f5c",
+      "secondary": "#e2001a",
+      "pattern": "hoops"
+    },
+    "Union de Santa Fe": {
+      "primary": "#e2001a",
+      "secondary": "#ffffff",
+      "pattern": "stripes"
+    },
+    "Velez Sarsfield": {
+      "primary": "#ffffff",
+      "secondary": "#0055a5",
+      "pattern": "plain"
+    }
+  },
+  "jpn-1": {
+    "Avispa Fukuoka": {
+      "primary": "#0a1f5c",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Cerezo Osaka": {
+      "primary": "#e4007f",
+      "secondary": "#0a1f5c",
+      "pattern": "plain"
+    },
+    "Chiba": {
+      "primary": "#ffd200",
+      "secondary": "#00843d",
+      "pattern": "plain"
+    },
+    "FC Tokyo": {
+      "primary": "#0055a5",
+      "secondary": "#e2001a",
+      "pattern": "stripes"
+    },
+    "Gamba Osaka": {
+      "primary": "#0055a5",
+      "secondary": "#111111",
+      "pattern": "stripes"
+    },
+    "Kashima Antlers": {
+      "primary": "#9b1b30",
+      "secondary": "#0a1f5c",
+      "pattern": "plain"
+    },
+    "Kashiwa Reysol": {
+      "primary": "#ffd200",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Kawasaki Frontale": {
+      "primary": "#4db0e3",
+      "secondary": "#111111",
+      "pattern": "stripes"
+    },
+    "Kyoto": {
+      "primary": "#5b2a86",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Machida": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Mito": {
+      "primary": "#0055a5",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Nagoya Grampus": {
+      "primary": "#e2001a",
+      "secondary": "#ffd200",
+      "pattern": "plain"
+    },
+    "Okayama": {
+      "primary": "#9b1b30",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Sanfrecce Hiroshima": {
+      "primary": "#5b2a86",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Shimizu S-Pulse": {
+      "primary": "#f58220",
+      "secondary": "#0a1f5c",
+      "pattern": "plain"
+    },
+    "Urawa Reds": {
+      "primary": "#e2001a",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "V-Varen Nagasaki": {
+      "primary": "#f58220",
+      "secondary": "#0055a5",
+      "pattern": "plain"
+    },
+    "Verdy": {
+      "primary": "#00843d",
+      "secondary": "#ffffff",
+      "pattern": "plain"
+    },
+    "Vissel Kobe": {
+      "primary": "#9b1b30",
+      "secondary": "#111111",
+      "pattern": "plain"
+    },
+    "Yokohama F. Marinos": {
+      "primary": "#0055a5",
+      "secondary": "#e2001a",
+      "pattern": "plain"
+    }
+  }
+}

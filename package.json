@@ -1,0 +1,26 @@
+{
+  "name": "databall",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "ingest:csv": "tsx scripts/ingest-csv.ts",
+    "ingest:api": "tsx scripts/ingest-api.ts",
+    "ingest:footystats": "tsx scripts/ingest-footystats.ts",
+    "ingest:analysis": "tsx scripts/ingest-analysis.ts",
+    "build:data": "tsx scripts/build-dataset.ts",
+    "ingest": "npm run ingest:csv && npm run ingest:api && npm run ingest:footystats && npm run build:data && npm run ingest:analysis",
+    "backtest": "tsx scripts/backtest.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7",
+    "vitest": "^2.1.8"
+  }
+}

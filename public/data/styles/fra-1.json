@@ -1,0 +1,617 @@
+{
+  "leagueId": "fra-1",
+  "teams": [
+    {
+      "team": "Paris SG",
+      "formation": "4-3-3",
+      "summary": "Dominador absoluto del balón (cerca del 70 % de posesión) con presión alta asfixiante y recuperación inmediata tras pérdida. Es el equipo que más tira (≈19 por partido) y el que menos córners concede (≈2,5). También es el que menos faltas comete de la liga (≈7,4).",
+      "possession": 5,
+      "pressing": 5,
+      "directness": 2,
+      "setPieces": 3,
+      "aggression": 1,
+      "wingPlay": 4,
+      "homeNotes": "En casa marca ≈1,8 goles por partido con ≈6,4 córners; ritmo algo más contenido.",
+      "awayNotes": "Fuera es incluso más goleador (≈2,5 goles) y mantiene ≈5,8 córners.",
+      "coach": "Luis Enrique",
+      "sources": [
+        {
+          "title": "PSG reivindica la filosofía Luis Enrique para retener la Champions",
+          "url": "https://espndeportes.espn.com/futbol/champions-league/nota/_/id/15659218/psg-reinvindica-la-filosofia-luis-enrique-para-retener-la-champions",
+          "outlet": "ESPN Deportes",
+          "date": null
+        },
+        {
+          "title": "La fórmula secreta de Luis Enrique o cómo el PSG parece no cansarse nunca",
+          "url": "https://es.soccerway.com/noticias/futbol-ligue-1-la-formula-secreta-de-luis-enrique-o-como-el-psg-parece-no-cansarse-nunca/4QhhZbNF",
+          "outlet": "Soccerway",
+          "date": null
+        },
+        {
+          "title": "Ligue 1 2026-27: resultados y estadísticas (F1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/F1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Marseille",
+      "formation": "4-2-3-1 (sin confirmar)",
+      "summary": "Génésio ha tenido que rebajar un plan de juego ambicioso tras sufrir en defensa, y se ha llegado a plantear pasar a defensa de cinco. Él mismo ha lamentado la falta de contundencia en las áreas, sobre todo en el balón parado. Sin análisis táctico detallado reciente.",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 2,
+      "wingPlay": 3,
+      "homeNotes": "En casa marca ≈2,3 goles por partido, pero saca pocos córners (≈3,6).",
+      "awayNotes": "Fuera es más profundo por bandas (≈5,5 córners) y marca ≈1,8 goles.",
+      "coach": "Bruno Génésio",
+      "sources": [
+        {
+          "title": "OM : déjà du changement ?",
+          "url": "https://www.maxifoot.fr/football/article-65914.htm",
+          "outlet": "Maxifoot",
+          "date": null
+        },
+        {
+          "title": "Ligue 1 2026-27: resultados y estadísticas (F1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/F1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Paris FC",
+      "formation": "4-2-3-1",
+      "summary": "Proyecto de \"correr, presionar y crear\": posesión con juego a uno o dos toques, circuitos de pase desde el centro del campo y una gran mejora en la recuperación del balón. Es la segunda mejor defensa (11 goles encajados), aunque comete muchas faltas (≈14) y ve bastantes tarjetas (≈2,4).",
+      "possession": 4,
+      "pressing": 4,
+      "directness": 2,
+      "setPieces": 3,
+      "aggression": 4,
+      "wingPlay": 3,
+      "homeNotes": "En casa es más ofensivo (≈2,3 goles, ≈4,3 córners).",
+      "awayNotes": "Fuera es muy cerrado: ≈0,8 goles a favor y partidos de pocos goles.",
+      "coach": "Liam Rosenior",
+      "sources": [
+        {
+          "title": "Liam Rosenior's Paris FC flying in France",
+          "url": "https://www.flashscore.com/news/soccer-ligue-1-liam-rosenior-s-paris-fc-flying-in-france/A52ONErI/",
+          "outlet": "Flashscore",
+          "date": null
+        },
+        {
+          "title": "Liam Rosenior, entraîneur du Paris FC",
+          "url": "https://www.redbull.com/fr-fr/liam-rosenior-entraineur-paris-fc",
+          "outlet": "Red Bull",
+          "date": null
+        },
+        {
+          "title": "Ligue 1 2026-27: resultados y estadísticas (F1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/F1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Lyon",
+      "formation": "4-3-3",
+      "summary": "Vicens, exayudante de Guardiola, llegó el 9 de noviembre tras la marcha de Fonseca. Apuesta por la defensa de cuatro y un juego ambicioso de posesión, con buena salida desde atrás. Hay poca muestra con él. Concede bastantes córners (≈5,5) y saca pocos (≈4,2).",
+      "possession": 4,
+      "pressing": 3,
+      "directness": 2,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 3,
+      "homeNotes": "En casa marca ≈2,2 goles por partido.",
+      "awayNotes": "Fuera le cuesta mucho marcar (≈0,9 goles), aunque Vicens debutó ganando 0-1 en Lille.",
+      "coach": "Carlos Vicens",
+      "sources": [
+        {
+          "title": "OL : avec Carlos Vicens, Lyon doit d'abord réapprendre à marquer hors de ses bases",
+          "url": "https://footballwhispers.com/fr/blog/ol-carlos-vicens-lyon-exterieur-lille/",
+          "outlet": "Football Whispers",
+          "date": null
+        },
+        {
+          "title": "Carlos Vicens nouvel entraîneur de Lyon",
+          "url": "https://www.lalibre.be/dernieres-depeches/2026/11/09/ligue-1-carlos-vicens-nouvel-entraineur-de-lois-openda-et-julien-duranville-a-lyon-LDWZZBWBQ5GPFHUYCHTZXZOA5Y/",
+          "outlet": "La Libre (Belga)",
+          "date": "2026-11-09"
+        },
+        {
+          "title": "Ligue 1 2026-27: resultados y estadísticas (F1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/F1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Monaco",
+      "formation": "4-2-3-1",
+      "summary": "Empezó con un bloque compacto y sistema híbrido que le llevó a liderar y ganar al PSG, pero en otoño encadenó seis partidos sin ganar. Según L'Équipe, la plantilla no se adapta a su idea de posesión y dominio territorial, y le cuesta atacar en estático.",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 3,
+      "homeNotes": "En casa marca ≈1,7 goles con ≈4,8 córners.",
+      "awayNotes": "Fuera es más prudente (≈1,3 goles, ≈3,9 córners).",
+      "coach": "Filipe Luís",
+      "sources": [
+        {
+          "title": "Pourquoi Filipe Luis n'y arrive plus à l'ASM",
+          "url": "https://www.topmercato.com/2156681-il-y-a-ce-soupcon-en-interne-a-monaco-pourquoi-filipe-luis-ny-arrive-plus-a-lasm/",
+          "outlet": "TopMercato (cita a L'Équipe)",
+          "date": null
+        },
+        {
+          "title": "Filipe Luís making his mark at Monaco",
+          "url": "https://ligue1.com/en/articles/l1_article_5735-filipe-luis-making-his-mark-at-monaco",
+          "outlet": "ligue1.com",
+          "date": null
+        },
+        {
+          "title": "Ligue 1 2026-27: resultados y estadísticas (F1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/F1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Lille",
+      "formation": "4-2-3-1 (sin confirmar)",
+      "summary": "Ancelotti busca un fútbol \"valiente\" con posesión, recuperación rápida y mucha disciplina, pero presiona con intensidad variable y retrasa la línea cuando hace falta. Es una de las mejores defensas (11 goles encajados) y un ataque poco incisivo, con muchas victorias por la mínima.",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 3,
+      "homeNotes": "En casa marca poco (≈1,1 goles) pese a sacar ≈5,3 córners.",
+      "awayNotes": "Fuera rinde igual en goles (≈1,3) pero saca solo ≈3 córners.",
+      "coach": "Davide Ancelotti",
+      "sources": [
+        {
+          "title": "Davide Ancelotti : un LOSC 3e mais peu tranchant",
+          "url": "https://footballwhispers.com/fr/blog/davide-ancelotti-lille-attaque-ligue-des-champions/",
+          "outlet": "Football Whispers",
+          "date": null
+        },
+        {
+          "title": "Davide Ancelotti: a courageous style of play",
+          "url": "https://ligue1.com/en/articles/l1_article_5547-davide-ancelotti-a-courageous-style-of-play",
+          "outlet": "ligue1.com",
+          "date": null
+        },
+        {
+          "title": "Ligue 1 2026-27: resultados y estadísticas (F1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/F1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Brest",
+      "formation": "4-3-3 (sin confirmar)",
+      "summary": "Lachuer, ayudante del fallecido Éric Roy, da continuidad a su identidad: un bloque colectivo con poca posesión, buen control defensivo y bastante volumen de tiro (≈15,7 por partido). Sin análisis táctico detallado reciente. Saca pocos córners (≈3,6) y comete muchas faltas (≈13,8).",
+      "possession": 2,
+      "pressing": 3,
+      "directness": 4,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 2,
+      "homeNotes": "En casa marca ≈1,8 goles con ≈3,5 córners.",
+      "awayNotes": "Fuera es casi igual de productivo (≈1,7 goles, ≈3,7 córners).",
+      "coach": "Julien Lachuer",
+      "sources": [
+        {
+          "title": "26/27 preview: Stade Brestois 29",
+          "url": "https://ligue1.com/en/articles/l1_article_5647-26-27-preview-2-stade-brestois-29",
+          "outlet": "ligue1.com",
+          "date": null
+        },
+        {
+          "title": "Stade Brestois : Julien Lachuer lance un défi à Strasbourg",
+          "url": "https://morning-foot.com/ligue-1/brest/stade-brestois-julien-lachuer-lance-un-defi-a-strasbourg/",
+          "outlet": "Morning Foot",
+          "date": null
+        },
+        {
+          "title": "Ligue 1 2026-27: resultados y estadísticas (F1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/F1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Nice",
+      "formation": "3-4-2-1",
+      "summary": "Pantaloni reconstruye el equipo desde la intensidad y el compromiso, con un bloque bajo sólido y salidas verticales y en largo. El sistema habitual es de tres centrales. Comete pocas faltas (≈9,8) pero ve bastantes tarjetas (≈2,2).",
+      "possession": 2,
+      "pressing": 2,
+      "directness": 4,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 4,
+      "homeNotes": "En casa marca ≈2,3 goles con ≈4,4 córners.",
+      "awayNotes": "Fuera casi no marca (≈0,8 goles) pero saca más córners (≈6,5), señal de que ataca por fuera y centra mucho.",
+      "coach": "Olivier Pantaloni",
+      "sources": [
+        {
+          "title": "OGC Nice : Pantaloni débarque et doit tout changer",
+          "url": "https://morning-foot.com/ligue-1/nice/pantaloni-ogc-nice-entraineur-analyse-tactique-data-scout/",
+          "outlet": "Morning Foot",
+          "date": null
+        },
+        {
+          "title": "A new Nice guy: Olivier Pantaloni's Aiglons shake off last season",
+          "url": "https://ligue1.com/en/articles/l1_article_5574-a-new-nice-guy-olivier-pantaloni-s-aiglons-shake-off-last-season",
+          "outlet": "ligue1.com",
+          "date": null
+        },
+        {
+          "title": "Ligue 1 2026-27: resultados y estadísticas (F1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/F1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Rennes",
+      "formation": "sin datos recientes",
+      "summary": "Franck Haise fue destituido el 27 de noviembre por el deterioro del juego y los resultados. El equipo lo dirige de forma interina un cuerpo técnico de la casa, sin sucesor confirmado. Partidos abiertos (28 goles a favor y 28 en contra) con bastante volumen de tiro (≈16,5) y córners (≈5,8).",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 4,
+      "homeNotes": "En casa es goleador (≈2,6 goles) con ≈5,1 córners.",
+      "awayNotes": "Fuera marca menos (≈1,7) pero saca más córners (≈6,7).",
+      "coach": null,
+      "sources": [
+        {
+          "title": "Haise, première victime de la sempiternelle crise rennaise",
+          "url": "https://www.sudradio.fr/sud-radio/l1-haise-premiere-victime-de-la-sempiternelle-crise-rennaise",
+          "outlet": "Sud Radio",
+          "date": "2026-11-28"
+        },
+        {
+          "title": "2026–27 Ligue 1 (cambios de entrenador)",
+          "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ligue_1",
+          "outlet": "Wikipedia",
+          "date": null
+        },
+        {
+          "title": "Ligue 1 2026-27: resultados y estadísticas (F1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/F1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Lorient",
+      "formation": "4-4-2 (sin confirmar)",
+      "summary": "Dujeux llega desde Angers, donde su equipo tenía poca posesión y basaba su juego en la lucha y la recuperación. Hereda un Lorient de bloque bajo, juego directo y centros. Es la mejor defensa junto al PSG, Paris FC y Lille (11 goles encajados), pero también el equipo que menos tira (≈9,8). Sin análisis táctico detallado de esta temporada.",
+      "possession": 2,
+      "pressing": 3,
+      "directness": 4,
+      "setPieces": 3,
+      "aggression": 2,
+      "wingPlay": 2,
+      "homeNotes": "En casa marca ≈1 gol por partido con ≈4,5 córners.",
+      "awayNotes": "Fuera es muy cerrado: ≈0,9 goles y solo ≈2,9 córners.",
+      "coach": "Alexandre Dujeux",
+      "sources": [
+        {
+          "title": "Lorient : Alexandre Dujeux, vraie bonne idée ? Ce que la Data révèle",
+          "url": "https://morning-foot.com/ligue-1/lorient/dujeux-lorient-angers-comparaison-style-jeu-data-scout/",
+          "outlet": "Morning Foot",
+          "date": null
+        },
+        {
+          "title": "Preview 8: FC Lorient",
+          "url": "https://ligue1.com/en/articles/l1_article_5672-preview-8-fc-lorient",
+          "outlet": "ligue1.com",
+          "date": null
+        },
+        {
+          "title": "Ligue 1 2026-27: resultados y estadísticas (F1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/F1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Lens",
+      "formation": "4-3-3 (sin confirmar)",
+      "summary": "Tercer entrenador de la temporada (desde el 13 de noviembre). Digard propone presión intensa y juego proactivo, ha evolucionado hacia más iniciativa y juego por bandas, y cuenta con fuerte presencia aérea. Equipo con mucho volumen de córners (≈6 por partido), uno de los más altos de la liga.",
+      "possession": 3,
+      "pressing": 4,
+      "directness": 3,
+      "setPieces": 4,
+      "aggression": 3,
+      "wingPlay": 4,
+      "homeNotes": "En casa saca muchos córners (≈6,7) pero marca solo ≈1,6 goles.",
+      "awayNotes": "Fuera es más goleador (≈2 goles) con ≈5,2 córners.",
+      "coach": "Didier Digard",
+      "sources": [
+        {
+          "title": "Lens : Didier Digard, un pari de pressing et de stabilité pour un Racing en pleine tempête",
+          "url": "https://footballwhispers.com/fr/blog/lens-didier-digard-nouvel-entraineur-troisieme-coach-saison/",
+          "outlet": "Football Whispers",
+          "date": null
+        },
+        {
+          "title": "Didier Digard remplace Yannick Cahuzac sur le banc lensois",
+          "url": "https://www.dhnet.be/dernieres-depeches/2026/11/14/ligue-1-didier-digard-remplace-yannick-cahuzac-sur-le-banc-lensois-NRBKZJCO3NAADNY6HTYGNYB5BM/",
+          "outlet": "DH (Belga)",
+          "date": "2026-11-14"
+        },
+        {
+          "title": "Ligue 1 2026-27: resultados y estadísticas (F1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/F1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Toulouse",
+      "formation": "4-2-3-1",
+      "summary": "El danés quiere atacar rápido y meter mucha gente en el área, con Cristian Cásseres como gran generador de ocasiones, aunque el volumen de tiro es bajo (≈11,7). Es de los equipos que más faltas comete (≈15,2). Hay poca información táctica detallada.",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 4,
+      "setPieces": 3,
+      "aggression": 4,
+      "wingPlay": 3,
+      "homeNotes": "En casa marca ≈1,3 goles con ≈5,1 córners.",
+      "awayNotes": "Fuera es algo más goleador (≈1,7 goles) pero saca menos córners (≈3,2).",
+      "coach": "Jens Berthel Askou",
+      "sources": [
+        {
+          "title": "Askou croit en sa méthode",
+          "url": "https://m.maxifoot.fr/tfc/askou-croit-en-sa-methode-foot-463737.htm",
+          "outlet": "Maxifoot",
+          "date": null
+        },
+        {
+          "title": "Who is new Toulouse manager Jens Berthel Askou?",
+          "url": "https://ligue1.com/en/articles/l1_article_5186-who-is-new-toulouse-manager-jens-berthel-askou",
+          "outlet": "ligue1.com",
+          "date": null
+        },
+        {
+          "title": "Ligue 1 2026-27: resultados y estadísticas (F1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/F1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Le Mans",
+      "formation": "sin datos recientes",
+      "summary": "Recién ascendido tras dos ascensos seguidos, con un juego basado en la intensidad, el carácter y la identidad colectiva. No hay datos tácticos fiables recientes (sistema, presión). Es de los que menos córners saca (≈3,2) y de los que más faltas y tarjetas acumula (≈14,2 faltas, ≈2,5 amarillas).",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 4,
+      "wingPlay": 2,
+      "homeNotes": "En casa marca ≈1,5 goles con ≈3,5 córners.",
+      "awayNotes": "Fuera marca ≈1,1 goles con ≈3 córners; muchos empates (6 en 13 jornadas).",
+      "coach": "Patrick Videira",
+      "sources": [
+        {
+          "title": "26/27 preview: Le Mans FC",
+          "url": "https://ligue1.com/en/articles/l1_article_5649-26-27-preview-3-le-mans-fc",
+          "outlet": "ligue1.com",
+          "date": "2026-08-14"
+        },
+        {
+          "title": "Who is Patrick Videira, Le Mans' fast-rising coach",
+          "url": "https://ligue1.com/en/articles/l1_article_5592-who-is-patrick-videira-le-mans-fast-rising-coach",
+          "outlet": "ligue1.com",
+          "date": null
+        },
+        {
+          "title": "Ligue 1 2026-27: resultados y estadísticas (F1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/F1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Strasbourg",
+      "formation": "4-3-3",
+      "summary": "Matos (exayudante en el Liverpool, desde el 18 de noviembre) defiende la presión alta, la contrapresión y el control del balón. Sus perfiles le dan muy poca nota en defensa de bloque bajo. Hay poca muestra con él. Saca muy pocos córners (≈3,5).",
+      "possession": 3,
+      "pressing": 4,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 2,
+      "homeNotes": "En casa marca ≈1,5 goles con ≈5,2 córners.",
+      "awayNotes": "Fuera casi no saca córners (≈2,1), aunque marca ≈1,7 goles.",
+      "coach": "Vítor Matos",
+      "sources": [
+        {
+          "title": "Strasbourg : à quoi s'attendre avec Vitor Matos",
+          "url": "https://www.topmercato.com/2155910-strasbourg-un-virage-apres-hugo-oliveira-sa-kryptonite-devoilee-a-quoi-sattendre-avec-vitor-matos/",
+          "outlet": "TopMercato",
+          "date": "2026-11-18"
+        },
+        {
+          "title": "Strasbourg : pourquoi le Racing change d'entraîneur",
+          "url": "https://footballwhispers.com/fr/blog/strasbourg-pourquoi-racing-change-entraineur-oliveira-matos/",
+          "outlet": "Football Whispers",
+          "date": null
+        },
+        {
+          "title": "Ligue 1 2026-27: resultados y estadísticas (F1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/F1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Auxerre",
+      "formation": "5-4-1",
+      "summary": "Still llegó con un 4-3-3 vertical y presionante, pero tras un mal arranque ha pasado a un 5-4-1 más defensivo con muy poca posesión. Es el equipo que más faltas hace (≈16,4) y suma tres expulsiones. Concede muchos córners (≈6,4).",
+      "possession": 1,
+      "pressing": 2,
+      "directness": 4,
+      "setPieces": 3,
+      "aggression": 5,
+      "wingPlay": 3,
+      "homeNotes": "En casa marca muy poco (≈0,8 goles) pese a sacar ≈5,5 córners.",
+      "awayNotes": "Fuera marca algo más (≈1,4 goles) con ≈3,4 córners.",
+      "coach": "Will Still",
+      "sources": [
+        {
+          "title": "AJA : le choix radical de Will Still qui change tout",
+          "url": "https://morning-foot.com/ligue-1/auxerre/aj-auxerre-will-still-changement-tactique/",
+          "outlet": "Morning Foot",
+          "date": null
+        },
+        {
+          "title": "AJ Auxerre : le début raté de Will Still tient à la défense",
+          "url": "https://footballwhispers.com/fr/blog/auxerre-will-still-defense-pelissier/",
+          "outlet": "Football Whispers",
+          "date": null
+        },
+        {
+          "title": "Ligue 1 2026-27: resultados y estadísticas (F1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/F1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Troyes",
+      "formation": "4-2-3-1",
+      "summary": "Recién ascendido como campeón de Ligue 2 con el mejor ataque de la categoría. No hay información táctica fiable reciente. Su perfil más utilizado es un 4-2-3-1. Saca muchos córners (≈6) y concede pocos (≈2,6), pero lo transforma en pocos goles (12).",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 4,
+      "homeNotes": "En casa saca muchos córners (≈6,7) y marca ≈1,3 goles.",
+      "awayNotes": "Fuera apenas marca (≈0,5 goles) aunque mantiene ≈5,2 córners.",
+      "coach": "Stéphane Dumont",
+      "sources": [
+        {
+          "title": "Preview 18: ESTAC Troyes",
+          "url": "https://ligue1.com/en/articles/l1_article_5711-preview-18-estac-troyes",
+          "outlet": "ligue1.com",
+          "date": "2026-08-21"
+        },
+        {
+          "title": "Ligue 1 2026-27: resultados y estadísticas (F1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/F1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Angers",
+      "formation": "4-3-3 (sin confirmar)",
+      "summary": "Gilli se define como un técnico ofensivo que quiere tener el balón y construir desde atrás, y varía el sistema según el rival. Los resultados no acompañan: es penúltimo y la segunda peor defensa (30 goles encajados). Comete pocas faltas (≈10,5).",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 2,
+      "wingPlay": 3,
+      "homeNotes": "En casa marca ≈1 gol con ≈5,6 córners.",
+      "awayNotes": "Fuera marca ≈0,8 goles con ≈4,5 córners.",
+      "coach": "Stéphane Gilli",
+      "sources": [
+        {
+          "title": "Angers : Boissier conforte Gilli",
+          "url": "https://www.maxifoot.fr/info-468890_261205/football.php",
+          "outlet": "Maxifoot",
+          "date": "2026-12-05"
+        },
+        {
+          "title": "Preview 6: Angers SCO",
+          "url": "https://ligue1.com/en/articles/l1_article_5660-preview-6-angers-sco",
+          "outlet": "ligue1.com",
+          "date": null
+        },
+        {
+          "title": "Ligue 1 2026-27: resultados y estadísticas (F1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/F1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Le Havre",
+      "formation": "sin datos recientes",
+      "summary": "Ismaël llegó a mediados de noviembre para intentar salvar a un colista. Trabaja la presión, el control del centro del campo y la estabilidad defensiva, pero aún no hay datos fiables de su sistema. Muy duro: ≈15,2 faltas y cuatro expulsiones, el máximo de la liga.",
+      "possession": 2,
+      "pressing": 3,
+      "directness": 4,
+      "setPieces": 3,
+      "aggression": 5,
+      "wingPlay": 3,
+      "homeNotes": "En casa casi no marca (≈0,6 goles) con ≈5,4 córners.",
+      "awayNotes": "Fuera marca algo más (≈1,3 goles) con ≈4 córners.",
+      "coach": "Valérien Ismaël",
+      "sources": [
+        {
+          "title": "Valérien Ismaël arrive au Havre pour renverser la table",
+          "url": "https://www.flashscore.fr/actualites/valerien-ismael-arrive-au-havre-pour-renverser-la-table/vXxUpzvh/",
+          "outlet": "Flashscore (AFP)",
+          "date": "2026-11-19"
+        },
+        {
+          "title": "Ligue 1 2026-27: resultados y estadísticas (F1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/F1.csv",
+          "outlet": "football-data.co.uk",
+          "date": "2026-12-06"
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    }
+  ]
+}

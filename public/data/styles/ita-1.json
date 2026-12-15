@@ -1,0 +1,807 @@
+{
+  "leagueId": "ita-1",
+  "teams": [
+    {
+      "team": "Atalanta",
+      "formation": "4-3-3",
+      "summary": "Sarri ha cambiado la defensa de tres por su 4-3-3 de posesión con pivote organizador, pero el equipo no termina de asumir sus principios: genera muy poco (de los últimos en xG y ocasiones claras) y la prensa habla de identidad híbrida. Centra poco y es de los que menos entra al choque.",
+      "possession": 4,
+      "pressing": 3,
+      "directness": 2,
+      "setPieces": 3,
+      "aggression": 2,
+      "wingPlay": 2,
+      "homeNotes": "En casa partidos abiertos: 2,1 goles a favor y 2,1 en contra, con 5,3 córners por partido.",
+      "awayNotes": "Fuera baja su producción (1,4 goles y solo 2,4 córners por partido) y encaja 1,7.",
+      "coach": "Maurizio Sarri",
+      "sources": [
+        {
+          "title": "Atalanta, 4-3-3 di Sarri: cambio modulo, soluzioni e analisi",
+          "url": "https://www.tuttomercatoweb.com/serie-a/atalanta-4-3-3-sarri-cambio-modulo-soluzioni-analisi-2278613",
+          "outlet": "TuttoMercatoWeb",
+          "date": null
+        },
+        {
+          "title": "I numeri raccontano la Serie A: Inter, Roma e Como regine della produzione offensiva",
+          "url": "https://www.fantacalcio.it/news/calcio-italia/28_09_2026/i-numeri-raccontano-la-serie-a-inter-roma-e-como-regine-della-produzione-offensiva-498506",
+          "outlet": "Fantacalcio.it",
+          "date": "2026-09-28"
+        },
+        {
+          "title": "Allenatori Serie A 2026-2027: moduli squadra per squadra",
+          "url": "https://calciodangolo.com/allenatori-serie-a-2026-2027-moduli-squadra-per-squadra/",
+          "outlet": "Calcio d'Angolo",
+          "date": "2026-07-18"
+        },
+        {
+          "title": "Serie A 2026-27 (I1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/I1.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Bologna",
+      "formation": "3-4-2-1",
+      "summary": "Palladino sustituyó a Tedesco a mediados de septiembre y pasó del 4-3-3 de dominio a su 3-4-2-1 habitual, con Lucumí como eje de la defensa de tres y Orsolini en la mediapunta; la prensa le atribuye haber recuperado identidad y resultados. Es de los equipos que más faltas comete. Datos de presión y balón parado sin información reciente fiable.",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 4,
+      "wingPlay": 3,
+      "homeNotes": "En casa cuesta más: 1,1 goles a favor, 1,3 en contra y 14,0 faltas por partido.",
+      "awayNotes": "Fuera rinde mejor (1,4 a favor, 0,9 en contra) con 5,0 córners por partido.",
+      "coach": "Raffaele Palladino",
+      "sources": [
+        {
+          "title": "Fantacalcio, le nuove certezze del Bologna di Palladino",
+          "url": "https://www.fantacalcio.it/news/calcio-italia/13_11_2026/fantacalcio-le-nuove-certezze-del-bologna-di-palladino-500552",
+          "outlet": "Fantacalcio.it",
+          "date": "2026-11-13"
+        },
+        {
+          "title": "Serie A 2026-2027, gli allenatori esonerati",
+          "url": "https://sport.sky.it/calcio/serie-a/serie-a-2026-2027-allenatori-esonerati",
+          "outlet": "Sky Sport",
+          "date": "2026-11-10"
+        },
+        {
+          "title": "Palladino e il modulo del Bologna: costruito per la difesa a 4, ma potremmo passare a 3",
+          "url": "https://www.tuttomercatoweb.com/serie-a/palladino-modulo-bologna-costruito-difesa-4-potremmo-passare-3-2274715",
+          "outlet": "TuttoMercatoWeb",
+          "date": null
+        },
+        {
+          "title": "Serie A 2026-27 (I1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/I1.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Cagliari",
+      "formation": "3-5-2",
+      "summary": "Bloque compacto y elástico con Pisacane: cede el balón (de los que menos posesión tiene) y es el equipo que menos presiona de la liga (PPDA más alto). Arrancó como la defensa menos goleada, aunque los datos de xG en contra apuntaban a que estaba sobreperformando. Genera muy poco en ataque.",
+      "possession": 2,
+      "pressing": 1,
+      "directness": 4,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 2,
+      "homeNotes": "En casa partidos de muy pocos goles: 0,5 a favor y 0,8 en contra por partido.",
+      "awayNotes": "Fuera sufre más: 1,0 goles a favor, 2,0 en contra y 3,5 córners por partido.",
+      "coach": "Fabio Pisacane",
+      "sources": [
+        {
+          "title": "Cagliari, sognare il muro mobile: le grandi intuizioni di Pisacane",
+          "url": "https://www.tuttomercatoweb.com/serie-a/cagliari-sognare-il-muro-mobile-pisacane-grandi-intuizioni-2275883",
+          "outlet": "TuttoMercatoWeb",
+          "date": null
+        },
+        {
+          "title": "I numeri raccontano la Serie A: Inter, Roma e Como regine della produzione offensiva",
+          "url": "https://www.fantacalcio.it/news/calcio-italia/28_09_2026/i-numeri-raccontano-la-serie-a-inter-roma-e-como-regine-della-produzione-offensiva-498506",
+          "outlet": "Fantacalcio.it",
+          "date": "2026-09-28"
+        },
+        {
+          "title": "Allenatori Serie A 2026-2027: moduli squadra per squadra",
+          "url": "https://calciodangolo.com/allenatori-serie-a-2026-2027-moduli-squadra-per-squadra/",
+          "outlet": "Calcio d'Angolo",
+          "date": "2026-07-18"
+        },
+        {
+          "title": "Serie A 2026-27 (I1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/I1.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Como",
+      "formation": "4-2-3-1",
+      "summary": "El Como de Fàbregas quiere el balón ante cualquier rival: lidera la liga en secuencias largas de pase, ataques elaborados y regates, y presiona alto tras pérdida, con cambios de estructura durante el partido. Juega también en Champions con la misma identidad. Es el equipo más limpio de la Serie A en faltas y tarjetas.",
+      "possession": 5,
+      "pressing": 4,
+      "directness": 2,
+      "setPieces": 3,
+      "aggression": 1,
+      "wingPlay": 4,
+      "homeNotes": "En casa casi no concede (0,2 goles en contra por partido) y saca 7,5 córners.",
+      "awayNotes": "Fuera mantiene el gol (1,6 por partido) pero encaja más (1,4) y baja a 5,9 córners.",
+      "coach": "Cesc Fàbregas",
+      "sources": [
+        {
+          "title": "I numeri raccontano la Serie A: Inter, Roma e Como regine della produzione offensiva",
+          "url": "https://www.fantacalcio.it/news/calcio-italia/28_09_2026/i-numeri-raccontano-la-serie-a-inter-roma-e-como-regine-della-produzione-offensiva-498506",
+          "outlet": "Fantacalcio.it",
+          "date": "2026-09-28"
+        },
+        {
+          "title": "Fàbregas, il Como e la Champions",
+          "url": "https://sport.virgilio.it/fabregas-como-champions-971143",
+          "outlet": "Virgilio Sport",
+          "date": null
+        },
+        {
+          "title": "Tactical analysis: Como's Champions League push",
+          "url": "https://www.squawka.com/en/features/tactical-analysis-como-champions-league-push/",
+          "outlet": "Squawka",
+          "date": null
+        },
+        {
+          "title": "Serie A 2026-27 (I1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/I1.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Fiorentina",
+      "formation": "3-5-2 (variable)",
+      "summary": "Vanoli relevó a Grosso tras la tercera jornada; es un técnico flexible que ha alternado defensa de tres y de cuatro. Al inicio fue de los equipos con menos pases completados. Sin análisis táctico reciente fiable de su versión actual: escalas de estilo en valores medios salvo agresividad, que sí reflejan los datos.",
+      "possession": 2,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 4,
+      "wingPlay": 3,
+      "homeNotes": "En casa 1,4 goles a favor y 2,0 en contra, con 6,7 córners por partido.",
+      "awayNotes": "Fuera repite ataque (1,4) pero encaja 2,3 por partido y saca solo 3,7 córners.",
+      "coach": "Paolo Vanoli",
+      "sources": [
+        {
+          "title": "Serie A 2026-2027, gli allenatori esonerati",
+          "url": "https://sport.sky.it/calcio/serie-a/serie-a-2026-2027-allenatori-esonerati",
+          "outlet": "Sky Sport",
+          "date": "2026-11-10"
+        },
+        {
+          "title": "I numeri raccontano la Serie A: Inter, Roma e Como regine della produzione offensiva",
+          "url": "https://www.fantacalcio.it/news/calcio-italia/28_09_2026/i-numeri-raccontano-la-serie-a-inter-roma-e-como-regine-della-produzione-offensiva-498506",
+          "outlet": "Fantacalcio.it",
+          "date": "2026-09-28"
+        },
+        {
+          "title": "Serie A 2026-27 (I1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/I1.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Frosinone",
+      "formation": "4-3-3 / 4-2-3-1",
+      "summary": "Recién ascendido y revelación: con Alvini es el equipo que más presiona de la liga (PPDA entre los más bajos) y el más vertical (más pases hacia delante y mayor velocidad de ataque), con poca posesión. Tira muchísimo, saca muchos córners y es el que más faltas comete de la Serie A.",
+      "possession": 2,
+      "pressing": 5,
+      "directness": 5,
+      "setPieces": 3,
+      "aggression": 5,
+      "wingPlay": 4,
+      "homeNotes": "En casa es muy goleador: 2,9 goles a favor por partido, 6,5 córners y 16,3 faltas.",
+      "awayNotes": "Fuera mantiene el empuje (8,2 córners por partido) pero encaja 2,3 goles.",
+      "coach": "Massimiliano Alvini",
+      "sources": [
+        {
+          "title": "Cambiamento in Serie A: Frosinone e Venezia nella top 3 del pressing alto",
+          "url": "https://www.tuttomercatoweb.com/serie-a/cambiamento-serie-dato-frosinone-venezia-top-3-pressing-alto-2276435",
+          "outlet": "TuttoMercatoWeb",
+          "date": "2026-09-22"
+        },
+        {
+          "title": "I numeri raccontano la Serie A: Inter, Roma e Como regine della produzione offensiva",
+          "url": "https://www.fantacalcio.it/news/calcio-italia/28_09_2026/i-numeri-raccontano-la-serie-a-inter-roma-e-como-regine-della-produzione-offensiva-498506",
+          "outlet": "Fantacalcio.it",
+          "date": "2026-09-28"
+        },
+        {
+          "title": "I segreti del Frosinone, rivelazione assoluta di questa Serie A",
+          "url": "https://www.eroicafenice.com/sport/i-segreti-del-frosinone-rivelazione-assoluta-di-questa-serie-a/",
+          "outlet": "Eroica Fenice",
+          "date": null
+        },
+        {
+          "title": "Serie A 2026-27 (I1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/I1.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Genoa",
+      "formation": "3-4-2-1",
+      "summary": "De Rossi partía del 3-4-2-1 y tras un mal arranque planteó pasar a defensa de cuatro. Es de los equipos con peor conversión de cara a puerta. Sin análisis táctico reciente fiable sobre presión, posesión o balón parado: escalas en valores medios.",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 3,
+      "homeNotes": "En casa 1,3 goles a favor y 1,5 en contra por partido (incluye un 0-4 ante el Inter).",
+      "awayNotes": "Fuera marca poco (0,8 por partido) y encaja 1,7.",
+      "coach": "Daniele De Rossi",
+      "sources": [
+        {
+          "title": "Genoa, De Rossi post partita Inter 13a giornata Serie A 2026-2027",
+          "url": "https://www.pazzidifanta.com/news/genoa-de-rossi-post-partita-inter-13a-giornata-seriea-2026-2027-461004",
+          "outlet": "PazziDiFanta",
+          "date": null
+        },
+        {
+          "title": "Allenatori Serie A 2026-2027: moduli squadra per squadra",
+          "url": "https://calciodangolo.com/allenatori-serie-a-2026-2027-moduli-squadra-per-squadra/",
+          "outlet": "Calcio d'Angolo",
+          "date": "2026-07-18"
+        },
+        {
+          "title": "Serie A 2026-27 (I1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/I1.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Inter",
+      "formation": "3-5-2",
+      "summary": "Campeón con Chivu, que ha subido la presión respecto a la era Inzaghi (activada por disparadores y contrapresión) manteniendo el 3-5-2. Lidera la liga en posesión (63 %), pases completados y centros, y es el que más tira. Algunas derrotas han mostrado desequilibrios cuando la presión no funciona.",
+      "possession": 5,
+      "pressing": 4,
+      "directness": 2,
+      "setPieces": 3,
+      "aggression": 2,
+      "wingPlay": 5,
+      "homeNotes": "En casa arrolla: 3,3 goles a favor y 1,0 en contra por partido.",
+      "awayNotes": "Fuera sigue goleando (2,4) pero concede el doble (2,0) y saca algo más de córners (6,3).",
+      "coach": "Cristian Chivu",
+      "sources": [
+        {
+          "title": "I numeri raccontano la Serie A: Inter, Roma e Como regine della produzione offensiva",
+          "url": "https://www.fantacalcio.it/news/calcio-italia/28_09_2026/i-numeri-raccontano-la-serie-a-inter-roma-e-como-regine-della-produzione-offensiva-498506",
+          "outlet": "Fantacalcio.it",
+          "date": "2026-09-28"
+        },
+        {
+          "title": "Chivu top: come ha fatto rinascere l'Inter e perché il difficile viene adesso",
+          "url": "https://sport.virgilio.it/chivu-top-come-ha-fatto-rinascere-l-inter-e-perche-il-difficile-viene-adesso-934489",
+          "outlet": "Virgilio Sport",
+          "date": null
+        },
+        {
+          "title": "Allenatori Serie A 2026-2027: moduli squadra per squadra",
+          "url": "https://calciodangolo.com/allenatori-serie-a-2026-2027-moduli-squadra-per-squadra/",
+          "outlet": "Calcio d'Angolo",
+          "date": "2026-07-18"
+        },
+        {
+          "title": "Serie A 2026-27 (I1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/I1.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Juventus",
+      "formation": "3-4-2-1 (probando 4-3-1-2 / 4-3-3)",
+      "summary": "Spalletti no ha encontrado un sistema estable: partió de la defensa de tres, probó el 4-3-1-2 y en noviembre estudiaba el 4-3-3 para dar libertad a los extremos y más equilibrio. Empezó con la mejor defensa por xG en contra, pero después ha encajado demasiado. Es el equipo que más córners saca de la liga y entra poco al choque.",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 2,
+      "wingPlay": 5,
+      "homeNotes": "En casa muy sólida: 2,1 goles a favor, 0,6 en contra y 7,7 córners por partido.",
+      "awayNotes": "Fuera rinde mucho peor (1,1 a favor, 1,6 en contra) aunque sigue sacando 8,3 córners.",
+      "coach": "Luciano Spalletti",
+      "sources": [
+        {
+          "title": "Spalletti pensa a una nuova Juve in 4-3-3",
+          "url": "https://www.tuttomercatoweb.com/serie-a/spalletti-pensa-nuova-juve-4-3-3-cambiare-ripartire-2294006",
+          "outlet": "TuttoMercatoWeb",
+          "date": "2026-11-15"
+        },
+        {
+          "title": "I numeri raccontano la Serie A: Inter, Roma e Como regine della produzione offensiva",
+          "url": "https://www.fantacalcio.it/news/calcio-italia/28_09_2026/i-numeri-raccontano-la-serie-a-inter-roma-e-como-regine-della-produzione-offensiva-498506",
+          "outlet": "Fantacalcio.it",
+          "date": "2026-09-28"
+        },
+        {
+          "title": "Allenatori Serie A 2026-2027: moduli squadra per squadra",
+          "url": "https://calciodangolo.com/allenatori-serie-a-2026-2027-moduli-squadra-per-squadra/",
+          "outlet": "Calcio d'Angolo",
+          "date": "2026-07-18"
+        },
+        {
+          "title": "Serie A 2026-27 (I1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/I1.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Lazio",
+      "formation": "4-2-3-1",
+      "summary": "Líder con Gattuso: equipo coral de presión eléctrica para quitar opciones de pase al rival y ataque vertical, con los jugadores de banda (Nuno Tavares) como motor de la profundidad. Muy eficaz de cara a puerta aunque centra poco. A menudo baja el nivel en las segundas partes.",
+      "possession": 3,
+      "pressing": 5,
+      "directness": 4,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 3,
+      "homeNotes": "En casa 2,1 goles a favor y 1,0 en contra por partido.",
+      "awayNotes": "Fuera es aún mejor: 2,4 goles a favor y solo 0,7 en contra por partido.",
+      "coach": "Gennaro Gattuso",
+      "sources": [
+        {
+          "title": "Lazio, il suono dell'orchestra",
+          "url": "https://www.corrieredellosport.it/news/calcio/serie-a/lazio/2026/11/29-152918379/lazio_il_suono_dellorchestra/",
+          "outlet": "Corriere dello Sport",
+          "date": "2026-11-29"
+        },
+        {
+          "title": "Lazio, si ragiona da grandi",
+          "url": "https://www.corrieredellosport.it/news/calcio/serie-a/lazio/2026/11/09-152484962/lazio_si_ragiona_da_grandi/",
+          "outlet": "Corriere dello Sport",
+          "date": "2026-11-09"
+        },
+        {
+          "title": "In Rino veritas: i segreti della Lazio capolista",
+          "url": "https://www.fantacalcio.it/news/calcio-italia/27_09_2026/in-rino-veritas-i-segreti-della-lazio-capolista-498470",
+          "outlet": "Fantacalcio.it",
+          "date": "2026-09-27"
+        },
+        {
+          "title": "Serie A 2026-27 (I1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/I1.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Lecce",
+      "formation": "4-3-3",
+      "summary": "Equipo de poca posesión (el que menos balón tiene de la liga) que vive del balón parado: cuatro de sus cinco primeros goles llegaron así. Lidera las entradas y comete muchas faltas, pero centra poco y sus delanteros no habían marcado a 1 de diciembre. Di Francesco está en entredicho tras un punto en cinco jornadas.",
+      "possession": 1,
+      "pressing": 3,
+      "directness": 4,
+      "setPieces": 5,
+      "aggression": 4,
+      "wingPlay": 2,
+      "homeNotes": "En casa encaja mucho (2,3 por partido) y marca 1,0, aunque saca 6,2 córners.",
+      "awayNotes": "Fuera marca 1,0 y encaja 1,6, con solo 3,6 córners por partido.",
+      "coach": "Eusebio Di Francesco",
+      "sources": [
+        {
+          "title": "Crisi Lecce spiegata: il dato che può costare la panchina a Di Francesco",
+          "url": "https://www.tuttomercatoweb.com/serie-a/crisi-lecce-spiegata-dato-costare-panchina-francesco-2299388",
+          "outlet": "TuttoMercatoWeb",
+          "date": "2026-12-01"
+        },
+        {
+          "title": "I numeri raccontano la Serie A: Inter, Roma e Como regine della produzione offensiva",
+          "url": "https://www.fantacalcio.it/news/calcio-italia/28_09_2026/i-numeri-raccontano-la-serie-a-inter-roma-e-como-regine-della-produzione-offensiva-498506",
+          "outlet": "Fantacalcio.it",
+          "date": "2026-09-28"
+        },
+        {
+          "title": "Allenatori Serie A 2026-2027: moduli squadra per squadra",
+          "url": "https://calciodangolo.com/allenatori-serie-a-2026-2027-moduli-squadra-per-squadra/",
+          "outlet": "Calcio d'Angolo",
+          "date": "2026-07-18"
+        },
+        {
+          "title": "Serie A 2026-27 (I1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/I1.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Milan",
+      "formation": "3-4-2-1 / 4-2-3-1",
+      "summary": "Amorim parte de su 3-4-2-1 de posesión posicional pero alterna con 4-2-3-1 o 4-4-1-1 durante los partidos. Es de los equipos con más secuencias largas de pase y el de ataque más lento de la liga, y a la vez el más eficaz de cara a puerta. Tira poco y saca muy pocos córners.",
+      "possession": 4,
+      "pressing": 3,
+      "directness": 1,
+      "setPieces": 3,
+      "aggression": 2,
+      "wingPlay": 2,
+      "homeNotes": "En casa muy goleador (2,7 por partido) y limpio: 0,7 amarillas y 7,6 faltas por partido.",
+      "awayNotes": "Fuera marca menos (1,6) pero es sólido (0,9 en contra); ve muchas más tarjetas (2,6 por partido).",
+      "coach": "Rúben Amorim",
+      "sources": [
+        {
+          "title": "All the formations Amorim has used at Milan",
+          "url": "https://sempremilan.com/all-the-formations-amorim-used-milan",
+          "outlet": "SempreMilan",
+          "date": null
+        },
+        {
+          "title": "I numeri raccontano la Serie A: Inter, Roma e Como regine della produzione offensiva",
+          "url": "https://www.fantacalcio.it/news/calcio-italia/28_09_2026/i-numeri-raccontano-la-serie-a-inter-roma-e-como-regine-della-produzione-offensiva-498506",
+          "outlet": "Fantacalcio.it",
+          "date": "2026-09-28"
+        },
+        {
+          "title": "Allenatori Serie A 2026-2027: moduli squadra per squadra",
+          "url": "https://calciodangolo.com/allenatori-serie-a-2026-2027-moduli-squadra-per-squadra/",
+          "outlet": "Calcio d'Angolo",
+          "date": "2026-07-18"
+        },
+        {
+          "title": "Serie A 2026-27 (I1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/I1.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Monza",
+      "formation": "3-4-2-1",
+      "summary": "Recién ascendido con Jurić, que impone presión al hombre por todo el campo y mucha agresividad en la recuperación. Defensivamente ha sido frágil, sobre todo lejos de casa. Datos específicos de posesión y balón parado sin información reciente fiable.",
+      "possession": 3,
+      "pressing": 5,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 2,
+      "homeNotes": "En casa responde bien: 2,0 goles a favor y 1,3 en contra por partido.",
+      "awayNotes": "Fuera se descompone: 2,9 goles en contra por partido y 1,1 a favor.",
+      "coach": "Ivan Jurić",
+      "sources": [
+        {
+          "title": "In Monza, Ivan Jurić has got back on track, but there is still a long way to go",
+          "url": "https://www.ilfoglio.it/en/sport/2026/10/20/news/in-monza-ivan-juric-has-got-back-on-track-but-there-is-still-a-long-way-to-go--411105",
+          "outlet": "Il Foglio",
+          "date": "2026-10-20"
+        },
+        {
+          "title": "I numeri raccontano la Serie A: Inter, Roma e Como regine della produzione offensiva",
+          "url": "https://www.fantacalcio.it/news/calcio-italia/28_09_2026/i-numeri-raccontano-la-serie-a-inter-roma-e-como-regine-della-produzione-offensiva-498506",
+          "outlet": "Fantacalcio.it",
+          "date": "2026-09-28"
+        },
+        {
+          "title": "Allenatori Serie A 2026-2027: moduli squadra per squadra",
+          "url": "https://calciodangolo.com/allenatori-serie-a-2026-2027-moduli-squadra-per-squadra/",
+          "outlet": "Calcio d'Angolo",
+          "date": "2026-07-18"
+        },
+        {
+          "title": "Serie A 2026-27 (I1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/I1.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Napoli",
+      "formation": "4-3-3 / 3-5-1-1",
+      "summary": "Allegri, técnico adaptable sin sistema fijo, empezó con 4-3-3 y en octubre pasó a defensa de tres (3-5-1-1) en algunos partidos para tapar una defensa que encaja demasiado. Marca con facilidad y saca bastantes córners, pero es muy irregular. Comete pocas faltas.",
+      "possession": 3,
+      "pressing": 2,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 2,
+      "wingPlay": 4,
+      "homeNotes": "En casa 1,4 goles a favor, 1,0 en contra y 6,6 córners por partido.",
+      "awayNotes": "Fuera rinde de forma similar (1,3 a favor, 1,1 en contra) y es muy limpio (8,0 faltas y 1,0 amarillas por partido).",
+      "coach": "Massimiliano Allegri",
+      "sources": [
+        {
+          "title": "Allegri punta sul 3-5-1-1: cambia il Napoli",
+          "url": "https://www.tuttomercatoweb.com/serie-a/allegri-punta-3-5-1-1-cambia-mercato-napoli-modulo-2296612",
+          "outlet": "TuttoMercatoWeb",
+          "date": null
+        },
+        {
+          "title": "Allegri il marinaio annusa i venti",
+          "url": "https://www.corrieredellosport.it/news/calcio/serie-a/napoli/2026/10/12-151836932/allegri_il_marinaio_annusa_i_venti",
+          "outlet": "Corriere dello Sport",
+          "date": "2026-10-12"
+        },
+        {
+          "title": "Allenatori Serie A 2026-2027: moduli squadra per squadra",
+          "url": "https://calciodangolo.com/allenatori-serie-a-2026-2027-moduli-squadra-per-squadra/",
+          "outlet": "Calcio d'Angolo",
+          "date": "2026-07-18"
+        },
+        {
+          "title": "Serie A 2026-27 (I1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/I1.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Parma",
+      "formation": "3-5-2 / 3-4-2-1",
+      "summary": "Gilardino llegó a finales de septiembre tras la salida de Cuesta y mantiene la defensa de tres, insistiendo en distancias cortas y actitud. Es el ataque más pobre de la liga: último en tiros y xG en el arranque y muy pocos córners. Se cae cuando encaja el primer golpe.",
+      "possession": 2,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 2,
+      "wingPlay": 1,
+      "homeNotes": "En casa 0,7 goles a favor y 1,9 en contra por partido.",
+      "awayNotes": "Fuera idéntico balance (0,7 a favor, 1,9 en contra) con solo 2,7 córners por partido.",
+      "coach": "Alberto Gilardino",
+      "sources": [
+        {
+          "title": "Gilardino plasma il Parma: l'atteggiamento c'è",
+          "url": "https://www.tuttomercatoweb.com/serie-a/gilardino-plasma-parma-l-atteggiamento-c-e-2293585",
+          "outlet": "TuttoMercatoWeb",
+          "date": null
+        },
+        {
+          "title": "Serie A 2026-2027, gli allenatori esonerati",
+          "url": "https://sport.sky.it/calcio/serie-a/serie-a-2026-2027-allenatori-esonerati",
+          "outlet": "Sky Sport",
+          "date": "2026-11-10"
+        },
+        {
+          "title": "I numeri raccontano la Serie A: Inter, Roma e Como regine della produzione offensiva",
+          "url": "https://www.fantacalcio.it/news/calcio-italia/28_09_2026/i-numeri-raccontano-la-serie-a-inter-roma-e-como-regine-della-produzione-offensiva-498506",
+          "outlet": "Fantacalcio.it",
+          "date": "2026-09-28"
+        },
+        {
+          "title": "Serie A 2026-27 (I1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/I1.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Roma",
+      "formation": "3-4-2-1",
+      "summary": "La Roma de Gasperini presiona muy arriba (segundo mejor PPDA) y lidera las intercepciones y los tiros tras recuperación alta, aunque con más prudencia que en Bérgamo. Es la que más pisa el área rival y la que más goles marca. Punto débil: casi todos sus goles encajados llegan en las segundas partes.",
+      "possession": 4,
+      "pressing": 5,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 4,
+      "wingPlay": 4,
+      "homeNotes": "En casa arrolla: 3,0 goles a favor y 0,7 en contra, con 6,7 córners por partido.",
+      "awayNotes": "Fuera también es muy goleadora (2,7 por partido) y concede 1,0; ve algo más de tarjetas (2,3).",
+      "coach": "Gian Piero Gasperini",
+      "sources": [
+        {
+          "title": "I numeri raccontano la Serie A: Inter, Roma e Como regine della produzione offensiva",
+          "url": "https://www.fantacalcio.it/news/calcio-italia/28_09_2026/i-numeri-raccontano-la-serie-a-inter-roma-e-como-regine-della-produzione-offensiva-498506",
+          "outlet": "Fantacalcio.it",
+          "date": "2026-09-28"
+        },
+        {
+          "title": "Cambiamento in Serie A: Frosinone e Venezia nella top 3 del pressing alto",
+          "url": "https://www.tuttomercatoweb.com/serie-a/cambiamento-serie-dato-frosinone-venezia-top-3-pressing-alto-2276435",
+          "outlet": "TuttoMercatoWeb",
+          "date": "2026-09-22"
+        },
+        {
+          "title": "La comfort zone",
+          "url": "https://www.corrieredellosport.it/news/calcio/serie-a/roma/2026/11/08-152463100/la_comfort_zone/",
+          "outlet": "Corriere dello Sport",
+          "date": "2026-11-08"
+        },
+        {
+          "title": "Serie A 2026-27 (I1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/I1.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Sassuolo",
+      "formation": "3-4-3",
+      "summary": "D'Aversa sustituyó a Aquilani el 9 de noviembre y debutó con un 3-4-3 ante el Genoa, aunque dice que la plantilla está hecha para el 4-3-3 y prioriza lo mental sobre el sistema. Muy pocos partidos con el nuevo técnico: sin datos recientes fiables de estilo, escalas en valores medios.",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 2,
+      "wingPlay": 2,
+      "homeNotes": "En casa 1,4 goles a favor y 2,3 en contra por partido.",
+      "awayNotes": "Fuera 1,0 a favor y 2,4 en contra por partido.",
+      "coach": "Roberto D'Aversa",
+      "sources": [
+        {
+          "title": "Il Sassuolo riparte dal modulo: come giocherà D'Aversa",
+          "url": "https://www.tuttomercatoweb.com/serie-a/ii-sassuolo-riparte-modulo-condannato-aquilani-giochera-aversa-2292644",
+          "outlet": "TuttoMercatoWeb",
+          "date": null
+        },
+        {
+          "title": "Serie A 2026-2027, gli allenatori esonerati",
+          "url": "https://sport.sky.it/calcio/serie-a/serie-a-2026-2027-allenatori-esonerati",
+          "outlet": "Sky Sport",
+          "date": "2026-11-10"
+        },
+        {
+          "title": "D'Aversa, l'uomo delle salvezze: ora la sfida Sassuolo",
+          "url": "https://www.fantacalcio.it/news/calcio-italia/20_11_2026/d-aversa-l-uomo-delle-salvezze-dal-parma-al-torino-ora-la-sfida-sassuolo-500869",
+          "outlet": "Fantacalcio.it",
+          "date": "2026-11-20"
+        },
+        {
+          "title": "Serie A 2026-27 (I1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/I1.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Torino",
+      "formation": "3-5-2 / 3-4-2-1",
+      "summary": "Abate, en su primera temporada en Serie A, trabaja sobre principios más que sobre sistemas, con defensa de tres y una plantilla muy joven. El cambio de técnico no ha alterado mucho el rendimiento. Sin análisis táctico reciente fiable sobre presión, posesión o balón parado: escalas en valores medios.",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 2,
+      "wingPlay": 2,
+      "homeNotes": "En casa 1,3 goles a favor y 1,9 en contra, con solo 3,1 córners por partido.",
+      "awayNotes": "Fuera es más fiable atrás (1,3 a favor, 1,3 en contra).",
+      "coach": "Ignazio Abate",
+      "sources": [
+        {
+          "title": "Torino, Abate: le parole d'ordine, lavoro e umiltà; il modulo e i giocatori",
+          "url": "https://www.tuttomercatoweb.com/serie-a/torino-abate-le-parole-ordine-lavoro-umilta-modulo-giocatori-2285104",
+          "outlet": "TuttoMercatoWeb",
+          "date": null
+        },
+        {
+          "title": "Allenatori Serie A 2026-2027: moduli squadra per squadra",
+          "url": "https://calciodangolo.com/allenatori-serie-a-2026-2027-moduli-squadra-per-squadra/",
+          "outlet": "Calcio d'Angolo",
+          "date": "2026-07-18"
+        },
+        {
+          "title": "Serie A 2026-27 (I1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/I1.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Udinese",
+      "formation": "3-5-2",
+      "summary": "Zanetti relevó a Runjaić el 2 de noviembre y mantiene el 3-5-2 (debutó perdiendo 2-1 en Venecia). Al inicio era el equipo con más balones largos precisos de la liga, señal de un juego bastante directo. Pocos datos aún de la etapa Zanetti.",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 4,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 3,
+      "homeNotes": "En casa le cuesta mucho: 0,7 goles a favor y 2,0 en contra por partido.",
+      "awayNotes": "Fuera marca más (1,3) pero encaja 2,3 por partido.",
+      "coach": "Paolo Zanetti",
+      "sources": [
+        {
+          "title": "Udinese, Zanetti: in passato l'ho sentita arrivare; via al modulo",
+          "url": "https://www.tuttomercatoweb.com/serie-a/udinese-zanetti-in-passato-sentita-arrivare-via-modulo-2290802",
+          "outlet": "TuttoMercatoWeb",
+          "date": null
+        },
+        {
+          "title": "Serie A 2026-2027, gli allenatori esonerati",
+          "url": "https://sport.sky.it/calcio/serie-a/serie-a-2026-2027-allenatori-esonerati",
+          "outlet": "Sky Sport",
+          "date": "2026-11-10"
+        },
+        {
+          "title": "I numeri raccontano la Serie A: Inter, Roma e Como regine della produzione offensiva",
+          "url": "https://www.fantacalcio.it/news/calcio-italia/28_09_2026/i-numeri-raccontano-la-serie-a-inter-roma-e-como-regine-della-produzione-offensiva-498506",
+          "outlet": "Fantacalcio.it",
+          "date": "2026-09-28"
+        },
+        {
+          "title": "Serie A 2026-27 (I1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/I1.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "team": "Venezia",
+      "formation": "3-5-2",
+      "summary": "Davide Nicola llegó a mediados de octubre tras seis derrotas seguidas con Stroppa, que proponía mucha posesión (57 %) y presión alta pero cometía muchos errores en salida. Nicola mantiene el 3-5-2 con un enfoque más pragmático e intenso, y debutó ganando 1-0 al Napoli. Escalas de estilo con cautela por el cambio de técnico.",
+      "possession": 3,
+      "pressing": 3,
+      "directness": 3,
+      "setPieces": 3,
+      "aggression": 3,
+      "wingPlay": 3,
+      "homeNotes": "En casa 0,9 goles a favor y 1,5 en contra, con 2,5 amarillas por partido.",
+      "awayNotes": "Fuera es de los peores: 0,5 goles a favor y 2,3 en contra por partido.",
+      "coach": "Davide Nicola",
+      "sources": [
+        {
+          "title": "Come giocherà il Venezia di Nicola: riparte dal 3-5-2",
+          "url": "https://www.tuttomercatoweb.com/serie-a/giochera-venezia-nicola-riparte-3-5-2-occhio-ritorno-mazzocchi-2283378",
+          "outlet": "TuttoMercatoWeb",
+          "date": null
+        },
+        {
+          "title": "Serie A 2026-2027, gli allenatori esonerati",
+          "url": "https://sport.sky.it/calcio/serie-a/serie-a-2026-2027-allenatori-esonerati",
+          "outlet": "Sky Sport",
+          "date": "2026-11-10"
+        },
+        {
+          "title": "I numeri raccontano la Serie A: Inter, Roma e Como regine della produzione offensiva",
+          "url": "https://www.fantacalcio.it/news/calcio-italia/28_09_2026/i-numeri-raccontano-la-serie-a-inter-roma-e-como-regine-della-produzione-offensiva-498506",
+          "outlet": "Fantacalcio.it",
+          "date": "2026-09-28"
+        },
+        {
+          "title": "Serie A 2026-27 (I1.csv)",
+          "url": "https://www.football-data.co.uk/mmz4281/2627/I1.csv",
+          "outlet": "Football-Data.co.uk",
+          "date": null
+        }
+      ],
+      "updatedAt": "2026-12-08"
+    }
+  ]
+}

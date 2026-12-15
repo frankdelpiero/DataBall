@@ -1,0 +1,117 @@
+# DataBall
+
+Web para estimar probabilidades de fútbol a partir de datos históricos:
+
+- **1X2** (victoria local, empate, victoria visitante).
+- **Goles**: Over 1.5, 2.5 y 3.5.
+- **Córners**: Over 7.5 a 10.5.
+- **Tarjetas**: Over 1.5 a 5.5.
+
+Cada cifra separa el rendimiento **como local en casa** y **como visitante fuera**, al estilo de AdamChoi. Además incluye fichas de estilo de juego por equipo y un **modo europeo** para cruces entre equipos de ligas distintas (Champions League, Europa League y Conference League).
+
+Además, el modo **Análisis de datos** explora las estadísticas de la temporada: equipos, jugadores y partidos, por secciones (ofensiva, creación y pase, defensiva, porteros y miscelánea).
+
+Es una herramienta de análisis, no de apuestas: las probabilidades son estimaciones y no garantizan ningún resultado.
+
+## Requisitos
+
+- [Node.js](https://nodejs.org/) 20 o superior.
+- Windows (solo para la tarea local de actualización; la web y el flujo de GitHub funcionan en cualquier sistema).
+
+## Instalación
+
+```powershell
+git clone <URL-DEL-REPOSITORIO>
+cd Analista_Partidos
+npm install
+npm run dev
+```
+
+Abre http://localhost:5173 en el navegador.
+
+## Uso
+
+1. Elige una liga o competición en el desplegable.
+2. Selecciona un partido próximo o crea un enfrentamiento manual (local, visitante, fecha y árbitro opcional).
+3. En las competiciones europeas, elige los equipos de cada lado en el desplegable de participantes o en cualquier liga, y pulsa **Analizar cruce**.
+
+## Análisis de datos
+
+Se abre con el conmutador de la cabecera y tiene tres pestañas:
+
+- **Explorar:** gráfico con los dos ejes a elegir, clasificación por métrica y tabla completa, por equipos o por jugadores.
+- **Comparar dos equipos:** cara a cara por secciones, perfil en radar, cruce de ataque contra defensa, jugadores destacados y forma reciente.
+- **Partidos:** ficha de cada encuentro jugado y victorias logradas con menos xG que el rival.
+
+La misma comparación aparece en la pestaña **Análisis** de cada partido, también en los cruces europeos si las dos ligas tienen datos.
+
+| Cobertura | Ligas |
+|---|---|
+| Completa | LaLiga, Premier League, Serie A, Bundesliga, Ligue 1, Eredivisie, Liga Portugal, Championship (Inglaterra) |
+| Parcial (sin intercepciones, duelos, centros ni otras métricas avanzadas) | LaLiga 2, Pro League (Bélgica), Premiership (Escocia), Süper Lig, Serie B, 2. Bundesliga, Ligue 2, League One y League Two (Inglaterra), Super League (Grecia) |
+| Sin análisis | El resto: falta xG por partido o estadísticas de jugadores en las fuentes |
+
+El desplegable de ligas indica la cobertura de cada una.
+
+## Actualizar datos
+
+```powershell
+npm run ingest       # CSV de football-data.co.uk + API-Football (si hay clave) + genera public/data + análisis de datos
+```
+
+- Sin clave solo se usan los CSV de football-data.co.uk: unas 38 ligas con resultados y 22 con córners y tarjetas. Los próximos partidos cubren solo 2 o 3 días.
+- Con una clave gratuita de API-Football, copia `.env.example` a `.env` y rellena `API_FOOTBALL_KEY`. Así se añaden los próximos 7 días y las ligas sin CSV, respetando el límite de 100 peticiones al día con caché. El archivo `.env` nunca se sube al repositorio.
+- El análisis de datos (`npm run ingest:analysis`) tarda unos 15-20 minutos porque consulta la ficha de cada jugador. Omite las ligas generadas hace menos de 20 horas; `-- --force esp-1` fuerza una. Si una liga falla, conserva sus datos anteriores.
+- Para limitar las ligas de una ejecución, usa `API_FOOTBALL_LEAGUES=esp-1,eng-1`.
+
+### Actualización automática (lunes)
+
+- **Tarea:** "Analista de Partidos - actualizar datos", en el Programador de tareas de Windows.
+- **Cuándo:** cada lunes a las 8:00. Si el equipo está apagado, se ejecuta al encenderlo.
+- **Qué hace:** lanza `scripts/weekly-update.ps1`, que ejecuta `npm run ingest` y guarda un registro en `data/logs/`.
+
+Para lanzarla a mano:
+
+```powershell
+Start-ScheduledTask -TaskName "Analista de Partidos - actualizar datos"
+```
+
+## Publicar en Netlify
+
+**Prueba rápida (sin GitHub):** ejecuta `npm run build` y arrastra la carpeta `dist` a https://app.netlify.com/drop.
+
+**Publicación permanente con actualización semanal:**
+
+1. Sube el proyecto a un repositorio de GitHub.
+2. En Netlify: **Add new project → Import an existing project → GitHub** y elige el repositorio. La configuración ya está en `netlify.toml`.
+3. En GitHub: **Settings → Actions → General → Workflow permissions → Read and write permissions**.
+4. Si usas claves, añádelas en **Settings → Secrets and variables → Actions**: secretos `API_FOOTBALL_KEY` y `FOOTYSTATS_API_KEY`, y variable `FOOTYSTATS_LEAGUES`.
+
+El flujo `.github/workflows/actualizar-datos.yml` se ejecuta cada lunes, regenera los datos, los sube al repositorio y Netlify vuelve a publicar. También se puede lanzar desde la pestaña **Actions → Actualizar datos → Run workflow**.
+
+## FootyStats (opcional, de pago)
+
+1. Contrata un plan en https://footystats.org/api/ y copia la clave en `.env` (`FOOTYSTATS_API_KEY`).
+2. `npm run ingest:footystats -- --list` muestra tus ligas y sus `season_id`.
+3. Rellena `FOOTYSTATS_LEAGUES=esp-1:ID,eng-1:ID` y ejecuta `npm run ingest`.
+
+El conector no se ha probado con la API real; si el formato no coincide, se detiene sin escribir datos. Antes de publicar, revisa las condiciones: según sus preguntas frecuentes no se permite redistribuir los datos en bruto, y los ficheros de `public/data` son accesibles para cualquier visitante.
+
+## Estructura
+
+- `scripts/`: ingesta (`ingest-csv.ts`, `ingest-api.ts`, `ingest-analysis.ts`), fusión (`build-dataset.ts`), catálogo de ligas (`leagues.ts`), alias de equipos y backtest.
+- `src/model/`: modelo Dixon-Coles con fuerzas separadas en casa y fuera, ponderación por recencia y encogimiento. Córners y tarjetas usan binomial negativa, con factor árbitro y agresividad de estilo. `crossLeague.ts` resuelve los cruces entre ligas.
+- `src/analysis/`: catálogo de métricas del análisis de datos y sus secciones.
+- `src/ui/`: interfaz en DOM nativo (tema claro y oscuro, responsive), desplegables de equipos y camisetas en sus colores.
+- `public/data/`: datos generados, fichas de estilo, colores de equipaciones y participantes UEFA.
+
+## Validación
+
+```powershell
+npm test
+npm run backtest -- esp-1 eng-1 --season=all
+```
+
+## Fuentes
+
+Los datos históricos vienen de [football-data.co.uk](https://www.football-data.co.uk/) y, con clave, de [API-Football](https://www.api-football.com/). El análisis de datos añade estadísticas de ESPN y, para la Premier, xG individual de Fantasy Premier League. Las fichas de estilo se basan en prensa deportiva y fuentes públicas. Las equipaciones son orientativas.
