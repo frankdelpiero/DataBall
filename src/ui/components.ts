@@ -1,5 +1,6 @@
 /** Componentes reutilizables de la vista de partido. */
 import type { MarketLine, Prediction, TeamSplit } from '../types';
+import { recommend, type Recommendation } from '../model/recommend';
 import { h, nextId } from './dom';
 import { hit, level, line, num2, pct } from './format';
 import { shirtSvg } from './kits';
@@ -107,7 +108,7 @@ export function historyTable(m: MarketLine, home: string, away: string, caption:
       h(
         'thead',
         null,
-        h('tr', null, h('th', { scope: 'col' }, 'Histórico'), h('th', { scope: 'col' }, `${home} en casa`), h('th', { scope: 'col' }, `${away} fuera`)),
+        h('tr', null, h('th', { scope: 'col', title: 'Partidos que superaron la línea' }, 'Superan la línea'), h('th', { scope: 'col' }, `${home} en casa`), h('th', { scope: 'col' }, `${away} fuera`)),
       ),
       h(
         'tbody',
@@ -121,13 +122,80 @@ export function historyTable(m: MarketLine, home: string, away: string, caption:
 }
 
 /** Tarjeta completa de un mercado Over: probabilidad y tabla histórica. */
-export function marketCard(title: string, m: MarketLine, pred: Prediction, market: Market = 'goals'): HTMLElement {
+export function marketCard(title: string, m: MarketLine, pred: Prediction, market: Market = 'goals', unit = ''): HTMLElement {
   return h(
     'div',
     { class: `card stack ${marketClass(market)}` },
     h('h3', { class: 'card__title', style: 'margin:0' }, title),
-    probRow('Probabilidad del modelo', m.pOver),
-    historyTable(m, pred.home, pred.away, `Histórico ${title}`),
+    ...sideRows(m, unit, market),
+    historyTable(m, pred.home, pred.away, title.startsWith('Histórico') ? title : `Histórico ${title}`),
+  );
+}
+
+/** Filas «Más de» y «Menos de» de una línea; la más probable va primero. */
+export function sideRows(m: MarketLine, unit: string, market: Market): HTMLElement[] {
+  const u = unit ? ` ${unit}` : '';
+  const over = probRow(`Más de ${line(m.line)}${u}`, m.pOver, { market });
+  const under = probRow(`Menos de ${line(m.line)}${u}`, 1 - m.pOver, { market });
+  return m.pOver >= 0.5 ? [over, under] : [under, over];
+}
+
+/** Lado más probable de una línea: Over si P(más de) ≥ 50 %, si no Under. */
+export function likelySide(m: MarketLine): { label: 'Más de' | 'Menos de'; p: number } {
+  return m.pOver >= 0.5 ? { label: 'Más de', p: m.pOver } : { label: 'Menos de', p: 1 - m.pOver };
+}
+
+/**
+ * Tarjeta «Recomendación» de un mercado (mismo criterio que la skill: Over en la línea más
+ * alta con P ≥ umbral o Under en la más baja con P(menos de) ≥ umbral; gana el más probable).
+ */
+export function recommendationCard(
+  lines: MarketLine[],
+  unit: string,
+  threshold: number,
+  market: Market,
+  allowed: readonly number[],
+): HTMLElement {
+  const usable = lines.filter((l) => allowed.includes(l.line));
+  const r: Recommendation | null = recommend(usable, threshold);
+  const th = Math.round(threshold * 100);
+  if (!r) {
+    // Línea más equilibrada para mostrar dónde está la incertidumbre.
+    const bal = [...usable].sort((a, b) => Math.abs(a.pOver - 0.5) - Math.abs(b.pOver - 0.5))[0];
+    return h(
+      'section',
+      { class: `card reco reco--none ${marketClass(market)}`, 'aria-label': `Recomendación de ${unit}` },
+      h('div', { class: 'reco__head' }, h('h3', { class: 'card__title', style: 'margin:0' }, 'Recomendación'), h('span', { class: 'badge badge--neutral' }, 'Sin recomendación clara')),
+      h(
+        'p',
+        { class: 'reco__text' },
+        `Ningún lado llega al ${th} %.`,
+        bal ? ` Línea más equilibrada: ${line(bal.line)} ${unit} (más de ${pct(bal.pOver)} · menos de ${pct(1 - bal.pOver)}).` : '',
+      ),
+    );
+  }
+  const side = r.side === 'over' ? 'Más de' : 'Menos de';
+  // El otro lado, si también llega al umbral (se menciona como alternativa).
+  const sorted = [...usable].sort((a, b) => a.line - b.line);
+  const otherLine =
+    r.side === 'over' ? sorted.find((l) => 1 - l.pOver >= threshold) : [...sorted].reverse().find((l) => l.pOver >= threshold);
+  const other = otherLine
+    ? { side: r.side === 'over' ? 'under' : 'over', line: otherLine.line, prob: r.side === 'over' ? 1 - otherLine.pOver : otherLine.pOver }
+    : null;
+  return h(
+    'section',
+    { class: `card reco ${marketClass(market)}`, 'aria-label': `Recomendación de ${unit}` },
+    h('div', { class: 'reco__head' }, h('h3', { class: 'card__title', style: 'margin:0' }, 'Recomendación'), h('span', { class: `badge ${r.side === 'over' ? 'badge--alta' : 'badge--comp'}` }, r.side === 'over' ? 'Over' : 'Under')),
+    probRow(`${side} ${line(r.line)} ${unit}`, r.prob, { market }),
+    h(
+      'p',
+      { class: 'reco__text muted small' },
+      r.side === 'over'
+        ? `Línea más alta con al menos un ${th} % de que se supere: gana con ${Math.ceil(r.line)} o más.`
+        : `Línea más baja con al menos un ${th} % de que no se llegue: ${side.toLowerCase()} ${line(r.line)} ${unit} gana si hay ${Math.floor(r.line)} o menos.`,
+      other ? ` También cumple: ${other.side === 'over' ? 'más de' : 'menos de'} ${line(other.line)} (${pct(other.prob)}).` : '',
+      ` Recuerda: un ${pct(r.prob)} falla aproximadamente ${Math.max(1, Math.round((1 - r.prob) * 10))} de cada 10 veces.`,
+    ),
   );
 }
 
@@ -146,8 +214,9 @@ export function linesTable(lines: MarketLine[], unit: string, selected: number, 
         h(
           'tr',
           null,
+          h('th', { scope: 'col' }, 'Línea'),
           h('th', { scope: 'col' }, 'Más de'),
-          h('th', { scope: 'col' }, 'Prob.'),
+          h('th', { scope: 'col' }, 'Menos de'),
           h('th', { scope: 'col', title: `${home} en casa, temporada` }, 'Local casa'),
           h('th', { scope: 'col', title: `${away} fuera, temporada` }, 'Visit. fuera'),
         ),
@@ -160,7 +229,8 @@ export function linesTable(lines: MarketLine[], unit: string, selected: number, 
             'tr',
             { class: m.line === selected ? 'is-selected' : '' },
             h('th', { scope: 'row' }, line(m.line)),
-            h('td', null, pct(m.pOver)),
+            h('td', { class: m.pOver >= 0.5 ? 'is-likely' : '' }, pct(m.pOver)),
+            h('td', { class: m.pOver < 0.5 ? 'is-likely' : '' }, pct(1 - m.pOver)),
             h('td', null, hit(m.homeHistory.season)),
             h('td', null, hit(m.awayHistory.season)),
           ),
@@ -176,7 +246,7 @@ export function lineSelect(label: string, lines: readonly number[], value: numbe
   const sel = h(
     'select',
     { id, class: 'select' },
-    lines.map((l) => h('option', { value: String(l), selected: l === value }, `Más de ${line(l)}`)),
+    lines.map((l) => h('option', { value: String(l), selected: l === value }, `Línea ${line(l)}`)),
   );
   sel.addEventListener('change', () => onChange(Number(sel.value)));
   return h('div', { class: 'field' }, h('label', { for: id }, label), sel);

@@ -507,6 +507,29 @@ select {
   color: var(--amber-text);
 }
 
+/* Recomendación de mercado (goles, córners, tarjetas) */
+.reco {
+  display: grid;
+  gap: 10px;
+  border-left: 4px solid var(--m, var(--accent));
+}
+.reco__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.reco__text {
+  margin: 0;
+}
+.reco--none {
+  border-left-color: var(--border-strong);
+}
+.table td.is-likely {
+  font-weight: 700;
+}
+
 .kv {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

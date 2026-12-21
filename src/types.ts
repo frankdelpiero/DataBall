@@ -232,9 +232,9 @@ export interface Prediction {
   pBtts: number;
   /** Marcadores más probables. */
   topScores: { home: number; away: number; p: number }[];
-  goals: MarketLine[]; // líneas 2.5, 3.5 (y 1.5 de referencia)
-  corners: MarketLine[] | null; // 7.5, 8.5, 9.5, 10.5
-  cards: MarketLine[] | null; // 1.5 … 5.5 (amarillas totales)
+  goals: MarketLine[]; // GOAL_LINES (1.5 … 4.5)
+  corners: MarketLine[] | null; // CORNER_LINES (7.5 … 11.5)
+  cards: MarketLine[] | null; // CARD_LINES (1.5 … 6.5, amarillas totales)
   expectedCorners: { home: number; away: number; total: number } | null;
   expectedYellow: { home: number; away: number; total: number } | null;
   /** Factor multiplicativo de árbitro aplicado a tarjetas (1 = neutro). */
@@ -249,6 +249,7 @@ export interface Prediction {
   reliability: 'alta' | 'media' | 'baja';
 }
 
-export const GOAL_LINES = [1.5, 2.5, 3.5] as const;
-export const CORNER_LINES = [7.5, 8.5, 9.5, 10.5] as const;
-export const CARD_LINES = [1.5, 2.5, 3.5, 4.5, 5.5] as const;
+/** Líneas calculadas por defecto (las mismas que usa el criterio de recomendación). */
+export const GOAL_LINES = [1.5, 2.5, 3.5, 4.5] as const;
+export const CORNER_LINES = [7.5, 8.5, 9.5, 10.5, 11.5] as const;
+export const CARD_LINES = [1.5, 2.5, 3.5, 4.5, 5.5, 6.5] as const;

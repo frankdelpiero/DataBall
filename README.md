@@ -35,6 +35,8 @@ Abre http://localhost:5173 en el navegador.
 2. Selecciona un partido próximo o crea un enfrentamiento manual (local, visitante, fecha y árbitro opcional).
 3. En las competiciones europeas, elige los equipos de cada lado en el desplegable de participantes o en cualquier liga, y pulsa **Analizar cruce**.
 
+Las pestañas **Goles**, **Córners** y **Tarjetas** empiezan con la recomendación del mercado: Over en la línea más alta con al menos un 70 % de probabilidad, o Under en la más baja con al menos un 70 % de que no se llegue (gana el lado más probable; si ninguno llega, «sin recomendación clara»). Es el mismo criterio que la skill de informes. Cada línea muestra la probabilidad de «más de» y de «menos de», y el resumen enseña el lado más probable de cada línea.
+
 ## Análisis de datos
 
 Se abre con el conmutador de la cabecera y tiene tres pestañas:

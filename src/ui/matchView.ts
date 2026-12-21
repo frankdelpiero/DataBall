@@ -3,14 +3,18 @@ import type { MarketLine, Prediction, StyleCard, StyleFile } from '../types';
 import { CARD_LINES, CORNER_LINES } from '../types';
 import { append, extLink, h, nextId, replaceChildren } from './dom';
 import { fmtDate, line, num2, pct } from './format';
+import { RECOMMEND_LINES, THRESHOLDS } from '../model/recommend';
 import {
   crest,
+  likelySide,
   lineSelect,
   linesTable,
   marketCard,
   marketClass,
   probRow,
+  recommendationCard,
   ringCard,
+  sideRows,
   splitsSection,
   statTile,
   teamColor,
@@ -276,13 +280,19 @@ function summaryTab(pred: Prediction, state: ViewState): HTMLElement[] {
   const yl = findLine(pred.cards, state.cardLine);
   const total = pred.lambdaHome + pred.lambdaAway;
 
+  // Cada anillo muestra el lado más probable de la línea: «Más de» o «Menos de».
+  const ring = (m: MarketLine | undefined, l: number, unit: string, market: Market, missing: string) => {
+    if (!m) return ringCard(`Más de ${line(l)} ${unit}`, null, market, missing);
+    const s = likelySide(m);
+    return ringCard(`${s.label} ${line(l)} ${unit}`, s.p, market);
+  };
   return [
     h(
       'div',
       { class: 'grid-4' },
-      ringCard(`Más de ${line(2.5)} goles`, o25?.pOver ?? null, 'goals', o25 ? undefined : 'Sin datos'),
-      ringCard(`Más de ${line(state.cornerLine)} córners`, cl?.pOver ?? null, 'corners', cl ? undefined : 'Sin datos de córners'),
-      ringCard(`Más de ${line(state.cardLine)} amarillas`, yl?.pOver ?? null, 'cards', yl ? undefined : 'Sin datos de tarjetas'),
+      ring(o25, 2.5, 'goles', 'goals', 'Sin datos'),
+      ring(cl, state.cornerLine, 'córners', 'corners', 'Sin datos de córners'),
+      ring(yl, state.cardLine, 'amarillas', 'cards', 'Sin datos de tarjetas'),
       ringCard('Ambos marcan', pred.pBtts, 'violet'),
     ),
     h(
@@ -333,6 +343,7 @@ function summaryTab(pred: Prediction, state: ViewState): HTMLElement[] {
 function goalsTab(pred: Prediction): HTMLElement[] {
   const lines = [...pred.goals].sort((a, b) => a.line - b.line);
   return [
+    recommendationCard(lines, 'goles', THRESHOLDS.goals, 'goals', RECOMMEND_LINES.goals),
     h(
       'div',
       { class: 'card' },
@@ -345,7 +356,7 @@ function goalsTab(pred: Prediction): HTMLElement[] {
         statTile('Total', num2(pred.lambdaHome + pred.lambdaAway), undefined, { total: true }),
       ),
     ),
-    ...lines.map((m) => marketCard(`Más de ${line(m.line)} goles`, m, pred, 'goals')),
+    ...lines.map((m) => marketCard(`Línea ${line(m.line)} goles`, m, pred, 'goals', 'goles')),
   ];
 }
 
@@ -367,6 +378,7 @@ function cornersTab(pred: Prediction, state: ViewState, rerender: () => void): H
   if (!findLine(pred.corners, state.cornerLine) && available.length) state.cornerLine = available[Math.floor(available.length / 2)];
   const m = findLine(pred.corners, state.cornerLine);
   return [
+    recommendationCard(pred.corners, 'córners', THRESHOLDS.corners, 'corners', RECOMMEND_LINES.corners),
     expectedTiles('Córners esperados', pred.expectedCorners, pred),
     h(
       'div',
@@ -381,9 +393,9 @@ function cornersTab(pred: Prediction, state: ViewState, rerender: () => void): H
           focusSelect();
         }),
       ),
-      m ? probRow(`Más de ${line(m.line)} córners`, m.pOver, { market: 'corners' }) : null,
+      ...(m ? sideRows(m, 'córners', 'corners') : []),
     ),
-    m ? historyCard(m, pred, `Histórico: más de ${line(m.line)} córners`, 'corners') : h('p', { class: 'notice' }, 'Línea no disponible.'),
+    m ? historyCard(m, pred, `Histórico: partidos con más de ${line(m.line)} córners`, 'corners') : h('p', { class: 'notice' }, 'Línea no disponible.'),
     h('div', { class: 'card' }, h('h3', { class: 'card__title' }, 'Todas las líneas'), linesTable(pred.corners, 'córners', state.cornerLine, pred.home, pred.away)),
   ];
 }
@@ -400,6 +412,7 @@ function cardsTab(pred: Prediction, state: ViewState, rerender: () => void): HTM
       ? `Factor árbitro: ×${num2(pred.refereeFactor)} (${pred.refereeFactor > 1.02 ? 'más tarjetas de lo habitual' : pred.refereeFactor < 0.98 ? 'menos tarjetas de lo habitual' : 'neutro'})`
       : 'Sin factor de árbitro (árbitro no asignado o sin historial).';
   return [
+    recommendationCard(pred.cards, 'amarillas', THRESHOLDS.cards, 'cards', RECOMMEND_LINES.cards),
     expectedTiles('Amarillas esperadas', pred.expectedYellow, pred, h('p', { class: 'muted small', style: 'margin:10px 0 0' }, refText)),
     h(
       'div',
@@ -414,9 +427,9 @@ function cardsTab(pred: Prediction, state: ViewState, rerender: () => void): HTM
           focusSelect();
         }),
       ),
-      m ? probRow(`Más de ${line(m.line)} amarillas`, m.pOver, { market: 'cards' }) : null,
+      ...(m ? sideRows(m, 'amarillas', 'cards') : []),
     ),
-    m ? historyCard(m, pred, `Histórico: más de ${line(m.line)} amarillas`, 'cards') : h('p', { class: 'notice' }, 'Línea no disponible.'),
+    m ? historyCard(m, pred, `Histórico: partidos con más de ${line(m.line)} amarillas`, 'cards') : h('p', { class: 'notice' }, 'Línea no disponible.'),
     h('div', { class: 'card' }, h('h3', { class: 'card__title' }, 'Todas las líneas'), linesTable(pred.cards, 'amarillas', state.cardLine, pred.home, pred.away)),
   ];
 }
@@ -428,8 +441,8 @@ function focusSelect(): void {
 
 function historyCard(m: MarketLine, pred: Prediction, title: string, market: Market): HTMLElement {
   const wrap = marketCard(title, m, pred, market);
-  // En esta vista la probabilidad ya se muestra arriba: dejamos solo la tabla.
-  wrap.querySelector('.prob')?.remove();
+  // En esta vista las probabilidades ya se muestran arriba: dejamos solo la tabla.
+  wrap.querySelectorAll('.prob').forEach((el) => el.remove());
   return wrap;
 }
 
