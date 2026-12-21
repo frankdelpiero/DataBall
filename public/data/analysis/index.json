@@ -4,125 +4,125 @@
     "level": "completo",
     "season": "2026-27",
     "until": "2026-12-14",
-    "updatedAt": "2026-12-15T16:20:08.753Z"
+    "updatedAt": "2026-12-21T16:44:50.396Z"
   },
   {
     "leagueId": "esp-2",
     "level": "parcial",
     "season": "2026-27",
     "until": "2026-12-14",
-    "updatedAt": "2026-12-15T16:20:37.365Z"
+    "updatedAt": "2026-12-21T16:44:55.755Z"
   },
   {
     "leagueId": "eng-1",
     "level": "completo",
     "season": "2026-27",
     "until": "2026-12-14",
-    "updatedAt": "2026-12-15T16:20:59.043Z"
+    "updatedAt": "2026-12-21T16:45:00.449Z"
   },
   {
     "leagueId": "eng-2",
     "level": "completo",
     "season": "2026-27",
     "until": "2026-12-13",
-    "updatedAt": "2026-12-15T16:21:27.876Z"
+    "updatedAt": "2026-12-21T16:45:05.152Z"
   },
   {
     "leagueId": "eng-3",
     "level": "parcial",
     "season": "2026-27",
-    "until": "2026-12-12",
-    "updatedAt": "2026-12-15T16:21:55.692Z"
+    "until": "2026-12-15",
+    "updatedAt": "2026-12-21T16:45:10.997Z"
   },
   {
     "leagueId": "eng-4",
     "level": "parcial",
     "season": "2026-27",
-    "until": "2026-12-12",
-    "updatedAt": "2026-12-15T16:22:24.474Z"
+    "until": "2026-12-15",
+    "updatedAt": "2026-12-21T16:45:16.870Z"
   },
   {
     "leagueId": "ita-1",
     "level": "completo",
     "season": "2026-27",
     "until": "2026-12-14",
-    "updatedAt": "2026-12-15T16:22:50.817Z"
+    "updatedAt": "2026-12-21T16:45:22.197Z"
   },
   {
     "leagueId": "ita-2",
     "level": "parcial",
     "season": "2026-27",
     "until": "2026-12-13",
-    "updatedAt": "2026-12-15T16:23:16.272Z"
+    "updatedAt": "2026-12-21T16:45:26.983Z"
   },
   {
     "leagueId": "ger-1",
     "level": "completo",
     "season": "2026-27",
     "until": "2026-12-13",
-    "updatedAt": "2026-12-15T16:23:35.481Z"
+    "updatedAt": "2026-12-21T16:45:30.510Z"
   },
   {
     "leagueId": "ger-2",
     "level": "parcial",
     "season": "2026-27",
     "until": "2026-12-13",
-    "updatedAt": "2026-12-15T16:23:56.791Z"
+    "updatedAt": "2026-12-21T16:45:34.578Z"
   },
   {
     "leagueId": "fra-1",
     "level": "completo",
     "season": "2026-27",
     "until": "2026-12-13",
-    "updatedAt": "2026-12-15T16:24:19.052Z"
+    "updatedAt": "2026-12-21T16:45:38.888Z"
   },
   {
     "leagueId": "fra-2",
     "level": "parcial",
     "season": "2026-27",
     "until": "2026-12-14",
-    "updatedAt": "2026-12-15T16:24:42.146Z"
+    "updatedAt": "2026-12-21T16:45:43.305Z"
   },
   {
     "leagueId": "ned-1",
     "level": "completo",
     "season": "2026-27",
     "until": "2026-12-13",
-    "updatedAt": "2026-12-15T16:25:03.144Z"
+    "updatedAt": "2026-12-21T16:45:47.467Z"
   },
   {
     "leagueId": "por-1",
     "level": "completo",
     "season": "2026-27",
     "until": "2026-12-14",
-    "updatedAt": "2026-12-15T16:25:24.165Z"
+    "updatedAt": "2026-12-21T16:45:51.838Z"
   },
   {
     "leagueId": "bel-1",
     "level": "parcial",
     "season": "2026-27",
     "until": "2026-12-13",
-    "updatedAt": "2026-12-15T16:25:47.508Z"
+    "updatedAt": "2026-12-21T16:45:55.421Z"
   },
   {
     "leagueId": "sco-1",
     "level": "parcial",
     "season": "2026-27",
     "until": "2026-12-13",
-    "updatedAt": "2026-12-15T16:26:04.189Z"
+    "updatedAt": "2026-12-21T16:45:57.685Z"
   },
   {
     "leagueId": "tur-1",
     "level": "parcial",
     "season": "2026-27",
     "until": "2026-12-14",
-    "updatedAt": "2026-12-15T16:26:27.346Z"
+    "updatedAt": "2026-12-21T16:46:01.278Z"
   },
   {
     "leagueId": "gre-1",
     "level": "parcial",
     "season": "2026-27",
-    "until": "2026-12-14",
-    "updatedAt": "2026-12-15T16:26:47.054Z"
+    "until": "2026-12-16",
+    "updatedAt": "2026-12-21T16:46:04.725Z"
   }
 ]
