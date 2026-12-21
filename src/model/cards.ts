@@ -72,11 +72,12 @@ export function cardsModel(
     sizeMin?: number;
     sizeMax?: number;
     lines?: readonly number[];
+    level?: number;
   } = {},
 ): CountModelOutput | null {
   if (!fit || fit.n === 0) return null;
   const [bh, ba] = expectedPair(fit, ratingOf(fit, home), ratingOf(fit, away));
-  const rf = opts.refFactor ?? 1;
+  const rf = (opts.refFactor ?? 1) * (opts.level ?? 1);
   const eh = bh * rf * aggressionFactor(opts.styles, home);
   const ea = ba * rf * aggressionFactor(opts.styles, away);
   const total = eh + ea;

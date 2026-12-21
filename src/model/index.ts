@@ -10,7 +10,7 @@ import type { Fixture, LeagueData, Match, Prediction, StyleFile } from '../types
 import { CARD_LINES, CORNER_LINES, GOAL_LINES } from '../types';
 import { cardsModel, refereeFactor } from './cards';
 import { cornersModel } from './corners';
-import { getBundle, marketLines, reliabilityOf, resolveParams, seasonSplit, type ModelParams } from './core';
+import { getBundle, marketLines, reliabilityOf, resolveParams, seasonLevel, seasonSplit, type ModelParams } from './core';
 import { goalsFromLambdas } from './goals';
 import { cornersGetter, expectedPair, goalsGetter, ratingOf, yellowGetter } from './ratings';
 import { matchesBefore } from './shrink';
@@ -23,6 +23,8 @@ export interface PredictOptions {
   /** Solo se usan partidos anteriores a esta fecha (backtesting). */
   asOf?: string;
   params?: Partial<ModelParams>;
+  /** Líneas a calcular (por defecto GOAL_LINES, CORNER_LINES y CARD_LINES). */
+  lines?: { goals?: readonly number[]; corners?: readonly number[]; cards?: readonly number[] };
 }
 
 export function predict(data: LeagueData, fixture: Fixture, opts: PredictOptions = {}): Prediction {
@@ -41,10 +43,14 @@ export function predict(data: LeagueData, fixture: Fixture, opts: PredictOptions
       ratingOf(b.goals, away, b.goalPrior(away)),
     );
   }
-  const g = goalsFromLambdas(lambdaHome, lambdaAway, p.rho, GOAL_LINES);
+  const g = goalsFromLambdas(lambdaHome, lambdaAway, p.rho, opts.lines?.goals ?? GOAL_LINES);
 
   // Córners
-  const c = cornersModel(b.corners, home, away, { sizeMin: p.cornerSizeMin, lines: CORNER_LINES });
+  const c = cornersModel(b.corners, home, away, {
+    sizeMin: p.cornerSizeMin,
+    lines: opts.lines?.corners ?? CORNER_LINES,
+    level: b.corners ? seasonLevel(b.matches, b.currentSeason, cornersGetter, b.corners.totalMean, p.levelKCorners) : 1,
+  });
 
   // Amarillas
   const ref = b.cards ? refereeFactor(b.matches, fixture.referee, p.referee) : null;
@@ -52,7 +58,8 @@ export function predict(data: LeagueData, fixture: Fixture, opts: PredictOptions
     refFactor: ref?.factor ?? null,
     styles: opts.styles,
     sizeMin: p.cardSizeMin,
-    lines: CARD_LINES,
+    lines: opts.lines?.cards ?? CARD_LINES,
+    level: b.cards ? seasonLevel(b.matches, b.currentSeason, yellowGetter, b.cards.totalMean, p.levelKCards) : 1,
   });
 
   const splits = {

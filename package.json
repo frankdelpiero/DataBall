@@ -12,9 +12,15 @@
     "ingest:api": "tsx scripts/ingest-api.ts",
     "ingest:footystats": "tsx scripts/ingest-footystats.ts",
     "ingest:analysis": "tsx scripts/ingest-analysis.ts",
+    "ingest:espn": "tsx scripts/ingest-espn.ts",
     "build:data": "tsx scripts/build-dataset.ts",
-    "ingest": "npm run ingest:csv && npm run ingest:api && npm run ingest:footystats && npm run build:data && npm run ingest:analysis",
-    "backtest": "tsx scripts/backtest.ts"
+    "ingest": "npm run ingest:csv && npm run ingest:api && npm run ingest:footystats && npm run ingest:espn && npm run build:data && npm run fiabilidad && npm run ingest:analysis",
+    "backtest": "tsx scripts/backtest.ts",
+    "evaluar": "tsx scripts/evaluar-pronosticos.ts",
+    "fiabilidad": "tsx scripts/fiabilidad.ts",
+    "umbrales": "tsx scripts/umbrales.ts",
+    "pronostico": "tsx scripts/pronostico.ts",
+    "resultados": "tsx scripts/actualizar-resultados.ts"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

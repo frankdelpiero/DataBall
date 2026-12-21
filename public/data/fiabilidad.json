@@ -1,0 +1,1374 @@
+{
+ "generado": "2026-12-21T12:26:23.712Z",
+ "criterio": "alta: Brier ≥5 % mejor que la frecuencia de la liga; media: 1-5 %; baja: <1 % o peor; sin datos: <60 partidos",
+ "ligas": {
+  "arg-1": {
+   "temporadas": [
+    "2025",
+    "2026"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 804,
+     "brier_modelo": 0.6475,
+     "brier_base": 0.6626,
+     "delta_pct": -2.3,
+     "nivel": "media"
+    },
+    "goles_o25": {
+     "n": 804,
+     "brier_modelo": 0.2363,
+     "brier_base": 0.2327,
+     "delta_pct": 1.6,
+     "nivel": "baja"
+    },
+    "corners_o95": {
+     "n": 0,
+     "brier_modelo": null,
+     "brier_base": null,
+     "delta_pct": null,
+     "nivel": "sin datos"
+    },
+    "tarjetas_o45": {
+     "n": 0,
+     "brier_modelo": null,
+     "brier_base": null,
+     "delta_pct": null,
+     "nivel": "sin datos"
+    }
+   }
+  },
+  "aut-1": {
+   "temporadas": [
+    "2025-26",
+    "2026-27"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 203,
+     "brier_modelo": 0.637,
+     "brier_base": 0.6558,
+     "delta_pct": -2.9,
+     "nivel": "media"
+    },
+    "goles_o25": {
+     "n": 203,
+     "brier_modelo": 0.2514,
+     "brier_base": 0.2482,
+     "delta_pct": 1.3,
+     "nivel": "baja"
+    },
+    "corners_o95": {
+     "n": 0,
+     "brier_modelo": null,
+     "brier_base": null,
+     "delta_pct": null,
+     "nivel": "sin datos"
+    },
+    "tarjetas_o45": {
+     "n": 0,
+     "brier_modelo": null,
+     "brier_base": null,
+     "delta_pct": null,
+     "nivel": "sin datos"
+    }
+   }
+  },
+  "bel-1": {
+   "temporadas": [
+    "2025-26",
+    "2026-27"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 325,
+     "brier_modelo": 0.6289,
+     "brier_base": 0.6589,
+     "delta_pct": -4.6,
+     "nivel": "media"
+    },
+    "goles_o25": {
+     "n": 325,
+     "brier_modelo": 0.2522,
+     "brier_base": 0.251,
+     "delta_pct": 0.5,
+     "nivel": "baja"
+    },
+    "corners_o95": {
+     "n": 325,
+     "brier_modelo": 0.2461,
+     "brier_base": 0.2465,
+     "delta_pct": -0.2,
+     "nivel": "baja"
+    },
+    "tarjetas_o45": {
+     "n": 325,
+     "brier_modelo": 0.2291,
+     "brier_base": 0.2353,
+     "delta_pct": -2.7,
+     "nivel": "media"
+    }
+   }
+  },
+  "bra-1": {
+   "temporadas": [
+    "2025",
+    "2026"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 617,
+     "brier_modelo": 0.5999,
+     "brier_base": 0.6332,
+     "delta_pct": -5.3,
+     "nivel": "alta"
+    },
+    "goles_o25": {
+     "n": 617,
+     "brier_modelo": 0.2548,
+     "brier_base": 0.2514,
+     "delta_pct": 1.3,
+     "nivel": "baja"
+    },
+    "corners_o95": {
+     "n": 0,
+     "brier_modelo": null,
+     "brier_base": null,
+     "delta_pct": null,
+     "nivel": "sin datos"
+    },
+    "tarjetas_o45": {
+     "n": 0,
+     "brier_modelo": null,
+     "brier_base": null,
+     "delta_pct": null,
+     "nivel": "sin datos"
+    }
+   }
+  },
+  "chn-1": {
+   "temporadas": [
+    "2025",
+    "2026"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 366,
+     "brier_modelo": 0.6102,
+     "brier_base": 0.6489,
+     "delta_pct": -6,
+     "nivel": "alta"
+    },
+    "goles_o25": {
+     "n": 366,
+     "brier_modelo": 0.2292,
+     "brier_base": 0.2373,
+     "delta_pct": -3.4,
+     "nivel": "media"
+    },
+    "corners_o95": {
+     "n": 0,
+     "brier_modelo": null,
+     "brier_base": null,
+     "delta_pct": null,
+     "nivel": "sin datos"
+    },
+    "tarjetas_o45": {
+     "n": 0,
+     "brier_modelo": null,
+     "brier_base": null,
+     "delta_pct": null,
+     "nivel": "sin datos"
+    }
+   }
+  },
+  "den-1": {
+   "temporadas": [
+    "2025-26",
+    "2026-27"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 210,
+     "brier_modelo": 0.6311,
+     "brier_base": 0.6636,
+     "delta_pct": -4.9,
+     "nivel": "media"
+    },
+    "goles_o25": {
+     "n": 210,
+     "brier_modelo": 0.2446,
+     "brier_base": 0.2406,
+     "delta_pct": 1.7,
+     "nivel": "baja"
+    },
+    "corners_o95": {
+     "n": 0,
+     "brier_modelo": null,
+     "brier_base": null,
+     "delta_pct": null,
+     "nivel": "sin datos"
+    },
+    "tarjetas_o45": {
+     "n": 0,
+     "brier_modelo": null,
+     "brier_base": null,
+     "delta_pct": null,
+     "nivel": "sin datos"
+    }
+   }
+  },
+  "eng-1": {
+   "temporadas": [
+    "2025-26",
+    "2026-27"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 399,
+     "brier_modelo": 0.6274,
+     "brier_base": 0.6585,
+     "delta_pct": -4.7,
+     "nivel": "media"
+    },
+    "goles_o25": {
+     "n": 399,
+     "brier_modelo": 0.2549,
+     "brier_base": 0.2493,
+     "delta_pct": 2.3,
+     "nivel": "baja"
+    },
+    "corners_o95": {
+     "n": 399,
+     "brier_modelo": 0.2488,
+     "brier_base": 0.2466,
+     "delta_pct": 0.9,
+     "nivel": "baja"
+    },
+    "tarjetas_o45": {
+     "n": 399,
+     "brier_modelo": 0.2214,
+     "brier_base": 0.2275,
+     "delta_pct": -2.7,
+     "nivel": "media"
+    }
+   }
+  },
+  "eng-2": {
+   "temporadas": [
+    "2025-26",
+    "2026-27"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 646,
+     "brier_modelo": 0.6361,
+     "brier_base": 0.6538,
+     "delta_pct": -2.7,
+     "nivel": "media"
+    },
+    "goles_o25": {
+     "n": 646,
+     "brier_modelo": 0.2559,
+     "brier_base": 0.2509,
+     "delta_pct": 2,
+     "nivel": "baja"
+    },
+    "corners_o95": {
+     "n": 646,
+     "brier_modelo": 0.2453,
+     "brier_base": 0.2474,
+     "delta_pct": -0.8,
+     "nivel": "baja"
+    },
+    "tarjetas_o45": {
+     "n": 646,
+     "brier_modelo": 0.2249,
+     "brier_base": 0.2214,
+     "delta_pct": 1.6,
+     "nivel": "baja"
+    }
+   }
+  },
+  "eng-3": {
+   "temporadas": [
+    "2025-26",
+    "2026-27"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 611,
+     "brier_modelo": 0.6343,
+     "brier_base": 0.6536,
+     "delta_pct": -3,
+     "nivel": "media"
+    },
+    "goles_o25": {
+     "n": 611,
+     "brier_modelo": 0.2548,
+     "brier_base": 0.2516,
+     "delta_pct": 1.3,
+     "nivel": "baja"
+    },
+    "corners_o95": {
+     "n": 611,
+     "brier_modelo": 0.2458,
+     "brier_base": 0.2477,
+     "delta_pct": -0.8,
+     "nivel": "baja"
+    },
+    "tarjetas_o45": {
+     "n": 611,
+     "brier_modelo": 0.2104,
+     "brier_base": 0.2172,
+     "delta_pct": -3.1,
+     "nivel": "media"
+    }
+   }
+  },
+  "eng-4": {
+   "temporadas": [
+    "2025-26",
+    "2026-27"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 621,
+     "brier_modelo": 0.6344,
+     "brier_base": 0.6514,
+     "delta_pct": -2.6,
+     "nivel": "media"
+    },
+    "goles_o25": {
+     "n": 621,
+     "brier_modelo": 0.2595,
+     "brier_base": 0.2521,
+     "delta_pct": 2.9,
+     "nivel": "baja"
+    },
+    "corners_o95": {
+     "n": 621,
+     "brier_modelo": 0.2458,
+     "brier_base": 0.2499,
+     "delta_pct": -1.6,
+     "nivel": "media"
+    },
+    "tarjetas_o45": {
+     "n": 621,
+     "brier_modelo": 0.2188,
+     "brier_base": 0.2235,
+     "delta_pct": -2.1,
+     "nivel": "media"
+    }
+   }
+  },
+  "eng-5": {
+   "temporadas": [
+    "2025-26",
+    "2026-27"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 634,
+     "brier_modelo": 0.5933,
+     "brier_base": 0.6441,
+     "delta_pct": -7.9,
+     "nivel": "alta"
+    },
+    "goles_o25": {
+     "n": 634,
+     "brier_modelo": 0.2392,
+     "brier_base": 0.2431,
+     "delta_pct": -1.6,
+     "nivel": "media"
+    },
+    "corners_o95": {
+     "n": 171,
+     "brier_modelo": 0.2491,
+     "brier_base": 0.2526,
+     "delta_pct": -1.4,
+     "nivel": "media"
+    },
+    "tarjetas_o45": {
+     "n": 634,
+     "brier_modelo": 0.2282,
+     "brier_base": 0.23,
+     "delta_pct": -0.8,
+     "nivel": "baja"
+    }
+   }
+  },
+  "esp-1": {
+   "temporadas": [
+    "2025-26",
+    "2026-27"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 410,
+     "brier_modelo": 0.5871,
+     "brier_base": 0.6402,
+     "delta_pct": -8.3,
+     "nivel": "alta"
+    },
+    "goles_o25": {
+     "n": 410,
+     "brier_modelo": 0.2396,
+     "brier_base": 0.251,
+     "delta_pct": -4.5,
+     "nivel": "media"
+    },
+    "corners_o95": {
+     "n": 410,
+     "brier_modelo": 0.2446,
+     "brier_base": 0.2514,
+     "delta_pct": -2.7,
+     "nivel": "media"
+    },
+    "tarjetas_o45": {
+     "n": 410,
+     "brier_modelo": 0.2517,
+     "brier_base": 0.2505,
+     "delta_pct": 0.5,
+     "nivel": "baja"
+    }
+   }
+  },
+  "esp-2": {
+   "temporadas": [
+    "2025-26",
+    "2026-27"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 516,
+     "brier_modelo": 0.624,
+     "brier_base": 0.6436,
+     "delta_pct": -3.1,
+     "nivel": "media"
+    },
+    "goles_o25": {
+     "n": 516,
+     "brier_modelo": 0.254,
+     "brier_base": 0.2511,
+     "delta_pct": 1.2,
+     "nivel": "baja"
+    },
+    "corners_o95": {
+     "n": 516,
+     "brier_modelo": 0.253,
+     "brier_base": 0.2544,
+     "delta_pct": -0.6,
+     "nivel": "baja"
+    },
+    "tarjetas_o45": {
+     "n": 516,
+     "brier_modelo": 0.2303,
+     "brier_base": 0.2311,
+     "delta_pct": -0.3,
+     "nivel": "baja"
+    }
+   }
+  },
+  "fin-1": {
+   "temporadas": [
+    "2025",
+    "2026"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 267,
+     "brier_modelo": 0.6123,
+     "brier_base": 0.6556,
+     "delta_pct": -6.6,
+     "nivel": "alta"
+    },
+    "goles_o25": {
+     "n": 267,
+     "brier_modelo": 0.2381,
+     "brier_base": 0.2414,
+     "delta_pct": -1.4,
+     "nivel": "media"
+    },
+    "corners_o95": {
+     "n": 0,
+     "brier_modelo": null,
+     "brier_base": null,
+     "delta_pct": null,
+     "nivel": "sin datos"
+    },
+    "tarjetas_o45": {
+     "n": 0,
+     "brier_modelo": null,
+     "brier_base": null,
+     "delta_pct": null,
+     "nivel": "sin datos"
+    }
+   }
+  },
+  "fra-1": {
+   "temporadas": [
+    "2025-26",
+    "2026-27"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 306,
+     "brier_modelo": 0.6173,
+     "brier_base": 0.6505,
+     "delta_pct": -5.1,
+     "nivel": "alta"
+    },
+    "goles_o25": {
+     "n": 306,
+     "brier_modelo": 0.2537,
+     "brier_base": 0.2519,
+     "delta_pct": 0.7,
+     "nivel": "baja"
+    },
+    "corners_o95": {
+     "n": 306,
+     "brier_modelo": 0.2514,
+     "brier_base": 0.2515,
+     "delta_pct": -0.1,
+     "nivel": "baja"
+    },
+    "tarjetas_o45": {
+     "n": 306,
+     "brier_modelo": 0.2121,
+     "brier_base": 0.2164,
+     "delta_pct": -2,
+     "nivel": "media"
+    }
+   }
+  },
+  "fra-2": {
+   "temporadas": [
+    "2025-26",
+    "2026-27"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 314,
+     "brier_modelo": 0.6436,
+     "brier_base": 0.6658,
+     "delta_pct": -3.3,
+     "nivel": "media"
+    },
+    "goles_o25": {
+     "n": 314,
+     "brier_modelo": 0.2451,
+     "brier_base": 0.2513,
+     "delta_pct": -2.5,
+     "nivel": "media"
+    },
+    "corners_o95": {
+     "n": 314,
+     "brier_modelo": 0.2464,
+     "brier_base": 0.2488,
+     "delta_pct": -1,
+     "nivel": "baja"
+    },
+    "tarjetas_o45": {
+     "n": 314,
+     "brier_modelo": 0.2409,
+     "brier_base": 0.2386,
+     "delta_pct": 1,
+     "nivel": "baja"
+    }
+   }
+  },
+  "ger-1": {
+   "temporadas": [
+    "2025-26",
+    "2026-27"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 306,
+     "brier_modelo": 0.5901,
+     "brier_base": 0.6487,
+     "delta_pct": -9,
+     "nivel": "alta"
+    },
+    "goles_o25": {
+     "n": 306,
+     "brier_modelo": 0.2312,
+     "brier_base": 0.2297,
+     "delta_pct": 0.7,
+     "nivel": "baja"
+    },
+    "corners_o95": {
+     "n": 306,
+     "brier_modelo": 0.2488,
+     "brier_base": 0.2512,
+     "delta_pct": -1,
+     "nivel": "baja"
+    },
+    "tarjetas_o45": {
+     "n": 306,
+     "brier_modelo": 0.2131,
+     "brier_base": 0.2161,
+     "delta_pct": -1.4,
+     "nivel": "media"
+    }
+   }
+  },
+  "ger-2": {
+   "temporadas": [
+    "2025-26",
+    "2026-27"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 324,
+     "brier_modelo": 0.6257,
+     "brier_base": 0.6473,
+     "delta_pct": -3.3,
+     "nivel": "media"
+    },
+    "goles_o25": {
+     "n": 324,
+     "brier_modelo": 0.2492,
+     "brier_base": 0.2444,
+     "delta_pct": 2,
+     "nivel": "baja"
+    },
+    "corners_o95": {
+     "n": 324,
+     "brier_modelo": 0.2516,
+     "brier_base": 0.2514,
+     "delta_pct": 0.1,
+     "nivel": "baja"
+    },
+    "tarjetas_o45": {
+     "n": 324,
+     "brier_modelo": 0.2359,
+     "brier_base": 0.2524,
+     "delta_pct": -6.5,
+     "nivel": "alta"
+    }
+   }
+  },
+  "gre-1": {
+   "temporadas": [
+    "2025-26",
+    "2026-27"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 240,
+     "brier_modelo": 0.5708,
+     "brier_base": 0.658,
+     "delta_pct": -13.3,
+     "nivel": "alta"
+    },
+    "goles_o25": {
+     "n": 240,
+     "brier_modelo": 0.251,
+     "brier_base": 0.2511,
+     "delta_pct": 0,
+     "nivel": "baja"
+    },
+    "corners_o95": {
+     "n": 240,
+     "brier_modelo": 0.2464,
+     "brier_base": 0.2456,
+     "delta_pct": 0.3,
+     "nivel": "baja"
+    },
+    "tarjetas_o45": {
+     "n": 240,
+     "brier_modelo": 0.2456,
+     "brier_base": 0.2507,
+     "delta_pct": -2,
+     "nivel": "media"
+    }
+   }
+  },
+  "irl-1": {
+   "temporadas": [
+    "2025",
+    "2026"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 289,
+     "brier_modelo": 0.6374,
+     "brier_base": 0.6608,
+     "delta_pct": -3.5,
+     "nivel": "media"
+    },
+    "goles_o25": {
+     "n": 289,
+     "brier_modelo": 0.255,
+     "brier_base": 0.2527,
+     "delta_pct": 0.9,
+     "nivel": "baja"
+    },
+    "corners_o95": {
+     "n": 0,
+     "brier_modelo": null,
+     "brier_base": null,
+     "delta_pct": null,
+     "nivel": "sin datos"
+    },
+    "tarjetas_o45": {
+     "n": 0,
+     "brier_modelo": null,
+     "brier_base": null,
+     "delta_pct": null,
+     "nivel": "sin datos"
+    }
+   }
+  },
+  "ita-1": {
+   "temporadas": [
+    "2025-26",
+    "2026-27"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 400,
+     "brier_modelo": 0.5982,
+     "brier_base": 0.656,
+     "delta_pct": -8.8,
+     "nivel": "alta"
+    },
+    "goles_o25": {
+     "n": 400,
+     "brier_modelo": 0.2531,
+     "brier_base": 0.2527,
+     "delta_pct": 0.1,
+     "nivel": "baja"
+    },
+    "corners_o95": {
+     "n": 400,
+     "brier_modelo": 0.2425,
+     "brier_base": 0.2471,
+     "delta_pct": -1.9,
+     "nivel": "media"
+    },
+    "tarjetas_o45": {
+     "n": 400,
+     "brier_modelo": 0.2027,
+     "brier_base": 0.2093,
+     "delta_pct": -3.2,
+     "nivel": "media"
+    }
+   }
+  },
+  "ita-2": {
+   "temporadas": [
+    "2025-26",
+    "2026-27"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 420,
+     "brier_modelo": 0.6192,
+     "brier_base": 0.6478,
+     "delta_pct": -4.4,
+     "nivel": "media"
+    },
+    "goles_o25": {
+     "n": 420,
+     "brier_modelo": 0.2539,
+     "brier_base": 0.2505,
+     "delta_pct": 1.4,
+     "nivel": "baja"
+    },
+    "corners_o95": {
+     "n": 420,
+     "brier_modelo": 0.2505,
+     "brier_base": 0.2541,
+     "delta_pct": -1.4,
+     "nivel": "media"
+    },
+    "tarjetas_o45": {
+     "n": 420,
+     "brier_modelo": 0.2499,
+     "brier_base": 0.2494,
+     "delta_pct": 0.2,
+     "nivel": "baja"
+    }
+   }
+  },
+  "jpn-1": {
+   "temporadas": [
+    "2025",
+    "2026-27"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 427,
+     "brier_modelo": 0.6286,
+     "brier_base": 0.6516,
+     "delta_pct": -3.5,
+     "nivel": "media"
+    },
+    "goles_o25": {
+     "n": 427,
+     "brier_modelo": 0.255,
+     "brier_base": 0.2541,
+     "delta_pct": 0.4,
+     "nivel": "baja"
+    },
+    "corners_o95": {
+     "n": 0,
+     "brier_modelo": null,
+     "brier_base": null,
+     "delta_pct": null,
+     "nivel": "sin datos"
+    },
+    "tarjetas_o45": {
+     "n": 0,
+     "brier_modelo": null,
+     "brier_base": null,
+     "delta_pct": null,
+     "nivel": "sin datos"
+    }
+   }
+  },
+  "mex-1": {
+   "temporadas": [
+    "2025-26",
+    "2026-27"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 374,
+     "brier_modelo": 0.6269,
+     "brier_base": 0.6506,
+     "delta_pct": -3.6,
+     "nivel": "media"
+    },
+    "goles_o25": {
+     "n": 374,
+     "brier_modelo": 0.2553,
+     "brier_base": 0.2493,
+     "delta_pct": 2.4,
+     "nivel": "baja"
+    },
+    "corners_o95": {
+     "n": 0,
+     "brier_modelo": null,
+     "brier_base": null,
+     "delta_pct": null,
+     "nivel": "sin datos"
+    },
+    "tarjetas_o45": {
+     "n": 0,
+     "brier_modelo": null,
+     "brier_base": null,
+     "delta_pct": null,
+     "nivel": "sin datos"
+    }
+   }
+  },
+  "ned-1": {
+   "temporadas": [
+    "2025-26",
+    "2026-27"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 331,
+     "brier_modelo": 0.6117,
+     "brier_base": 0.6587,
+     "delta_pct": -7.1,
+     "nivel": "alta"
+    },
+    "goles_o25": {
+     "n": 331,
+     "brier_modelo": 0.2357,
+     "brier_base": 0.2397,
+     "delta_pct": -1.6,
+     "nivel": "media"
+    },
+    "corners_o95": {
+     "n": 331,
+     "brier_modelo": 0.25,
+     "brier_base": 0.2475,
+     "delta_pct": 1,
+     "nivel": "baja"
+    },
+    "tarjetas_o45": {
+     "n": 331,
+     "brier_modelo": 0.1751,
+     "brier_base": 0.1783,
+     "delta_pct": -1.8,
+     "nivel": "media"
+    }
+   }
+  },
+  "nor-1": {
+   "temporadas": [
+    "2025",
+    "2026"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 362,
+     "brier_modelo": 0.5619,
+     "brier_base": 0.624,
+     "delta_pct": -10,
+     "nivel": "alta"
+    },
+    "goles_o25": {
+     "n": 362,
+     "brier_modelo": 0.2225,
+     "brier_base": 0.226,
+     "delta_pct": -1.5,
+     "nivel": "media"
+    },
+    "corners_o95": {
+     "n": 0,
+     "brier_modelo": null,
+     "brier_base": null,
+     "delta_pct": null,
+     "nivel": "sin datos"
+    },
+    "tarjetas_o45": {
+     "n": 0,
+     "brier_modelo": null,
+     "brier_base": null,
+     "delta_pct": null,
+     "nivel": "sin datos"
+    }
+   }
+  },
+  "pol-1": {
+   "temporadas": [
+    "2025-26",
+    "2026-27"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 337,
+     "brier_modelo": 0.644,
+     "brier_base": 0.6474,
+     "delta_pct": -0.5,
+     "nivel": "baja"
+    },
+    "goles_o25": {
+     "n": 337,
+     "brier_modelo": 0.2411,
+     "brier_base": 0.2499,
+     "delta_pct": -3.5,
+     "nivel": "media"
+    },
+    "corners_o95": {
+     "n": 0,
+     "brier_modelo": null,
+     "brier_base": null,
+     "delta_pct": null,
+     "nivel": "sin datos"
+    },
+    "tarjetas_o45": {
+     "n": 0,
+     "brier_modelo": null,
+     "brier_base": null,
+     "delta_pct": null,
+     "nivel": "sin datos"
+    }
+   }
+  },
+  "por-1": {
+   "temporadas": [
+    "2025-26",
+    "2026-27"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 309,
+     "brier_modelo": 0.5657,
+     "brier_base": 0.6597,
+     "delta_pct": -14.2,
+     "nivel": "alta"
+    },
+    "goles_o25": {
+     "n": 309,
+     "brier_modelo": 0.2501,
+     "brier_base": 0.2497,
+     "delta_pct": 0.1,
+     "nivel": "baja"
+    },
+    "corners_o95": {
+     "n": 309,
+     "brier_modelo": 0.2537,
+     "brier_base": 0.2553,
+     "delta_pct": -0.6,
+     "nivel": "baja"
+    },
+    "tarjetas_o45": {
+     "n": 309,
+     "brier_modelo": 0.2489,
+     "brier_base": 0.2508,
+     "delta_pct": -0.7,
+     "nivel": "baja"
+    }
+   }
+  },
+  "rou-1": {
+   "temporadas": [
+    "2025-26",
+    "2026-27"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 347,
+     "brier_modelo": 0.6089,
+     "brier_base": 0.6459,
+     "delta_pct": -5.7,
+     "nivel": "alta"
+    },
+    "goles_o25": {
+     "n": 347,
+     "brier_modelo": 0.2532,
+     "brier_base": 0.2502,
+     "delta_pct": 1.2,
+     "nivel": "baja"
+    },
+    "corners_o95": {
+     "n": 0,
+     "brier_modelo": null,
+     "brier_base": null,
+     "delta_pct": null,
+     "nivel": "sin datos"
+    },
+    "tarjetas_o45": {
+     "n": 0,
+     "brier_modelo": null,
+     "brier_base": null,
+     "delta_pct": null,
+     "nivel": "sin datos"
+    }
+   }
+  },
+  "rus-1": {
+   "temporadas": [
+    "2025-26",
+    "2026-27"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 184,
+     "brier_modelo": 0.5841,
+     "brier_base": 0.648,
+     "delta_pct": -9.9,
+     "nivel": "alta"
+    },
+    "goles_o25": {
+     "n": 184,
+     "brier_modelo": 0.2397,
+     "brier_base": 0.2495,
+     "delta_pct": -3.9,
+     "nivel": "media"
+    },
+    "corners_o95": {
+     "n": 0,
+     "brier_modelo": null,
+     "brier_base": null,
+     "delta_pct": null,
+     "nivel": "sin datos"
+    },
+    "tarjetas_o45": {
+     "n": 0,
+     "brier_modelo": null,
+     "brier_base": null,
+     "delta_pct": null,
+     "nivel": "sin datos"
+    }
+   }
+  },
+  "sco-1": {
+   "temporadas": [
+    "2025-26",
+    "2026-27"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 254,
+     "brier_modelo": 0.5835,
+     "brier_base": 0.648,
+     "delta_pct": -9.9,
+     "nivel": "alta"
+    },
+    "goles_o25": {
+     "n": 254,
+     "brier_modelo": 0.2457,
+     "brier_base": 0.247,
+     "delta_pct": -0.5,
+     "nivel": "baja"
+    },
+    "corners_o95": {
+     "n": 254,
+     "brier_modelo": 0.2477,
+     "brier_base": 0.2514,
+     "delta_pct": -1.5,
+     "nivel": "media"
+    },
+    "tarjetas_o45": {
+     "n": 254,
+     "brier_modelo": 0.2222,
+     "brier_base": 0.2252,
+     "delta_pct": -1.4,
+     "nivel": "media"
+    }
+   }
+  },
+  "sco-2": {
+   "temporadas": [
+    "2025-26",
+    "2026-27"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 197,
+     "brier_modelo": 0.6379,
+     "brier_base": 0.6634,
+     "delta_pct": -3.8,
+     "nivel": "media"
+    },
+    "goles_o25": {
+     "n": 197,
+     "brier_modelo": 0.2625,
+     "brier_base": 0.2513,
+     "delta_pct": 4.5,
+     "nivel": "baja"
+    },
+    "corners_o95": {
+     "n": 197,
+     "brier_modelo": 0.2494,
+     "brier_base": 0.2516,
+     "delta_pct": -0.9,
+     "nivel": "baja"
+    },
+    "tarjetas_o45": {
+     "n": 197,
+     "brier_modelo": 0.2545,
+     "brier_base": 0.2492,
+     "delta_pct": 2.1,
+     "nivel": "baja"
+    }
+   }
+  },
+  "sco-3": {
+   "temporadas": [
+    "2025-26",
+    "2026-27"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 198,
+     "brier_modelo": 0.6313,
+     "brier_base": 0.6674,
+     "delta_pct": -5.4,
+     "nivel": "alta"
+    },
+    "goles_o25": {
+     "n": 198,
+     "brier_modelo": 0.2479,
+     "brier_base": 0.2514,
+     "delta_pct": -1.4,
+     "nivel": "media"
+    },
+    "corners_o95": {
+     "n": 198,
+     "brier_modelo": 0.2512,
+     "brier_base": 0.247,
+     "delta_pct": 1.7,
+     "nivel": "baja"
+    },
+    "tarjetas_o45": {
+     "n": 198,
+     "brier_modelo": 0.2241,
+     "brier_base": 0.2458,
+     "delta_pct": -8.8,
+     "nivel": "alta"
+    }
+   }
+  },
+  "sco-4": {
+   "temporadas": [
+    "2025-26",
+    "2026-27"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 194,
+     "brier_modelo": 0.6484,
+     "brier_base": 0.6621,
+     "delta_pct": -2.1,
+     "nivel": "media"
+    },
+    "goles_o25": {
+     "n": 194,
+     "brier_modelo": 0.2499,
+     "brier_base": 0.2436,
+     "delta_pct": 2.6,
+     "nivel": "baja"
+    },
+    "corners_o95": {
+     "n": 194,
+     "brier_modelo": 0.2557,
+     "brier_base": 0.2518,
+     "delta_pct": 1.6,
+     "nivel": "baja"
+    },
+    "tarjetas_o45": {
+     "n": 194,
+     "brier_modelo": 0.2331,
+     "brier_base": 0.2525,
+     "delta_pct": -7.7,
+     "nivel": "alta"
+    }
+   }
+  },
+  "sui-1": {
+   "temporadas": [
+    "2025-26",
+    "2026-27"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 245,
+     "brier_modelo": 0.617,
+     "brier_base": 0.6613,
+     "delta_pct": -6.7,
+     "nivel": "alta"
+    },
+    "goles_o25": {
+     "n": 245,
+     "brier_modelo": 0.2151,
+     "brier_base": 0.2233,
+     "delta_pct": -3.7,
+     "nivel": "media"
+    },
+    "corners_o95": {
+     "n": 0,
+     "brier_modelo": null,
+     "brier_base": null,
+     "delta_pct": null,
+     "nivel": "sin datos"
+    },
+    "tarjetas_o45": {
+     "n": 0,
+     "brier_modelo": null,
+     "brier_base": null,
+     "delta_pct": null,
+     "nivel": "sin datos"
+    }
+   }
+  },
+  "swe-1": {
+   "temporadas": [
+    "2025",
+    "2026"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 367,
+     "brier_modelo": 0.6167,
+     "brier_base": 0.6536,
+     "delta_pct": -5.7,
+     "nivel": "alta"
+    },
+    "goles_o25": {
+     "n": 367,
+     "brier_modelo": 0.2486,
+     "brier_base": 0.2522,
+     "delta_pct": -1.4,
+     "nivel": "media"
+    },
+    "corners_o95": {
+     "n": 0,
+     "brier_modelo": null,
+     "brier_base": null,
+     "delta_pct": null,
+     "nivel": "sin datos"
+    },
+    "tarjetas_o45": {
+     "n": 0,
+     "brier_modelo": null,
+     "brier_base": null,
+     "delta_pct": null,
+     "nivel": "sin datos"
+    }
+   }
+  },
+  "tur-1": {
+   "temporadas": [
+    "2025-26",
+    "2026-27"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 321,
+     "brier_modelo": 0.5879,
+     "brier_base": 0.6511,
+     "delta_pct": -9.7,
+     "nivel": "alta"
+    },
+    "goles_o25": {
+     "n": 321,
+     "brier_modelo": 0.2486,
+     "brier_base": 0.2494,
+     "delta_pct": -0.3,
+     "nivel": "baja"
+    },
+    "corners_o95": {
+     "n": 321,
+     "brier_modelo": 0.25,
+     "brier_base": 0.2505,
+     "delta_pct": -0.2,
+     "nivel": "baja"
+    },
+    "tarjetas_o45": {
+     "n": 321,
+     "brier_modelo": 0.2422,
+     "brier_base": 0.2436,
+     "delta_pct": -0.6,
+     "nivel": "baja"
+    }
+   }
+  },
+  "usa-1": {
+   "temporadas": [
+    "2025",
+    "2026"
+   ],
+   "mercados": {
+    "1x2": {
+     "n": 864,
+     "brier_modelo": 0.6296,
+     "brier_base": 0.6481,
+     "delta_pct": -2.9,
+     "nivel": "media"
+    },
+    "goles_o25": {
+     "n": 864,
+     "brier_modelo": 0.2339,
+     "brier_base": 0.2368,
+     "delta_pct": -1.2,
+     "nivel": "media"
+    },
+    "corners_o95": {
+     "n": 0,
+     "brier_modelo": null,
+     "brier_base": null,
+     "delta_pct": null,
+     "nivel": "sin datos"
+    },
+    "tarjetas_o45": {
+     "n": 0,
+     "brier_modelo": null,
+     "brier_base": null,
+     "delta_pct": null,
+     "nivel": "sin datos"
+    }
+   }
+  }
+ }
+}

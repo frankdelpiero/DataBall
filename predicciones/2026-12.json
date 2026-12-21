@@ -1,0 +1,1862 @@
+{
+  "descripcion": "Pronósticos enviados y resultados reales, un registro por partido. resultado = null mientras no haya marcador. equipos_datos = nombres en public/data (para cruzar con los resultados). esperado = totales que daba el modelo. resultado_tarjetas = amarillas totales; tarjetas_fiable = false excluye el partido de ese mercado. Los resultados los rellena scripts/actualizar-resultados.ts desde los datos de la web.",
+  "temporada": "2026-27",
+  "partidos": [
+    {
+      "liga": "Serie A",
+      "liga_id": "ita-1",
+      "jornada": "16",
+      "fecha_partido": "2026-12-18",
+      "local": "Frosinone",
+      "visitante": "Lazio",
+      "equipos_datos": {
+        "local": "Frosinone",
+        "visitante": "Lazio"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T14:25 (correo)",
+      "pick_1x2": "visitante",
+      "prob_pick_1x2": 45,
+      "goles": {
+        "mercado": "over",
+        "linea": 2.5,
+        "prob": 70
+      },
+      "ambos_marcan_prob": 70,
+      "corners": {
+        "mercado": "over",
+        "linea": 10.5,
+        "prob": 65
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 5.5,
+        "prob": 74
+      },
+      "resultado": {
+        "local": 2,
+        "visitante": 6,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 9,
+      "resultado_tarjetas": 5,
+      "prob_1x2": {
+        "local": 33,
+        "empate": 22,
+        "visitante": 45
+      },
+      "esperado": {
+        "goles": 3.63,
+        "corners": 12.19,
+        "tarjetas": 4.27
+      },
+      "resultado_rojas": 0
+    },
+    {
+      "liga": "Serie A",
+      "liga_id": "ita-1",
+      "jornada": "16",
+      "fecha_partido": "2026-12-18",
+      "local": "Lecce",
+      "visitante": "Inter",
+      "equipos_datos": {
+        "local": "Lecce",
+        "visitante": "Inter"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T14:25 (correo)",
+      "pick_1x2": "visitante",
+      "prob_pick_1x2": 77,
+      "goles": {
+        "mercado": "over",
+        "linea": 2.5,
+        "prob": 75
+      },
+      "ambos_marcan_prob": 59,
+      "corners": {
+        "mercado": "under",
+        "linea": 10.5,
+        "prob": 69
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 4.5,
+        "prob": 71
+      },
+      "resultado": {
+        "local": 1,
+        "visitante": 5,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 9,
+      "resultado_tarjetas": 0,
+      "prob_1x2": {
+        "local": 9,
+        "empate": 13,
+        "visitante": 77
+      },
+      "esperado": {
+        "goles": 3.91,
+        "corners": 9.04,
+        "tarjetas": 3.56
+      },
+      "resultado_rojas": 0,
+      "tarjetas_fiable": false,
+      "nota": "Amarillas de ESPN sin eventos de partido (0 registradas): excluidas de la evaluación"
+    },
+    {
+      "liga": "Serie A",
+      "liga_id": "ita-1",
+      "jornada": "16",
+      "fecha_partido": "2026-12-19",
+      "local": "Sassuolo",
+      "visitante": "Parma",
+      "equipos_datos": {
+        "local": "Sassuolo",
+        "visitante": "Parma"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T14:25 (correo)",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 45,
+      "goles": {
+        "mercado": "under",
+        "linea": 3.5,
+        "prob": 78
+      },
+      "ambos_marcan_prob": 48,
+      "corners": {
+        "mercado": "under",
+        "linea": 10.5,
+        "prob": 69
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 3.5,
+        "prob": 66
+      },
+      "resultado": {
+        "local": 4,
+        "visitante": 1,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 13,
+      "resultado_tarjetas": 8,
+      "prob_1x2": {
+        "local": 45,
+        "empate": 27,
+        "visitante": 28
+      },
+      "esperado": {
+        "goles": 2.4,
+        "corners": 9.05,
+        "tarjetas": 2.96
+      },
+      "resultado_rojas": 0
+    },
+    {
+      "liga": "Serie A",
+      "liga_id": "ita-1",
+      "jornada": "16",
+      "fecha_partido": "2026-12-19",
+      "local": "Milan",
+      "visitante": "Como",
+      "equipos_datos": {
+        "local": "Milan",
+        "visitante": "Como"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T14:25 (correo)",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 40,
+      "goles": {
+        "mercado": "over",
+        "linea": 1.5,
+        "prob": 77
+      },
+      "ambos_marcan_prob": 56,
+      "corners": {
+        "mercado": "under",
+        "linea": 9.5,
+        "prob": 69
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 3.5,
+        "prob": 65
+      },
+      "resultado": {
+        "local": 1,
+        "visitante": 1,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 12,
+      "resultado_tarjetas": 0,
+      "prob_1x2": {
+        "local": 40,
+        "empate": 25,
+        "visitante": 35
+      },
+      "esperado": {
+        "goles": 2.78,
+        "corners": 8.14,
+        "tarjetas": 3.01
+      },
+      "resultado_rojas": 0,
+      "tarjetas_fiable": false,
+      "nota": "Amarillas de ESPN sin eventos de partido (0 registradas): excluidas de la evaluación"
+    },
+    {
+      "liga": "Serie A",
+      "liga_id": "ita-1",
+      "jornada": "16",
+      "fecha_partido": "2026-12-19",
+      "local": "Roma",
+      "visitante": "Juventus",
+      "equipos_datos": {
+        "local": "Roma",
+        "visitante": "Juventus"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T14:25 (correo)",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 70,
+      "goles": {
+        "mercado": "over",
+        "linea": 1.5,
+        "prob": 79
+      },
+      "ambos_marcan_prob": 47,
+      "corners": {
+        "mercado": "over",
+        "linea": 8.5,
+        "prob": 70
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 4.5,
+        "prob": 77
+      },
+      "resultado": {
+        "local": 0,
+        "visitante": 3,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 11,
+      "resultado_tarjetas": 4,
+      "prob_1x2": {
+        "local": 70,
+        "empate": 19,
+        "visitante": 12
+      },
+      "esperado": {
+        "goles": 2.91,
+        "corners": 10.49,
+        "tarjetas": 3.27
+      },
+      "resultado_rojas": 0
+    },
+    {
+      "liga": "Serie A",
+      "liga_id": "ita-1",
+      "jornada": "16",
+      "fecha_partido": "2026-12-20",
+      "local": "Fiorentina",
+      "visitante": "Bologna",
+      "equipos_datos": {
+        "local": "Fiorentina",
+        "visitante": "Bologna"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T14:25 (correo)",
+      "pick_1x2": "visitante",
+      "prob_pick_1x2": 50,
+      "goles": {
+        "mercado": "over",
+        "linea": 1.5,
+        "prob": 74
+      },
+      "ambos_marcan_prob": 52,
+      "corners": {
+        "mercado": "under",
+        "linea": 11.5,
+        "prob": 70
+      },
+      "tarjetas": {
+        "mercado": "over",
+        "linea": 2.5,
+        "prob": 78
+      },
+      "resultado": {
+        "local": 1,
+        "visitante": 3,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 10,
+      "resultado_tarjetas": 6,
+      "prob_1x2": {
+        "local": 25,
+        "empate": 25,
+        "visitante": 50
+      },
+      "esperado": {
+        "goles": 2.64,
+        "corners": 9.91,
+        "tarjetas": 4.14
+      },
+      "resultado_rojas": 1
+    },
+    {
+      "liga": "Serie A",
+      "liga_id": "ita-1",
+      "jornada": "16",
+      "fecha_partido": "2026-12-20",
+      "local": "Torino",
+      "visitante": "Cagliari",
+      "equipos_datos": {
+        "local": "Torino",
+        "visitante": "Cagliari"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T14:25 (correo)",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 51,
+      "goles": {
+        "mercado": "over",
+        "linea": 1.5,
+        "prob": 78
+      },
+      "ambos_marcan_prob": 56,
+      "corners": {
+        "mercado": "under",
+        "linea": 9.5,
+        "prob": 63
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 2.5,
+        "prob": 62
+      },
+      "resultado": {
+        "local": 1,
+        "visitante": 0,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 12,
+      "resultado_tarjetas": 5,
+      "prob_1x2": {
+        "local": 51,
+        "empate": 24,
+        "visitante": 26
+      },
+      "esperado": {
+        "goles": 2.85,
+        "corners": 8.66,
+        "tarjetas": 2.22
+      },
+      "resultado_rojas": 0
+    },
+    {
+      "liga": "Serie A",
+      "liga_id": "ita-1",
+      "jornada": "16",
+      "fecha_partido": "2026-12-20",
+      "local": "Venezia",
+      "visitante": "Monza",
+      "equipos_datos": {
+        "local": "Venezia",
+        "visitante": "Monza"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T14:25 (correo)",
+      "pick_1x2": "visitante",
+      "prob_pick_1x2": 39,
+      "goles": {
+        "mercado": "over",
+        "linea": 1.5,
+        "prob": 76
+      },
+      "ambos_marcan_prob": 55,
+      "corners": {
+        "mercado": "under",
+        "linea": 9.5,
+        "prob": 71
+      },
+      "tarjetas": {
+        "mercado": "over",
+        "linea": 2.5,
+        "prob": 73
+      },
+      "resultado": {
+        "local": 1,
+        "visitante": 2,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 5,
+      "resultado_tarjetas": 6,
+      "prob_1x2": {
+        "local": 35,
+        "empate": 26,
+        "visitante": 39
+      },
+      "esperado": {
+        "goles": 2.73,
+        "corners": 8.03,
+        "tarjetas": 3.79
+      },
+      "resultado_rojas": 0
+    },
+    {
+      "liga": "Serie A",
+      "liga_id": "ita-1",
+      "jornada": "16",
+      "fecha_partido": "2026-12-20",
+      "local": "Genoa",
+      "visitante": "Udinese",
+      "equipos_datos": {
+        "local": "Genoa",
+        "visitante": "Udinese"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T14:25 (correo)",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 44,
+      "goles": {
+        "mercado": "over",
+        "linea": 1.5,
+        "prob": 78
+      },
+      "ambos_marcan_prob": 57,
+      "corners": {
+        "mercado": "over",
+        "linea": 7.5,
+        "prob": 63
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 4.5,
+        "prob": 78
+      },
+      "resultado": {
+        "local": 0,
+        "visitante": 2,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 7,
+      "resultado_tarjetas": 3,
+      "prob_1x2": {
+        "local": 44,
+        "empate": 25,
+        "visitante": 32
+      },
+      "esperado": {
+        "goles": 2.84,
+        "corners": 8.75,
+        "tarjetas": 3.22
+      },
+      "resultado_rojas": 0
+    },
+    {
+      "liga": "Serie A",
+      "liga_id": "ita-1",
+      "jornada": "16",
+      "fecha_partido": "2026-12-20",
+      "local": "Atalanta",
+      "visitante": "Napoli",
+      "equipos_datos": {
+        "local": "Atalanta",
+        "visitante": "Napoli"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T14:25 (correo)",
+      "pick_1x2": "visitante",
+      "prob_pick_1x2": 39,
+      "goles": {
+        "mercado": "over",
+        "linea": 1.5,
+        "prob": 77
+      },
+      "ambos_marcan_prob": 56,
+      "corners": {
+        "mercado": "over",
+        "linea": 8.5,
+        "prob": 68
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 3.5,
+        "prob": 80
+      },
+      "resultado": {
+        "local": 2,
+        "visitante": 2,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 8,
+      "resultado_tarjetas": 1,
+      "prob_1x2": {
+        "local": 36,
+        "empate": 25,
+        "visitante": 39
+      },
+      "esperado": {
+        "goles": 2.78,
+        "corners": 10.29,
+        "tarjetas": 2.32
+      },
+      "resultado_rojas": 0
+    },
+    {
+      "liga": "Premier League",
+      "liga_id": "eng-1",
+      "jornada": "16",
+      "fecha_partido": "2026-12-19",
+      "local": "Brentford",
+      "visitante": "Newcastle",
+      "equipos_datos": {
+        "local": "Brentford",
+        "visitante": "Newcastle"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T14:59 (versión corregida)",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 54,
+      "goles": {
+        "mercado": "under",
+        "linea": 3.5,
+        "prob": 75
+      },
+      "ambos_marcan_prob": 48,
+      "corners": {
+        "mercado": "over",
+        "linea": 7.5,
+        "prob": 71
+      },
+      "tarjetas": {
+        "mercado": "over",
+        "linea": 2.5,
+        "prob": 76
+      },
+      "resultado": {
+        "local": 1,
+        "visitante": 4,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 11,
+      "resultado_tarjetas": 4,
+      "esperado": {
+        "goles": 2.53,
+        "corners": 9.36,
+        "tarjetas": 4.0
+      },
+      "resultado_rojas": 1
+    },
+    {
+      "liga": "Premier League",
+      "liga_id": "eng-1",
+      "jornada": "16",
+      "fecha_partido": "2026-12-19",
+      "local": "Bournemouth",
+      "visitante": "Coventry",
+      "equipos_datos": {
+        "local": "Bournemouth",
+        "visitante": "Coventry"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T14:59 (versión corregida)",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 71,
+      "goles": {
+        "mercado": "over",
+        "linea": 1.5,
+        "prob": 77
+      },
+      "ambos_marcan_prob": 43,
+      "corners": {
+        "mercado": "under",
+        "linea": 10.5,
+        "prob": 70
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 3.5,
+        "prob": 70
+      },
+      "resultado": {
+        "local": 1,
+        "visitante": 1,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 17,
+      "resultado_tarjetas": 2,
+      "esperado": {
+        "goles": 2.79,
+        "corners": 9.06,
+        "tarjetas": 2.78
+      },
+      "resultado_rojas": 0
+    },
+    {
+      "liga": "Premier League",
+      "liga_id": "eng-1",
+      "jornada": "16",
+      "fecha_partido": "2026-12-19",
+      "local": "Leeds",
+      "visitante": "Fulham",
+      "equipos_datos": {
+        "local": "Leeds",
+        "visitante": "Fulham"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T14:59 (versión corregida)",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 55,
+      "goles": {
+        "mercado": "under",
+        "linea": 2.5,
+        "prob": 69
+      },
+      "ambos_marcan_prob": 34,
+      "corners": {
+        "mercado": "over",
+        "linea": 8.5,
+        "prob": 62
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 3.5,
+        "prob": 65
+      },
+      "resultado": {
+        "local": 3,
+        "visitante": 0,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 6,
+      "resultado_tarjetas": 4,
+      "esperado": {
+        "goles": 1.96,
+        "corners": 9.69,
+        "tarjetas": 3.0
+      },
+      "resultado_rojas": 1
+    },
+    {
+      "liga": "Premier League",
+      "liga_id": "eng-1",
+      "jornada": "16",
+      "fecha_partido": "2026-12-19",
+      "local": "Manchester City",
+      "visitante": "Hull",
+      "equipos_datos": {
+        "local": "Man City",
+        "visitante": "Hull"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T14:59 (versión corregida)",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 45,
+      "goles": {
+        "mercado": "over",
+        "linea": 1.5,
+        "prob": 77
+      },
+      "ambos_marcan_prob": 56,
+      "corners": {
+        "mercado": "over",
+        "linea": 11.5,
+        "prob": 64
+      },
+      "tarjetas": {
+        "mercado": "over",
+        "linea": 2.5,
+        "prob": 77
+      },
+      "resultado": {
+        "local": 2,
+        "visitante": 1,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 9,
+      "resultado_tarjetas": 5,
+      "esperado": {
+        "goles": 2.81,
+        "corners": 13.08,
+        "tarjetas": 4.08
+      },
+      "resultado_rojas": 0
+    },
+    {
+      "liga": "Premier League",
+      "liga_id": "eng-1",
+      "jornada": "16",
+      "fecha_partido": "2026-12-19",
+      "local": "Liverpool",
+      "visitante": "Tottenham",
+      "equipos_datos": {
+        "local": "Liverpool",
+        "visitante": "Tottenham"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T14:59 (versión corregida)",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 47,
+      "goles": {
+        "mercado": "under",
+        "linea": 2.5,
+        "prob": 69
+      },
+      "ambos_marcan_prob": 37,
+      "corners": {
+        "mercado": "over",
+        "linea": 9.5,
+        "prob": 66
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 5.5,
+        "prob": 74
+      },
+      "resultado": {
+        "local": 2,
+        "visitante": 1,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 12,
+      "resultado_tarjetas": 7,
+      "esperado": {
+        "goles": 1.94,
+        "corners": 11.13,
+        "tarjetas": 4.3
+      },
+      "resultado_rojas": 0
+    },
+    {
+      "liga": "Premier League",
+      "liga_id": "eng-1",
+      "jornada": "16",
+      "fecha_partido": "2026-12-20",
+      "local": "Brighton",
+      "visitante": "Ipswich",
+      "equipos_datos": {
+        "local": "Brighton",
+        "visitante": "Ipswich"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T14:59 (versión corregida)",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 79,
+      "goles": {
+        "mercado": "under",
+        "linea": 4.5,
+        "prob": 76
+      },
+      "ambos_marcan_prob": 46,
+      "corners": {
+        "mercado": "over",
+        "linea": 7.5,
+        "prob": 64
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 5.5,
+        "prob": 71
+      },
+      "resultado": {
+        "local": 4,
+        "visitante": 0,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 13,
+      "resultado_tarjetas": 3,
+      "esperado": {
+        "goles": 3.3,
+        "corners": 8.74,
+        "tarjetas": 4.48
+      },
+      "resultado_rojas": 0
+    },
+    {
+      "liga": "Premier League",
+      "liga_id": "eng-1",
+      "jornada": "16",
+      "fecha_partido": "2026-12-20",
+      "local": "Nottingham Forest",
+      "visitante": "Everton",
+      "equipos_datos": {
+        "local": "Nott'm Forest",
+        "visitante": "Everton"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T14:59 (versión corregida)",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 47,
+      "goles": {
+        "mercado": "under",
+        "linea": 2.5,
+        "prob": 66
+      },
+      "ambos_marcan_prob": 40,
+      "corners": {
+        "mercado": "under",
+        "linea": 10.5,
+        "prob": 63
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 3.5,
+        "prob": 63
+      },
+      "resultado": {
+        "local": 2,
+        "visitante": 1,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 7,
+      "resultado_tarjetas": 5,
+      "esperado": {
+        "goles": 2.06,
+        "corners": 9.63,
+        "tarjetas": 3.09
+      },
+      "resultado_rojas": 0
+    },
+    {
+      "liga": "Premier League",
+      "liga_id": "eng-1",
+      "jornada": "16",
+      "fecha_partido": "2026-12-20",
+      "local": "Sunderland",
+      "visitante": "Crystal Palace",
+      "equipos_datos": {
+        "local": "Sunderland",
+        "visitante": "Crystal Palace"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T14:59 (versión corregida)",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 42,
+      "goles": {
+        "mercado": "under",
+        "linea": 3.5,
+        "prob": 75
+      },
+      "ambos_marcan_prob": 51,
+      "corners": {
+        "mercado": "under",
+        "linea": 9.5,
+        "prob": 66
+      },
+      "tarjetas": {
+        "mercado": "over",
+        "linea": 2.5,
+        "prob": 74
+      },
+      "resultado": {
+        "local": 2,
+        "visitante": 2,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 9,
+      "resultado_tarjetas": 4,
+      "esperado": {
+        "goles": 2.52,
+        "corners": 8.44,
+        "tarjetas": 3.83
+      },
+      "resultado_rojas": 0
+    },
+    {
+      "liga": "Premier League",
+      "liga_id": "eng-1",
+      "jornada": "16",
+      "fecha_partido": "2026-12-20",
+      "local": "Arsenal",
+      "visitante": "Manchester United",
+      "equipos_datos": {
+        "local": "Arsenal",
+        "visitante": "Man United"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T14:59 (versión corregida)",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 76,
+      "goles": {
+        "mercado": "under",
+        "linea": 3.5,
+        "prob": 62
+      },
+      "ambos_marcan_prob": 45,
+      "corners": {
+        "mercado": "over",
+        "linea": 8.5,
+        "prob": 64
+      },
+      "tarjetas": {
+        "mercado": "over",
+        "linea": 2.5,
+        "prob": 73
+      },
+      "resultado": {
+        "local": 3,
+        "visitante": 2,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 10,
+      "resultado_tarjetas": 6,
+      "esperado": {
+        "goles": 3.14,
+        "corners": 9.83,
+        "tarjetas": 3.81
+      },
+      "resultado_rojas": 0
+    },
+    {
+      "liga": "Premier League",
+      "liga_id": "eng-1",
+      "jornada": "16",
+      "fecha_partido": "2026-12-21",
+      "local": "Chelsea",
+      "visitante": "Aston Villa",
+      "equipos_datos": {
+        "local": "Chelsea",
+        "visitante": "Aston Villa"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T14:59 (versión corregida)",
+      "pick_1x2": "visitante",
+      "prob_pick_1x2": 46,
+      "goles": {
+        "mercado": "over",
+        "linea": 3.5,
+        "prob": 62
+      },
+      "ambos_marcan_prob": 78,
+      "corners": {
+        "mercado": "over",
+        "linea": 8.5,
+        "prob": 69
+      },
+      "tarjetas": {
+        "mercado": "over",
+        "linea": 4.5,
+        "prob": 67
+      },
+      "resultado": null,
+      "resultado_corners": null,
+      "resultado_tarjetas": null,
+      "nota": "Programado el 21-12-2026; sin jugar al consultar",
+      "esperado": {
+        "goles": 4.3,
+        "corners": 10.33,
+        "tarjetas": 5.65
+      }
+    },
+    {
+      "liga": "LaLiga",
+      "liga_id": "esp-1",
+      "jornada": "17",
+      "fecha_partido": "2026-12-19",
+      "local": "Sevilla",
+      "visitante": "Racing de Santander",
+      "equipos_datos": {
+        "local": "Sevilla",
+        "visitante": "Santander"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T14:32 (correo)",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 63,
+      "goles": {
+        "mercado": "under",
+        "linea": 4.5,
+        "prob": 72
+      },
+      "ambos_marcan_prob": 63,
+      "corners": {
+        "mercado": "under",
+        "linea": 11.5,
+        "prob": 68
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 6.5,
+        "prob": 74
+      },
+      "resultado": {
+        "local": 4,
+        "visitante": 0,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 8,
+      "resultado_tarjetas": 5,
+      "prob_1x2": {
+        "local": 63,
+        "empate": 19,
+        "visitante": 18
+      },
+      "esperado": {
+        "goles": 3.55,
+        "corners": 10.02,
+        "tarjetas": 5.12
+      },
+      "resultado_rojas": 0
+    },
+    {
+      "liga": "LaLiga",
+      "liga_id": "esp-1",
+      "jornada": "17",
+      "fecha_partido": "2026-12-19",
+      "local": "Valencia",
+      "visitante": "Espanyol",
+      "equipos_datos": {
+        "local": "Valencia",
+        "visitante": "Espanol"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T14:32 (correo)",
+      "pick_1x2": "visitante",
+      "prob_pick_1x2": 46,
+      "goles": {
+        "mercado": "over",
+        "linea": 1.5,
+        "prob": 64
+      },
+      "ambos_marcan_prob": 43,
+      "corners": {
+        "mercado": "over",
+        "linea": 8.5,
+        "prob": 61
+      },
+      "tarjetas": {
+        "mercado": "over",
+        "linea": 4.5,
+        "prob": 71
+      },
+      "resultado": {
+        "local": 0,
+        "visitante": 2,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 14,
+      "resultado_tarjetas": 7,
+      "prob_1x2": {
+        "local": 26,
+        "empate": 29,
+        "visitante": 46
+      },
+      "esperado": {
+        "goles": 2.17,
+        "corners": 9.77,
+        "tarjetas": 6.11
+      },
+      "resultado_rojas": 0
+    },
+    {
+      "liga": "LaLiga",
+      "liga_id": "esp-1",
+      "jornada": "17",
+      "fecha_partido": "2026-12-19",
+      "local": "Osasuna",
+      "visitante": "Villarreal",
+      "equipos_datos": {
+        "local": "Osasuna",
+        "visitante": "Villarreal"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T14:32 (correo)",
+      "pick_1x2": "visitante",
+      "prob_pick_1x2": 37,
+      "goles": {
+        "mercado": "under",
+        "linea": 3.5,
+        "prob": 80
+      },
+      "ambos_marcan_prob": 46,
+      "corners": {
+        "mercado": "over",
+        "linea": 7.5,
+        "prob": 68
+      },
+      "tarjetas": {
+        "mercado": "over",
+        "linea": 3.5,
+        "prob": 73
+      },
+      "resultado": {
+        "local": 1,
+        "visitante": 3,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 8,
+      "resultado_tarjetas": 8,
+      "prob_1x2": {
+        "local": 34,
+        "empate": 28,
+        "visitante": 37
+      },
+      "esperado": {
+        "goles": 2.29,
+        "corners": 9.31,
+        "tarjetas": 5.07
+      },
+      "resultado_rojas": 1
+    },
+    {
+      "liga": "LaLiga",
+      "liga_id": "esp-1",
+      "jornada": "17",
+      "fecha_partido": "2026-12-19",
+      "local": "Barcelona",
+      "visitante": "Real Sociedad",
+      "equipos_datos": {
+        "local": "Barcelona",
+        "visitante": "Sociedad"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T14:32 (correo)",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 88,
+      "goles": {
+        "mercado": "over",
+        "linea": 4.5,
+        "prob": 66
+      },
+      "ambos_marcan_prob": 70,
+      "corners": {
+        "mercado": "over",
+        "linea": 10.5,
+        "prob": 63
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 5.5,
+        "prob": 70
+      },
+      "resultado": {
+        "local": 3,
+        "visitante": 0,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 10,
+      "resultado_tarjetas": 1,
+      "prob_1x2": {
+        "local": 88,
+        "empate": 7,
+        "visitante": 5
+      },
+      "esperado": {
+        "goles": 5.59,
+        "corners": 12.09,
+        "tarjetas": 4.47
+      },
+      "resultado_rojas": 1
+    },
+    {
+      "liga": "LaLiga",
+      "liga_id": "esp-1",
+      "jornada": "17",
+      "fecha_partido": "2026-12-20",
+      "local": "Rayo Vallecano",
+      "visitante": "Málaga",
+      "equipos_datos": {
+        "local": "Vallecano",
+        "visitante": "Malaga"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T14:32 (correo)",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 68,
+      "goles": {
+        "mercado": "over",
+        "linea": 1.5,
+        "prob": 78
+      },
+      "ambos_marcan_prob": 47,
+      "corners": {
+        "mercado": "over",
+        "linea": 9.5,
+        "prob": 63
+      },
+      "tarjetas": {
+        "mercado": "over",
+        "linea": 2.5,
+        "prob": 76
+      },
+      "resultado": {
+        "local": 3,
+        "visitante": 2,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 19,
+      "resultado_tarjetas": 5,
+      "prob_1x2": {
+        "local": 68,
+        "empate": 20,
+        "visitante": 13
+      },
+      "esperado": {
+        "goles": 2.84,
+        "corners": 11.0,
+        "tarjetas": 4.07
+      },
+      "resultado_rojas": 0
+    },
+    {
+      "liga": "LaLiga",
+      "liga_id": "esp-1",
+      "jornada": "17",
+      "fecha_partido": "2026-12-20",
+      "local": "Celta",
+      "visitante": "Atlético de Madrid",
+      "equipos_datos": {
+        "local": "Celta",
+        "visitante": "Ath Madrid"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T14:32 (correo)",
+      "pick_1x2": "visitante",
+      "prob_pick_1x2": 48,
+      "goles": {
+        "mercado": "over",
+        "linea": 1.5,
+        "prob": 74
+      },
+      "ambos_marcan_prob": 53,
+      "corners": {
+        "mercado": "under",
+        "linea": 8.5,
+        "prob": 64
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 4.5,
+        "prob": 72
+      },
+      "resultado": {
+        "local": 0,
+        "visitante": 2,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 14,
+      "resultado_tarjetas": 5,
+      "prob_1x2": {
+        "local": 27,
+        "empate": 25,
+        "visitante": 48
+      },
+      "esperado": {
+        "goles": 2.66,
+        "corners": 7.65,
+        "tarjetas": 3.54
+      },
+      "resultado_rojas": 0
+    },
+    {
+      "liga": "LaLiga",
+      "liga_id": "esp-1",
+      "jornada": "17",
+      "fecha_partido": "2026-12-20",
+      "local": "Alavés",
+      "visitante": "Elche",
+      "equipos_datos": {
+        "local": "Alaves",
+        "visitante": "Elche"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T14:32 (correo)",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 48,
+      "goles": {
+        "mercado": "over",
+        "linea": 1.5,
+        "prob": 76
+      },
+      "ambos_marcan_prob": 55,
+      "corners": {
+        "mercado": "under",
+        "linea": 10.5,
+        "prob": 68
+      },
+      "tarjetas": {
+        "mercado": "over",
+        "linea": 3.5,
+        "prob": 71
+      },
+      "resultado": {
+        "local": 2,
+        "visitante": 0,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 7,
+      "resultado_tarjetas": 5,
+      "prob_1x2": {
+        "local": 48,
+        "empate": 25,
+        "visitante": 27
+      },
+      "esperado": {
+        "goles": 2.76,
+        "corners": 9.09,
+        "tarjetas": 4.95
+      },
+      "resultado_rojas": 0
+    },
+    {
+      "liga": "LaLiga",
+      "liga_id": "esp-1",
+      "jornada": "17",
+      "fecha_partido": "2026-12-20",
+      "local": "Getafe",
+      "visitante": "Levante",
+      "equipos_datos": {
+        "local": "Getafe",
+        "visitante": "Levante"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T14:32 (correo)",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 36,
+      "goles": {
+        "mercado": "under",
+        "linea": 2.5,
+        "prob": 72
+      },
+      "ambos_marcan_prob": 36,
+      "corners": {
+        "mercado": "under",
+        "linea": 9.5,
+        "prob": 64
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 5.5,
+        "prob": 70
+      },
+      "resultado": {
+        "local": 1,
+        "visitante": 0,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 6,
+      "resultado_tarjetas": 6,
+      "prob_1x2": {
+        "local": 36,
+        "empate": 32,
+        "visitante": 32
+      },
+      "esperado": {
+        "goles": 1.85,
+        "corners": 8.58,
+        "tarjetas": 4.52
+      },
+      "resultado_rojas": 1
+    },
+    {
+      "liga": "LaLiga",
+      "liga_id": "esp-1",
+      "jornada": "17",
+      "fecha_partido": "2026-12-20",
+      "local": "Deportivo",
+      "visitante": "Real Madrid",
+      "equipos_datos": {
+        "local": "La Coruna",
+        "visitante": "Real Madrid"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T14:32 (correo)",
+      "pick_1x2": "visitante",
+      "prob_pick_1x2": 71,
+      "goles": {
+        "mercado": "over",
+        "linea": 1.5,
+        "prob": 80
+      },
+      "ambos_marcan_prob": 48,
+      "corners": {
+        "mercado": "over",
+        "linea": 9.5,
+        "prob": 68
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 5.5,
+        "prob": 74
+      },
+      "resultado": {
+        "local": 0,
+        "visitante": 3,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 10,
+      "resultado_tarjetas": 5,
+      "prob_1x2": {
+        "local": 11,
+        "empate": 18,
+        "visitante": 71
+      },
+      "esperado": {
+        "goles": 3.02,
+        "corners": 11.57,
+        "tarjetas": 4.27
+      },
+      "resultado_rojas": 0
+    },
+    {
+      "liga": "LaLiga",
+      "liga_id": "esp-1",
+      "jornada": "17",
+      "fecha_partido": "2026-12-21",
+      "local": "Athletic",
+      "visitante": "Betis",
+      "equipos_datos": {
+        "local": "Ath Bilbao",
+        "visitante": "Betis"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T14:32 (correo)",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 42,
+      "goles": {
+        "mercado": "over",
+        "linea": 1.5,
+        "prob": 77
+      },
+      "ambos_marcan_prob": 57,
+      "corners": {
+        "mercado": "over",
+        "linea": 9.5,
+        "prob": 65
+      },
+      "tarjetas": {
+        "mercado": "over",
+        "linea": 2.5,
+        "prob": 74
+      },
+      "resultado": null,
+      "resultado_corners": null,
+      "resultado_tarjetas": null,
+      "prob_1x2": {
+        "local": 42,
+        "empate": 25,
+        "visitante": 33
+      },
+      "nota": "Programado el 21-12-2026; sin jugar al consultar",
+      "esperado": {
+        "goles": 2.8,
+        "corners": 11.2,
+        "tarjetas": 3.92
+      }
+    },
+    {
+      "liga": "Bundesliga",
+      "liga_id": "ger-1",
+      "jornada": "14",
+      "fecha_partido": "2026-12-18",
+      "local": "Bayern Múnich",
+      "visitante": "Werder Bremen",
+      "equipos_datos": {
+        "local": "Bayern Munich",
+        "visitante": "Werder Bremen"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T15:07 (correo)",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 81,
+      "goles": {
+        "mercado": "over",
+        "linea": 2.5,
+        "prob": 76.5
+      },
+      "ambos_marcan_prob": 56.5,
+      "corners": {
+        "mercado": "over",
+        "linea": 9.5,
+        "prob": 69.6
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 3.5,
+        "prob": 68.6
+      },
+      "resultado": {
+        "local": 2,
+        "visitante": 0,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 9,
+      "resultado_tarjetas": 0,
+      "esperado": {
+        "goles": 4.02,
+        "corners": 11.62,
+        "tarjetas": 2.82
+      },
+      "resultado_rojas": 0,
+      "tarjetas_fiable": false,
+      "nota": "Amarillas de ESPN sin eventos de partido (0 registradas): excluidas de la evaluación"
+    },
+    {
+      "liga": "Bundesliga",
+      "liga_id": "ger-1",
+      "jornada": "14",
+      "fecha_partido": "2026-12-19",
+      "local": "Elversberg",
+      "visitante": "Hamburgo",
+      "equipos_datos": {
+        "local": "Elversberg",
+        "visitante": "Hamburg"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T15:07 (correo)",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 71,
+      "goles": {
+        "mercado": "over",
+        "linea": 2.5,
+        "prob": 76.4
+      },
+      "ambos_marcan_prob": 66,
+      "corners": {
+        "mercado": "over",
+        "linea": 9.5,
+        "prob": 64.3
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 5.5,
+        "prob": 71.4
+      },
+      "resultado": {
+        "local": 1,
+        "visitante": 1,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 12,
+      "resultado_tarjetas": 7,
+      "esperado": {
+        "goles": 4.01,
+        "corners": 11.06,
+        "tarjetas": 4.4
+      },
+      "resultado_rojas": 0
+    },
+    {
+      "liga": "Bundesliga",
+      "liga_id": "ger-1",
+      "jornada": "14",
+      "fecha_partido": "2026-12-19",
+      "local": "Mainz",
+      "visitante": "Colonia",
+      "equipos_datos": {
+        "local": "Mainz",
+        "visitante": "FC Koln"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T15:07 (correo)",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 42,
+      "goles": {
+        "mercado": "over",
+        "linea": 1.5,
+        "prob": 80.6
+      },
+      "ambos_marcan_prob": 61,
+      "corners": {
+        "mercado": "over",
+        "linea": 8.5,
+        "prob": 68.3
+      },
+      "tarjetas": {
+        "mercado": "over",
+        "linea": 2.5,
+        "prob": 76.7
+      },
+      "resultado": {
+        "local": 2,
+        "visitante": 2,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 14,
+      "resultado_tarjetas": 3,
+      "esperado": {
+        "goles": 3.03,
+        "corners": 10.37,
+        "tarjetas": 4.15
+      },
+      "resultado_rojas": 0
+    },
+    {
+      "liga": "Bundesliga",
+      "liga_id": "ger-1",
+      "jornada": "14",
+      "fecha_partido": "2026-12-19",
+      "local": "Augsburgo",
+      "visitante": "Paderborn",
+      "equipos_datos": {
+        "local": "Augsburg",
+        "visitante": "Paderborn"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T15:07 (correo)",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 66,
+      "goles": {
+        "mercado": "over",
+        "linea": 1.5,
+        "prob": 76.5
+      },
+      "ambos_marcan_prob": 47,
+      "corners": {
+        "mercado": "under",
+        "linea": 11.5,
+        "prob": 68.9
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 3.5,
+        "prob": 69
+      },
+      "resultado": {
+        "local": 3,
+        "visitante": 2,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 6,
+      "resultado_tarjetas": 2,
+      "esperado": {
+        "goles": 2.77,
+        "corners": 9.98,
+        "tarjetas": 2.8
+      },
+      "resultado_rojas": 1
+    },
+    {
+      "liga": "Bundesliga",
+      "liga_id": "ger-1",
+      "jornada": "14",
+      "fecha_partido": "2026-12-19",
+      "local": "Leverkusen",
+      "visitante": "Eintracht Fráncfort",
+      "equipos_datos": {
+        "local": "Leverkusen",
+        "visitante": "Ein Frankfurt"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T15:07 (correo)",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 70,
+      "goles": {
+        "mercado": "over",
+        "linea": 2.5,
+        "prob": 78.3
+      },
+      "ambos_marcan_prob": 68,
+      "corners": {
+        "mercado": "over",
+        "linea": 9.5,
+        "prob": 65.8
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 5.5,
+        "prob": 70.4
+      },
+      "resultado": {
+        "local": 4,
+        "visitante": 1,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 12,
+      "resultado_tarjetas": 3,
+      "esperado": {
+        "goles": 4.15,
+        "corners": 11.21,
+        "tarjetas": 4.46
+      },
+      "resultado_rojas": 1
+    },
+    {
+      "liga": "Bundesliga",
+      "liga_id": "ger-1",
+      "jornada": "14",
+      "fecha_partido": "2026-12-19",
+      "local": "RB Leipzig",
+      "visitante": "Borussia Dortmund",
+      "equipos_datos": {
+        "local": "RB Leipzig",
+        "visitante": "Dortmund"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T15:07 (correo)",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 44,
+      "goles": {
+        "mercado": "over",
+        "linea": 1.5,
+        "prob": 76.8
+      },
+      "ambos_marcan_prob": 56,
+      "corners": {
+        "mercado": "under",
+        "linea": 10.5,
+        "prob": 62.6
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 3.5,
+        "prob": 61.9
+      },
+      "resultado": {
+        "local": 2,
+        "visitante": 0,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 10,
+      "resultado_tarjetas": 2,
+      "esperado": {
+        "goles": 2.79,
+        "corners": 9.63,
+        "tarjetas": 3.13
+      },
+      "resultado_rojas": 2
+    },
+    {
+      "liga": "Bundesliga",
+      "liga_id": "ger-1",
+      "jornada": "14",
+      "fecha_partido": "2026-12-20",
+      "local": "Friburgo",
+      "visitante": "VfB Stuttgart",
+      "equipos_datos": {
+        "local": "Freiburg",
+        "visitante": "Stuttgart"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T15:07 (correo)",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 55,
+      "goles": {
+        "mercado": "over",
+        "linea": 2.5,
+        "prob": 70.4
+      },
+      "ambos_marcan_prob": 68,
+      "corners": {
+        "mercado": "over",
+        "linea": 7.5,
+        "prob": 69
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 4.5,
+        "prob": 75.5
+      },
+      "resultado": {
+        "local": 2,
+        "visitante": 1,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 14,
+      "resultado_tarjetas": 0,
+      "esperado": {
+        "goles": 3.64,
+        "corners": 9.33,
+        "tarjetas": 3.31
+      },
+      "resultado_rojas": 1,
+      "tarjetas_fiable": false,
+      "nota": "Amarillas de ESPN sin eventos de partido (0 registradas): excluidas de la evaluación"
+    },
+    {
+      "liga": "Bundesliga",
+      "liga_id": "ger-1",
+      "jornada": "14",
+      "fecha_partido": "2026-12-20",
+      "local": "Unión Berlín",
+      "visitante": "Hoffenheim",
+      "equipos_datos": {
+        "local": "Union Berlin",
+        "visitante": "Hoffenheim"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T15:07 (correo)",
+      "pick_1x2": "visitante",
+      "prob_pick_1x2": 45,
+      "goles": {
+        "mercado": "over",
+        "linea": 1.5,
+        "prob": 77.6
+      },
+      "ambos_marcan_prob": 57,
+      "corners": {
+        "mercado": "over",
+        "linea": 8.5,
+        "prob": 62.4
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 5.5,
+        "prob": 72.9
+      },
+      "resultado": {
+        "local": 1,
+        "visitante": 5,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 9,
+      "resultado_tarjetas": 5,
+      "esperado": {
+        "goles": 2.84,
+        "corners": 9.79,
+        "tarjetas": 4.31
+      },
+      "resultado_rojas": 0
+    },
+    {
+      "liga": "Bundesliga",
+      "liga_id": "ger-1",
+      "jornada": "14",
+      "fecha_partido": "2026-12-20",
+      "local": "Schalke 04",
+      "visitante": "Mönchengladbach",
+      "equipos_datos": {
+        "local": "Schalke 04",
+        "visitante": "M'gladbach"
+      },
+      "modelo": "dossier.py (Python, anterior a la unificación)",
+      "informe_enviado": "2026-12-16T15:07 (correo)",
+      "pick_1x2": null,
+      "prob_pick_1x2": null,
+      "goles": {
+        "mercado": "over",
+        "linea": 0.5,
+        "prob": 84.8
+      },
+      "ambos_marcan_prob": 37,
+      "corners": {
+        "mercado": "under",
+        "linea": 9.5,
+        "prob": 63.9
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 4.5,
+        "prob": 75.7
+      },
+      "resultado": {
+        "local": 2,
+        "visitante": 1,
+        "fuente": "ESPN (marcador, córners, amarillas) y Wikipedia 2026–27 (marcador)"
+      },
+      "resultado_corners": 14,
+      "resultado_tarjetas": 4,
+      "nota": "Sin favorito claro en el informe",
+      "esperado": {
+        "goles": 1.88,
+        "corners": 8.57,
+        "tarjetas": 3.3
+      },
+      "resultado_rojas": 0
+    }
+  ]
+}

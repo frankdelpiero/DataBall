@@ -28,6 +28,15 @@ interface Sample {
   base: number[];
   /** Resultado one-hot (1X2) o [0/1]. */
   outcome: number[];
+  /** Probabilidad implícita en las cuotas de cierre, sin margen (si el partido las tiene). */
+  market?: number[];
+}
+
+/** Probabilidades sin margen de unas cuotas decimales (normalización proporcional). */
+function implied(odds: number[]): number[] {
+  const inv = odds.map((o) => 1 / o);
+  const s = inv.reduce((a, b) => a + b, 0);
+  return inv.map((x) => x / s);
 }
 
 /* ------------------------------ Argumentos ------------------------------ */
@@ -132,9 +141,20 @@ function runLeague(data: LeagueData, season: string, params: Partial<ModelParams
       { asOf: day, params },
     );
     const res1x2 = m.homeGoals > m.awayGoals ? [1, 0, 0] : m.homeGoals === m.awayGoals ? [0, 1, 0] : [0, 0, 1];
-    res['1X2'].push({ model: [p.pHome, p.pDraw, p.pAway], base: base.x12, outcome: res1x2 });
+    const o = m.odds ?? null;
+    res['1X2'].push({
+      model: [p.pHome, p.pDraw, p.pAway],
+      base: base.x12,
+      outcome: res1x2,
+      market: o ? implied([o.h, o.d, o.a]) : undefined,
+    });
     const g25 = p.goals.find((g) => g.line === 2.5)!;
-    res['O2.5 goles'].push({ model: [g25.pOver], base: [base.o25], outcome: [m.homeGoals + m.awayGoals > 2.5 ? 1 : 0] });
+    res['O2.5 goles'].push({
+      model: [g25.pOver],
+      base: [base.o25],
+      outcome: [m.homeGoals + m.awayGoals > 2.5 ? 1 : 0],
+      market: o && o.o25 && o.u25 ? [implied([o.o25, o.u25])[0]] : undefined,
+    });
     const c95 = p.corners?.find((c) => c.line === 9.5);
     if (c95 && base.c95 !== null && m.homeCorners !== null && m.awayCorners !== null) {
       res['O9.5 córners'].push({
@@ -156,11 +176,11 @@ function runLeague(data: LeagueData, season: string, params: Partial<ModelParams
 }
 
 /** Brier: Σ_k (p_k − o_k)² promediado (1X2 multiclase, rango 0..2; binario 0..1). */
-function brier(samples: Sample[], which: 'model' | 'base'): number {
+function brier(samples: Sample[], which: 'model' | 'base' | 'market'): number {
   if (!samples.length) return NaN;
   let s = 0;
   for (const x of samples) {
-    const p = x[which];
+    const p = x[which]!;
     for (let k = 0; k < p.length; k++) s += (p[k] - x.outcome[k]) ** 2;
   }
   return s / samples.length;
@@ -214,6 +234,18 @@ function report(title: string, r: Record<Market, Sample[]>, withCalibration: boo
         Number.isFinite(bm) ? ((100 * (bm - bb)) / bb).toFixed(2).padStart(6) : '   -  '
       }   ${f4(logLoss(s, 'model'))}          ${f4(logLoss(s, 'base'))}`,
     );
+  }
+  // Referencia de mercado: mismos partidos con cuotas, modelo frente a cuotas de cierre.
+  const withOdds = MARKETS.map((k) => [k, r[k].filter((x) => x.market)] as const).filter(([, s]) => s.length);
+  if (withOdds.length) {
+    console.log('  Frente a las cuotas de cierre (partidos con cuotas):');
+    for (const [k, s] of withOdds) {
+      const bm = brier(s, 'model');
+      const bk = brier(s, 'market');
+      console.log(
+        `    ${k.padEnd(15)} n=${String(s.length).padStart(4)}  Brier modelo ${f4(bm)}  cuotas ${f4(bk)}  Δ ${((100 * (bm - bk)) / bk).toFixed(2)} %`,
+      );
+    }
   }
   if (!withCalibration) return;
   for (const k of MARKETS) {

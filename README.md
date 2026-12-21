@@ -56,9 +56,11 @@ El desplegable de ligas indica la cobertura de cada una.
 ## Actualizar datos
 
 ```powershell
-npm run ingest       # CSV de football-data.co.uk + API-Football (si hay clave) + genera public/data + análisis de datos
+npm run ingest       # CSV de football-data.co.uk + ESPN (última jornada) + API-Football (si hay clave) + public/data + fiabilidad + análisis de datos
 ```
 
+- football-data.co.uk tarda unos días en publicar cada jornada. `npm run ingest:espn` rellena con ESPN los partidos terminados que aún faltan (como mucho los 21 últimos días) en las 18 ligas con código de ESPN; cuando el CSV los publica, manda el CSV. Comprobado en 2026-27 (LaLiga, Premier, Serie A y Bundesliga, 532 partidos): marcador idéntico en el 100 %, córners en el 96,6 % (todos a ±1) y amarillas en el 90,2 %.
+- Los CSV traen también las cuotas medias de cierre (1X2 y más/menos de 2,5): se guardan en `odds` de cada partido solo como referencia del backtest; el modelo no las usa.
 - Sin clave solo se usan los CSV de football-data.co.uk: unas 38 ligas con resultados y 22 con córners y tarjetas. Los próximos partidos cubren solo 2 o 3 días.
 - Con una clave gratuita de API-Football, copia `.env.example` a `.env` y rellena `API_FOOTBALL_KEY`. Así se añaden los próximos 7 días y las ligas sin CSV, respetando el límite de 100 peticiones al día con caché. El archivo `.env` nunca se sube al repositorio.
 - El análisis de datos (`npm run ingest:analysis`) tarda unos 15-20 minutos porque consulta la ficha de cada jugador. Omite las ligas generadas hace menos de 20 horas; `-- --force esp-1` fuerza una. Si una liga falla, conserva sus datos anteriores.
@@ -99,7 +101,7 @@ El conector no se ha probado con la API real; si el formato no coincide, se deti
 
 ## Estructura
 
-- `scripts/`: ingesta (`ingest-csv.ts`, `ingest-api.ts`, `ingest-analysis.ts`), fusión (`build-dataset.ts`), catálogo de ligas (`leagues.ts`), alias de equipos y backtest.
+- `scripts/`: ingesta (`ingest-csv.ts`, `ingest-espn.ts`, `ingest-api.ts`, `ingest-analysis.ts`), fusión (`build-dataset.ts`), catálogo de ligas (`leagues.ts`), alias de equipos, validación (`backtest.ts`, `umbrales.ts`, `fiabilidad.ts`), pronóstico para la skill (`pronostico.ts`) y registro de pronósticos (`actualizar-resultados.ts`, `evaluar-pronosticos.ts`).
 - `src/model/`: modelo Dixon-Coles con fuerzas separadas en casa y fuera, ponderación por recencia y encogimiento. Córners y tarjetas usan binomial negativa, con factor árbitro y agresividad de estilo. `crossLeague.ts` resuelve los cruces entre ligas.
 - `src/analysis/`: catálogo de métricas del análisis de datos y sus secciones.
 - `src/ui/`: interfaz en DOM nativo (tema claro y oscuro, responsive), desplegables de equipos y camisetas en sus colores.
@@ -110,8 +112,32 @@ El conector no se ha probado con la API real; si el formato no coincide, se deti
 ```powershell
 npm test
 npm run backtest -- esp-1 eng-1 --season=all
+npm run umbrales
+npm run fiabilidad
+```
+
+- `backtest`: Brier y log-loss del modelo frente a la frecuencia de la liga y frente a las cuotas de cierre.
+- `umbrales`: acierto, cobertura y ventaja sobre la frecuencia de la liga de las recomendaciones Over / Under con cada umbral. Con el 70 % la ventaja es máxima o casi en goles, córners y tarjetas; por eso es el umbral de `src/model/recommend.ts`.
+- `fiabilidad`: genera `public/data/fiabilidad.json`, el nivel (alta, media, baja) de cada mercado en cada liga según cuánto mejora el modelo a la frecuencia de la liga en las dos últimas temporadas. Se ejecuta dentro de `npm run ingest`.
+
+### Pronóstico de un partido (lo usa la skill)
+
+```powershell
+npm run pronostico -- "Bayern Munich" "Werder Bremen" --liga ger-1 --fecha 2026-12-18 --arbitro "Felix Zwayer"
+```
+
+Devuelve en JSON las probabilidades del mismo modelo que la web, el mercado recomendado de goles, córners y tarjetas, las medias de la temporada y la fiabilidad histórica. La skill `analista-partidos` lo llama desde `dossier.py` (ruta del proyecto en la variable `DATABALL_PROJECT`); si no lo encuentra, usa un modelo de respaldo y lo avisa.
+
+### Pronósticos guardados
+
+`predicciones/*.json` guarda cada pronóstico (un registro por partido) y su resultado. La skill lo añade con `dossier.py --guardar`; `npm run resultados` rellena marcador, córners y amarillas desde `public/data` (lo hace la actualización semanal) y `npm run evaluar` calcula los aciertos, el sesgo y el error por mercado. Con `resultado: null` el partido queda pendiente; `tarjetas_fiable: false` lo excluye de tarjetas.
+
+```powershell
+npm run resultados
+npm run evaluar
+npm run evaluar -- 2026-12
 ```
 
 ## Fuentes
 
-Los datos históricos vienen de [football-data.co.uk](https://www.football-data.co.uk/) y, con clave, de [API-Football](https://www.api-football.com/). El análisis de datos añade estadísticas de ESPN y, para la Premier, xG individual de Fantasy Premier League. Las fichas de estilo se basan en prensa deportiva y fuentes públicas. Las equipaciones son orientativas.
+Los datos históricos vienen de [football-data.co.uk](https://www.football-data.co.uk/) y, con clave, de [API-Football](https://www.api-football.com/). ESPN completa la última jornada mientras no está en el CSV. El análisis de datos añade estadísticas de ESPN y, para la Premier, xG individual de Fantasy Premier League. Las fichas de estilo se basan en prensa deportiva y fuentes públicas. Las equipaciones son orientativas.

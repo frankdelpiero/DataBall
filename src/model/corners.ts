@@ -29,10 +29,13 @@ export function cornersModel(
   fit: FittedRatings | null,
   home: string,
   away: string,
-  opts: { sizeMin?: number; sizeMax?: number; lines?: readonly number[] } = {},
+  opts: { sizeMin?: number; sizeMax?: number; lines?: readonly number[]; level?: number } = {},
 ): CountModelOutput | null {
   if (!fit || fit.n === 0) return null;
-  const [eh, ea] = expectedPair(fit, ratingOf(fit, home), ratingOf(fit, away));
+  const [bh, ba] = expectedPair(fit, ratingOf(fit, home), ratingOf(fit, away));
+  const level = opts.level ?? 1;
+  const eh = bh * level;
+  const ea = ba * level;
   const total = eh + ea;
   const size = leagueSize(fit, opts.sizeMin ?? 8, opts.sizeMax ?? 1e4);
   const lines = opts.lines ?? CORNER_LINES;

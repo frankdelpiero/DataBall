@@ -18,6 +18,7 @@ import type { AnalysisData, AnalysisInfo, AnalysisMatch, AnalysisPlayer, Analysi
 import { LEAGUES, csvSeasonCode, seasonLabel, splitSeasonStart, type CatalogLeague } from './leagues';
 import { TEAM_ALIASES, teamSimilarity } from './team-aliases';
 import { dmyToIso, p, parseCsv, readJson, sleep, writeJson } from './lib/util';
+import { ESPN, ESPN_ALIASES } from './lib/espn';
 
 /** ESPN rechaza los agentes que se identifican como "fetcher"; este es el nombre del proyecto. */
 const USER_AGENT = 'DataBall/1.0';
@@ -28,24 +29,6 @@ const THREADS = 6;
 const FRESH_MS = 20 * 3600 * 1000;
 const CACHE = p('data', 'cache', 'analysis', new Date().toISOString().slice(0, 10));
 const OUT = p('public', 'data', 'analysis');
-
-/**
- * Liga del catálogo → código de ESPN. Las demás no tienen análisis porque les falta alguna fuente:
- * xG por partido (CSV) o estadísticas de equipos y jugadores (ESPN).
- */
-const ESPN: Record<string, string> = {
-  'esp-1': 'esp.1', 'eng-1': 'eng.1', 'ita-1': 'ita.1', 'ger-1': 'ger.1', 'fra-1': 'fra.1', 'ned-1': 'ned.1',
-  'por-1': 'por.1', 'eng-2': 'eng.2', 'esp-2': 'esp.2', 'bel-1': 'bel.1', 'tur-1': 'tur.1', 'sco-1': 'sco.1',
-  'ita-2': 'ita.2', 'ger-2': 'ger.2', 'fra-2': 'fra.2', 'eng-3': 'eng.3', 'eng-4': 'eng.4', 'gre-1': 'gre.1',
-};
-
-/** Nombres de ESPN que no resuelven TEAM_ALIASES ni la similitud. */
-const ESPN_ALIASES: Record<string, string> = {
-  Internazionale: 'Inter', 'FC Cologne': 'FC Koln', 'Paris Saint-Germain': 'Paris SG', 'Stade Rennais': 'Rennes',
-  Deportivo: 'La Coruna', 'RC Celta Fortuna': 'Celta B', Braga: 'Sp Braga', 'Vitória de Guimaraes': 'Guimaraes',
-  'Sint-Truidense': 'St Truiden', 'Waasland-Beveren': 'Beveren', 'Union St.-Gilloise': 'St. Gilloise',
-  'Zulte-Waregem': 'Waregem', 'Man Utd': 'Man United', Spurs: 'Tottenham',
-};
 
 /* Nombre en ESPN → clave propia. "blockedShots" se omite a propósito: mezcla tiros propios y ajenos. */
 const TEAM_STATS: Record<string, string> = {

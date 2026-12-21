@@ -47,6 +47,20 @@ export interface Match {
   homeShots: number | null;
   awayShots: number | null;
   referee: string | null;
+  /**
+   * Cuotas medias de cierre de football-data.co.uk (de apertura si no hay de cierre).
+   * Solo como referencia para el backtest: el modelo no las usa. Ausente en otras fuentes.
+   */
+  odds?: MatchOdds | null;
+}
+
+/** Cuotas decimales 1X2 y más/menos de 2,5 goles. */
+export interface MatchOdds {
+  h: number;
+  d: number;
+  a: number;
+  o25: number | null;
+  u25: number | null;
 }
 
 /** Partido por jugar. */

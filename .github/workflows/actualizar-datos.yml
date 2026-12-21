@@ -35,6 +35,8 @@ jobs:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           FOOTYSTATS_API_KEY: ${{ secrets.FOOTYSTATS_API_KEY }}
           FOOTYSTATS_LEAGUES: ${{ vars.FOOTYSTATS_LEAGUES }}
+      - name: Rellenar resultados de los pronósticos guardados
+        run: npm run resultados
       - name: No publicar si faltan ligas
         run: |
           DESPUES=$(ls public/data/leagues | wc -l)
@@ -46,6 +48,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data
+          git add public/data predicciones
           git diff --cached --quiet || git commit -m "Actualizar datos semanales"
           git push

@@ -29,6 +29,13 @@ export interface ModelParams {
   /** Mínimo del parámetro r de la binomial negativa (córners / amarillas). */
   cornerSizeMin: number;
   cardSizeMin: number;
+  /**
+   * Ajuste al nivel de la temporada en curso (córners / amarillas): el total esperado se
+   * multiplica por (media de la temporada / media ponderada del ajuste), encogido hacia 1
+   * con este peso en partidos. 0 = sin ajuste.
+   */
+  levelKCorners: number;
+  levelKCards: number;
   referee: RefereeParams;
 }
 
@@ -50,6 +57,8 @@ export const DEFAULT_PARAMS: ModelParams = {
   kScaleCards: 2,
   cornerSizeMin: 8,
   cardSizeMin: 6,
+  levelKCorners: 0,
+  levelKCards: 0,
   referee: DEFAULT_REFEREE,
 };
 
@@ -139,6 +148,31 @@ export function marketLines(
     homeHistory: hitRates(homeMatches, home, 'home', statFn, line),
     awayHistory: hitRates(awayMatches, away, 'away', statFn, line),
   }));
+}
+
+/**
+ * Factor de nivel de la temporada en curso para un total (córners o amarillas).
+ * Devuelve 1 si k ≤ 0 o no hay partidos de la temporada con dato.
+ */
+export function seasonLevel(
+  matches: readonly Match[],
+  season: string | null,
+  get: (m: Match) => [number, number] | null,
+  fitMean: number,
+  k: number,
+): number {
+  if (k <= 0 || !season || fitMean <= 0) return 1;
+  let n = 0, sum = 0;
+  for (const m of matches) {
+    if (m.season !== season) continue;
+    const v = get(m);
+    if (!v) continue;
+    n++;
+    sum += v[0] + v[1];
+  }
+  if (n === 0) return 1;
+  const ratio = sum / n / fitMean;
+  return (n * ratio + k) / (n + k);
 }
 
 export function reliabilityOf(minPlayed: number): 'alta' | 'media' | 'baja' {

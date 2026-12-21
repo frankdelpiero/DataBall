@@ -10,7 +10,7 @@
  * Uso: npm run build:data
  */
 import { existsSync, readFileSync, readdirSync, unlinkSync } from 'node:fs';
-import type { Fixture, LeagueData, LeagueInfo, Match } from '../src/types';
+import type { Fixture, LeagueData, LeagueInfo, Match, MatchOdds } from '../src/types';
 import { LEAGUES, csvSeasonCode, seasonLabel, splitSeasonStart, type CatalogLeague } from './leagues';
 import { resolveTeamName } from './team-aliases';
 import { daysBetween, dmyToIso, londonToUtcIso, p, parseCsv, readJson, slug, writeJson } from './lib/util';
@@ -31,6 +31,22 @@ const int = (v: string | undefined): number | null => {
   const n = Number(v);
   return Number.isFinite(n) ? Math.round(n) : null;
 };
+
+const num = (v: string | undefined): number | null => {
+  if (v === undefined || v.trim() === '') return null;
+  const n = Number(v);
+  return Number.isFinite(n) && n > 1 ? n : null;
+};
+
+/** Cuotas medias de cierre (o de apertura si faltan) de una fila de football-data. */
+function csvOdds(r: Record<string, string>): MatchOdds | null {
+  const pick = (close: string, open: string) => num(r[close]) ?? num(r[open]);
+  const h = pick('AvgCH', 'AvgH');
+  const d = pick('AvgCD', 'AvgD');
+  const a = pick('AvgCA', 'AvgA');
+  if (h === null || d === null || a === null) return null;
+  return { h, d, a, o25: pick('AvgC>2.5', 'Avg>2.5'), u25: pick('AvgC<2.5', 'Avg<2.5') };
+}
 
 const STAT_KEYS = [
   'homeCorners', 'awayCorners', 'homeYellow', 'awayYellow', 'homeRed', 'awayRed',
@@ -68,6 +84,7 @@ function mainCsvMatches(lg: CatalogLeague): Match[] {
         homeShots: int(r.HS),
         awayShots: int(r.AS),
         referee: r.Referee ? r.Referee : null,
+        odds: csvOdds(r),
       });
     }
   }
@@ -183,8 +200,9 @@ function buildLeague(lg: CatalogLeague): { info: LeagueInfo; data: LeagueData | 
   const extra = extraCsv(lg);
   const matches: Match[] = [...mainCsvMatches(lg), ...extra.matches];
   let fixtures: Fixture[] = csvFixtures(lg, extra);
-  // Fuentes con clave (opcionales); ambas se fusionan igual sobre el CSV.
-  const apiSources = ['api-normalized', 'footystats-normalized']
+  // Fuentes opcionales (API-Football y FootyStats con clave; ESPN para la jornada que aún no está en el CSV).
+  // Se fusionan igual sobre el CSV: solo rellenan huecos o añaden partidos que faltan.
+  const apiSources = ['api-normalized', 'footystats-normalized', 'espn-normalized']
     .map((dir) => readJson<ApiNormalized>(p('data', 'cache', dir, `${lg.id}.json`)))
     .filter((x): x is ApiNormalized => x !== null);
 

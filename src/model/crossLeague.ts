@@ -167,6 +167,8 @@ export interface CrossOptions {
   date: string;
   referee?: string | null;
   params?: Partial<ModelParams>;
+  /** Líneas a calcular (por defecto GOAL_LINES, CORNER_LINES y CARD_LINES). */
+  lines?: { goals?: readonly number[]; corners?: readonly number[]; cards?: readonly number[] };
 }
 
 const mean2 = (a: number, b: number) => (a + b) / 2;
@@ -216,7 +218,12 @@ export function predictCross(home: CrossSide, away: CrossSide, opts: CrossOption
       referee: opts.referee ?? null,
       round: null,
     };
-    return predict(home.data, fixture, { styles: home.styles ?? away.styles ?? null, asOf: opts.date, params: opts.params });
+    return predict(home.data, fixture, {
+      styles: home.styles ?? away.styles ?? null,
+      asOf: opts.date,
+      params: opts.params,
+      lines: opts.lines,
+    });
   }
 
   const p = resolveParams(opts.params);
@@ -239,7 +246,7 @@ export function predictCross(home: CrossSide, away: CrossSide, opts: CrossOption
   const gA = goalRating(bA, away.team);
   const lambdaHome = baseH * (gH.homeFor * mH) * (gA.awayAgainst / mA);
   const lambdaAway = baseA * (gA.awayFor * mA) * (gH.homeAgainst / mH);
-  const g = goalsFromLambdas(lambdaHome, lambdaAway, p.rho, GOAL_LINES);
+  const g = goalsFromLambdas(lambdaHome, lambdaAway, p.rho, opts.lines?.goals ?? GOAL_LINES);
 
   // ---------------- Córners ----------------
   let c: CountOut | null = null;
@@ -257,7 +264,7 @@ export function predictCross(home: CrossSide, away: CrossSide, opts: CrossOption
       dom,
       1 / dom,
       p.cornerSizeMin,
-      CORNER_LINES,
+      opts.lines?.corners ?? CORNER_LINES,
     );
   }
 
@@ -285,7 +292,7 @@ export function predictCross(home: CrossSide, away: CrossSide, opts: CrossOption
       rf * aggressionFactor(home.styles, home.team),
       rf * aggressionFactor(away.styles, away.team),
       p.cardSizeMin,
-      CARD_LINES,
+      opts.lines?.cards ?? CARD_LINES,
     );
   }
 
