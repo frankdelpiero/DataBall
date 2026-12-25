@@ -1,5 +1,5 @@
 /**
- * Desplegable de equipos con camiseta: botón + lista emergente con buscador.
+ * Desplegable de equipos (con camiseta) o de ligas: botón + lista emergente con buscador.
  * Accesible: el buscador hace de combobox (aria-activedescendant) sobre un listbox.
  */
 import { h, nextId, replaceChildren } from './dom';
@@ -9,10 +9,12 @@ import { normName } from './text';
 export interface PickerOption {
   value: string;
   label: string;
-  /** Nombre con el que se busca la camiseta. */
-  kitTeam: string;
+  /** Equipo cuya camiseta se dibuja; sin él, la opción va sin dibujo. */
+  kitTeam?: string;
   group: string;
   sublabel?: string;
+  /** Texto para el buscador que no se muestra. */
+  keywords?: string;
   disabled?: boolean;
 }
 
@@ -30,6 +32,8 @@ export function teamPicker(opts: {
   placeholder: string;
   options: PickerOption[];
   value: string;
+  search?: string;
+  none?: string;
   onChange: (v: string) => void;
 }): TeamPicker {
   const labelId = nextId('picker-label');
@@ -43,12 +47,12 @@ export function teamPicker(opts: {
     'button',
     { type: 'button', class: 'picker__btn', 'aria-haspopup': 'listbox', 'aria-expanded': 'false', 'aria-labelledby': `${labelId} ${labelId}-v` },
     btnBody,
-    h('span', { class: 'picker__chev', 'aria-hidden': 'true' }, '▾'),
+    h('span', { class: 'picker__chev', 'aria-hidden': 'true' }),
   );
   const search = h('input', {
     class: 'input picker__search',
     type: 'search',
-    placeholder: 'Buscar equipo…',
+    placeholder: opts.search ?? 'Buscar equipo…',
     role: 'combobox',
     'aria-expanded': 'true',
     'aria-controls': listId,
@@ -69,13 +73,8 @@ export function teamPicker(opts: {
     const o = opts.options.find((x) => x.value === current);
     replaceChildren(
       btnBody,
-      o ? crest(o.kitTeam, 'sm') : h('span', { class: 'picker__empty-shirt', 'aria-hidden': 'true' }),
-      h(
-        'span',
-        { class: 'picker__text', id: `${labelId}-v` },
-        h('span', { class: o ? 'picker__name' : 'picker__name muted' }, o ? o.label : opts.placeholder),
-        o?.sublabel ? h('span', { class: 'picker__sub' }, o.sublabel) : null,
-      ),
+      o?.kitTeam ? crest(o.kitTeam, 'xs') : null,
+      h('span', { class: o ? 'picker__name' : 'picker__name muted', id: `${labelId}-v` }, o ? o.label : opts.placeholder),
     );
   }
 
@@ -83,7 +82,7 @@ export function teamPicker(opts: {
 
   function renderList(): void {
     const q = normName(search.value);
-    visible = opts.options.filter((o) => !q || normName(`${o.label} ${o.sublabel ?? ''} ${o.group}`).includes(q));
+    visible = opts.options.filter((o) => !q || normName(`${o.label} ${o.sublabel ?? ''} ${o.group} ${o.keywords ?? ''}`).includes(q));
     const items: HTMLElement[] = [];
     let group = '';
     visible.forEach((o, i) => {
@@ -104,13 +103,13 @@ export function teamPicker(opts: {
             onmousedown: (ev: Event) => ev.preventDefault(),
             onclick: () => choose(i),
           },
-          crest(o.kitTeam, 'xs'),
+          o.kitTeam ? crest(o.kitTeam, 'xs') : null,
           h('span', { class: 'picker__opt-name' }, o.label),
           o.sublabel ? h('span', { class: 'picker__opt-sub' }, o.sublabel) : null,
         ),
       );
     });
-    if (visible.length === 0) items.push(h('li', { class: 'picker__none', role: 'presentation' }, 'Ningún equipo coincide.'));
+    if (visible.length === 0) items.push(h('li', { class: 'picker__none', role: 'presentation' }, opts.none ?? 'Ningún equipo coincide.'));
     replaceChildren(list, items);
     setActive(Math.max(0, visible.findIndex((o) => o.value === current)), false);
   }

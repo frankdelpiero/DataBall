@@ -2,7 +2,9 @@
  * Gráficas SVG sin dependencias. Los colores salen de clases (is-a, is-b…) que usan los tokens
  * del tema, así que el modo claro y el oscuro funcionan sin redibujar.
  */
+import type { Zones } from '../analysis/metrics';
 import { h, type Attrs } from './dom';
+import type { Paint } from './teamColors';
 
 /**
  * Color de una marca: a = equipo local o serie única, b = visitante, hl = destacado,
@@ -124,8 +126,21 @@ const average = (a: number[]) => a.reduce((x, y) => x + y, 0) / a.length;
 const ctx = document.createElement('canvas').getContext('2d');
 function textWidth(t: string, px: number, weight = 400): number {
   if (!ctx) return t.length * px * 0.55;
-  ctx.font = `${weight} ${px}px Figtree, system-ui, sans-serif`;
+  ctx.font = `${weight} ${px}px Archivo, system-ui, sans-serif`;
   return ctx.measureText(t).width;
+}
+/** Tamaño de todo el texto de las gráficas (--texto-s en tokens.css). */
+const PX = 13;
+/** Color propio de una marca, uno por tema (los lee .tc en analysis.css). */
+const paintStyle = (p: Paint) => `--c-light:${p.light};--c-dark:${p.dark}`;
+/** El texto en una línea o, si no cabe, en dos lo más parejas posible. */
+function wrap(t: string, max: number, px: number): string[] {
+  if (textWidth(t, px) <= max) return [t];
+  const words = t.split(' ');
+  const cuts = words.slice(1).map((_, i) => [words.slice(0, i + 1).join(' '), words.slice(i + 1).join(' ')]);
+  const longest = (c: string[]) => Math.max(...c.map((x) => textWidth(x, px)));
+  const best = cuts.sort((a, b) => longest(a) - longest(b))[0] ?? [t];
+  return best.map((x) => fit(x, max, px));
 }
 function fit(t: string, max: number, px: number): string {
   if (textWidth(t, px) <= max) return t;
@@ -152,7 +167,9 @@ export function scatter<T>(o: {
   tone: (r: T) => Tone;
   tip: (r: T) => TipRow[];
   /** Color propio de la marca (por ejemplo el de su equipo); null usa el del tono. */
-  color?: (r: T) => string | null;
+  color?: (r: T) => Paint | null;
+  /** Rótulo de cada cuadrante. */
+  zones?: Zones;
   /** Cuántos nombres se escriben como máximo. */
   labels: number;
   onPick?: (r: T) => void;
@@ -166,7 +183,7 @@ export function scatter<T>(o: {
     const H = Math.round(Math.max(330, Math.min(520, W * 0.64)));
     const tx = ticks(Math.min(...pts.map((p) => p.x)), Math.max(...pts.map((p) => p.x)), W < 500 ? 4 : 7);
     const ty = ticks(Math.min(...pts.map((p) => p.y)), Math.max(...pts.map((p) => p.y)), 6);
-    const left = 32 + Math.max(...ty.at.map((t) => textWidth(fmt(t, ty.decimals), 11)));
+    const left = 32 + Math.max(...ty.at.map((t) => textWidth(fmt(t, ty.decimals), PX)));
     const [right, top, bottom] = [16, 16, 46];
     const X = (v: number) => left + ((v - tx.at[0]) / (last(tx.at) - tx.at[0])) * (W - left - right);
     const Y = (v: number) => H - bottom - ((v - ty.at[0]) / (last(ty.at) - ty.at[0])) * (H - top - bottom);
@@ -195,26 +212,47 @@ export function scatter<T>(o: {
     const taken: { box: Box; owner: unknown }[] = pts.map((p) => ({ box: boxOf(p), owner: p }));
     const free = (b: Box, owner?: unknown) => !taken.some((t) => t.owner !== owner && overlaps(b, t.box));
 
+    // Rótulos de los cuadrantes: en la esquina o, si hay puntos, en el hueco libre más cercano a ella
+    (o.zones ?? []).forEach((zone, i) => {
+      if (!zone) return;
+      const [end, low] = [i % 2 === 1, i > 1];
+      const room = (end ? W - right - X(ax) : X(ax) - left) - 9;
+      if (room < 60) return;
+      const text = wrap(zone, room, PX);
+      const w = Math.max(...text.map((t) => textWidth(t, PX)));
+      const tall = (text.length - 1) * 15;
+      const xs = end ? [W - right - w - 6, X(ax) + 6] : [left + 6, X(ax) - w - 6];
+      const [first, limit] = low ? [H - bottom - 8 - tall, Y(ay) + 14] : [top + 14, Y(ay) - 6 - tall];
+      const rows = Array.from({ length: 6 }, (_, k) => first + (low ? -16 : 16) * k).filter((y) => (low ? y >= limit : y <= limit));
+      const spots = rows.flatMap((y) => xs.map((x): [number, number] => [x, y])).filter(([x]) => x >= left && x + w <= W);
+      const boxAt = ([x, y]: [number, number]): Box => [x - 2, y - 11, x + w + 2, y + 3 + tall];
+      const at = spots.find((q) => free(boxAt(q)));
+      if (!at) return;
+      taken.push({ box: boxAt(at), owner: null });
+      const anchor = end ? { x: at[0] + w, 'text-anchor': 'end' } : { x: at[0] };
+      text.forEach((t, k) => svg.append(s('text', { class: 'zone', ...anchor, y: at[1] + k * 15 }, t)));
+    });
+
     const meanLabel = (text: string, spots: (w: number) => [number, number][]) => {
-      const w = textWidth(text, 11);
+      const w = textWidth(text, PX);
       const box = ([x, y]: [number, number]): Box => [x, y - 10, x + w, y + 3];
-      const all = spots(w);
-      const at = all.find((q) => free(box(q))) ?? all[0];
+      const at = spots(w).find((q) => free(box(q)));
+      if (!at) return;
       taken.push({ box: box(at), owner: null });
       svg.append(s('text', { class: 'halo', x: at[0], y: at[1] }, text));
     };
-    meanLabel(`media ${fmt(ax, o.x.decimals)}`, (w) => [[X(ax) + 5, H - bottom - 6], [X(ax) + 5, top + 10], [X(ax) - w - 5, H - bottom - 6], [X(ax) - w - 5, top + 10]]);
+    meanLabel(`media ${fmt(ax, o.x.decimals)}`, (w) => [H - bottom - 6, top + 10, H - bottom - 24, top + 28, H - bottom - 42, top + 46].flatMap((y): [number, number][] => [[X(ax) + 5, y], [X(ax) - w - 5, y]]));
     meanLabel(`media ${fmt(ay, o.y.decimals)}`, (w) => [[W - right - w - 2, Y(ay) - 5], [W - right - w - 2, Y(ay) + 13], [left + 4, Y(ay) - 5], [left + 4, Y(ay) + 13]]);
 
     for (const p of pts) {
       const own = p.tone === 'hl' ? null : (o.color?.(p.r) ?? null);
-      svg.append(s('circle', { class: `dot is-${p.tone}${own ? ' tc' : ''}`, style: own ? `--c:${own}` : null, cx: p.px, cy: p.py, r: marked(p.tone) ? R + 1.5 : R }));
+      svg.append(s('circle', { class: `dot is-${p.tone}${own ? ' tc' : ''}`, style: own ? paintStyle(own) : null, cx: p.px, cy: p.py, r: marked(p.tone) ? R + 1.5 : R }));
     }
     let left_ = o.labels;
     for (const p of [...pts].reverse()) {
       if (left_ <= 0) break;
       const text = o.name(p.r);
-      const w = textWidth(text, 12, 600);
+      const w = textWidth(text, PX, 700);
       for (const [ox, oy, anchor] of [[9, 4, 'start'], [-9, 4, 'end'], [0, -10, 'middle'], [0, 19, 'middle']] as const) {
         const x0 = p.px + ox - (anchor === 'end' ? w : anchor === 'middle' ? w / 2 : 0);
         const box: Box = [x0 - 1, p.py + oy - 11, x0 + w + 1, p.py + oy + 3];
@@ -269,7 +307,7 @@ export function ranking<T>(o: {
   sub?: (r: T) => string | null;
   icon?: (r: T) => HTMLElement;
   tone: (r: T) => Tone;
-  color?: (r: T) => string | null;
+  color?: (r: T) => Paint | null;
   tip: (r: T) => TipRow[];
   mean?: number | null;
 }): HTMLElement {
@@ -292,7 +330,7 @@ export function ranking<T>(o: {
         h(
           'span',
           { class: 'rank__track' },
-          h('i', { class: `rank__bar is-${o.tone(r)}${v < 0 ? ' is-neg' : ''}${own ? ' tc' : ''}`, style: `${own ? `--c:${own};` : ''}left:${from}%;width:${Math.abs(pos(v) - pos(0))}%` }),
+          h('i', { class: `rank__bar is-${o.tone(r)}${v < 0 ? ' is-neg' : ''}${own ? ' tc' : ''}`, style: `${own ? `${paintStyle(own)};` : ''}left:${from}%;width:${Math.abs(pos(v) - pos(0))}%` }),
           o.mean == null ? null : h('i', { class: 'rank__mean', style: `left:${pos(o.mean)}%` }),
         ),
         h('b', null, fmt(v, o.decimals)),
@@ -313,23 +351,30 @@ export interface MirrorRow {
   lowerBetter?: boolean;
   tip?: Attrs;
 }
-/** Filas enfrentadas local / visitante; en negrita, quien sale mejor. */
+/**
+ * Filas enfrentadas local / visitante: una barra partida según lo que suma cada uno, con la mitad marcada.
+ * En negrita, quien sale mejor. Con valores negativos no hay reparto posible y solo se muestran las cifras.
+ */
 export function mirror(rows: MirrorRow[]): HTMLElement {
   const best = (x: number | null, y: number | null, low?: boolean) => x !== null && y !== null && x !== y && (low ? x < y : x > y);
-  return h('div', { class: 'mirror' }, rows.map((r) => {
-    const max = Math.max(Math.abs(r.a ?? 0), Math.abs(r.b ?? 0)) || 1;
-    const bar = (v: number | null, tone: Tone) =>
-      h('span', { class: `mirror__track mirror__track--${tone}` }, h('i', { class: `is-${tone}${(v ?? 0) < 0 ? ' is-neg' : ''}`, style: `width:${(100 * Math.abs(v ?? 0)) / max}%` }));
-    return h(
-      'div',
-      { class: 'mirror__row', ...(r.tip ?? {}) },
-      h('b', { class: best(r.a, r.b, r.lowerBetter) ? 'is-best' : '' }, r.textA),
-      bar(r.a, 'a'),
-      h('span', { class: 'mirror__label' }, r.label),
-      bar(r.b, 'b'),
-      h('b', { class: best(r.b, r.a, r.lowerBetter) ? 'is-best' : '' }, r.textB),
-    );
-  }));
+  return h(
+    'div',
+    { class: 'versus' },
+    rows.map((r) => {
+      const [a, b] = [r.a ?? 0, r.b ?? 0];
+      const share = a >= 0 && b >= 0 && a + b > 0 ? (100 * a) / (a + b) : null;
+      return h(
+        'div',
+        { class: 'versus__row', ...(r.tip ?? {}) },
+        h('b', { class: best(r.a, r.b, r.lowerBetter) ? 'is-best' : '' }, r.textA),
+        h('span', { class: 'versus__label' }, r.label),
+        h('b', { class: best(r.b, r.a, r.lowerBetter) ? 'is-best' : '' }, r.textB),
+        share === null
+          ? null
+          : h('span', { class: 'versus__bar' }, h('i', { class: 'is-a', style: `width:${share.toFixed(1)}%` }), h('i', { class: 'is-b', style: `width:${(100 - share).toFixed(1)}%` })),
+      );
+    }),
+  );
 }
 
 /* ------------------------------- Columnas ------------------------------- */
@@ -338,7 +383,7 @@ export function mirror(rows: MirrorRow[]): HTMLElement {
 export function columns<T>(o: { rows: readonly T[]; name: (r: T) => string; series: { label: string; tone: Tone; value: (r: T) => number }[] }): HTMLElement {
   if (!o.rows.length) return empty();
   const plot = chart((el, W) => {
-    const [H, left, top, bottom] = [280, 30, 10, 46];
+    const [H, left, top, bottom] = [280, 34, 10, 50];
     const t = ticks(0, Math.max(1, ...o.rows.flatMap((r) => o.series.map((q) => q.value(r)))), 5);
     const band = (W - left) / o.rows.length;
     const bw = Math.min(20, band / 3.2);
@@ -357,7 +402,7 @@ export function columns<T>(o: { rows: readonly T[]; name: (r: T) => string; seri
       });
       const words = o.name(r).split(' ');
       const cut = Math.ceil(words.length / 2);
-      [words.slice(0, cut), words.slice(cut)].forEach((w, k) => g.append(s('text', { x: cx, y: H - bottom + 16 + k * 14, 'text-anchor': 'middle' }, fit(w.join(' '), band - 4, 11))));
+      [words.slice(0, cut), words.slice(cut)].forEach((w, k) => g.append(s('text', { x: cx, y: H - bottom + 17 + k * 16, 'text-anchor': 'middle' }, fit(w.join(' '), band - 4, PX))));
       svg.append(g);
     });
     el.replaceChildren(svg);
@@ -430,16 +475,19 @@ export function radar(o: { axes: string[]; series: { label: string; tone: Tone; 
       const [x, y] = at(i, 100);
       const [lx, ly] = at(i, 100 + 1100 / R);
       const anchor = Math.abs(lx - cx) < 12 ? 'middle' : lx > cx ? 'start' : 'end';
+      // Si el rótulo no cabe hasta el borde, en dos líneas
+      const room = anchor === 'middle' ? 180 : anchor === 'start' ? W - lx : lx;
+      const wrapped = wrap(label, room, PX);
       svg.append(
         s('line', { class: 'grid', x1: cx, y1: cy, x2: x, y2: y }),
-        s('text', { x: lx, y: ly + 4, 'text-anchor': anchor }, fit(label, anchor === 'middle' ? 180 : anchor === 'start' ? W - lx : lx, 11)),
+        ...wrapped.map((t, k) => s('text', { x: lx, y: ly + 4 + (k - (wrapped.length - 1) / 2) * 15, 'text-anchor': anchor }, t)),
       );
     });
     for (const q of o.series) svg.append(s('polygon', { class: `area is-${q.tone}`, points: q.values.map((v, i) => at(i, v).join()).join(' ') }));
     for (const q of o.series) {
       q.values.forEach((v, i) => {
         const [x, y] = at(i, v);
-        const rows = o.series.map((z): TipRow => [z.label, `${z.texts[i]} · percentil ${fmt(z.values[i])}`, z.tone]);
+        const rows = o.series.map((z): TipRow => [z.label, `${z.texts[i]} (percentil ${fmt(z.values[i])})`, z.tone]);
         svg.append(s('circle', { class: `dot is-${q.tone}`, cx: x, cy: y, r: 4.5 }), s('circle', { class: 'hit', cx: x, cy: y, r: 13, ...withTip(o.axes[i], rows) }));
       });
     }

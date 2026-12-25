@@ -4,101 +4,63 @@ import type { AnalysisInfo, Fixture, LeagueInfo, Prediction } from './types';
 import { predict, predictCross } from './model/index';
 import { h, replaceChildren, status, store } from './ui/dom';
 import { loadAnalysisIndex, loadLeague, loadLeagues, type LeagueBundle } from './ui/data';
-import { initTheme, themeToggle } from './ui/theme';
+import { themeToggle } from './ui/theme';
 import { isEuropean, leagueSelector, type LeagueSelector } from './ui/leagueSelector';
-import { averagesCard, manualForm, upcomingList, type FixtureChoice } from './ui/leaguePanel';
-import { crossFixtureList, crossPanel, domesticLeagues, leagueOriginLabel, matchParticipant, resolveTeam, type CrossPanel, type CrossRequest } from './ui/crossPanel';
+import { currentTeams, leagueHome, manualFixture, matchForm, upcoming, type FixtureChoice, type MatchForm } from './ui/leaguePanel';
+import { crossPanel, leagueOriginLabel, type CrossPanel, type CrossRequest } from './ui/crossPanel';
 import { installShirtDefs, loadKits } from './ui/kits';
-import { defaultViewState, matchView } from './ui/matchView';
-import { coverageCard, defaultAnalysis, forgetLeague, renderAnalysis, type AnalysisContext, type ForecastRequest } from './ui/analysis/view';
+import { defaultViewState, isTab, matchView } from './ui/matchView';
+import type { AnalysisContext, AnalysisState, ForecastRequest } from './ui/analysis/view';
+import { buildSearch, parseRoute, type Mode, type Route } from './ui/route';
 import { todayLocal } from './ui/format';
 
 const LEAGUE_KEY = 'ap.league';
-const MODE_KEY = 'ap.mode';
-
-/** Pronósticos (modelo) o análisis de datos (estadísticas de la temporada). */
-type Mode = 'pronosticos' | 'analisis';
 const MODES: [Mode, string][] = [
   ['pronosticos', 'Pronósticos'],
-  ['analisis', 'Análisis de datos'],
+  ['datos', 'Datos'],
 ];
 
-initTheme();
+/* --------------------------------- Página -------------------------------- */
 
-const app = document.getElementById('app')!;
-const brandMark = (() => {
+/** La «D» del área grande: poste, arco y punto de penalti. */
+function brandMark(): SVGElement {
   const ns = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('viewBox', '0 0 32 32');
-  svg.setAttribute('class', 'brand__mark');
-  svg.setAttribute('aria-hidden', 'true');
-  const defs = document.createElementNS(ns, 'defs');
-  const grad = document.createElementNS(ns, 'linearGradient');
-  grad.setAttribute('id', 'brand-grad');
-  grad.setAttribute('x1', '0');
-  grad.setAttribute('y1', '0');
-  grad.setAttribute('x2', '1');
-  grad.setAttribute('y2', '1');
-  const s1 = document.createElementNS(ns, 'stop');
-  s1.setAttribute('offset', '0%');
-  s1.setAttribute('stop-color', '#2563EB');
-  const s2 = document.createElementNS(ns, 'stop');
-  s2.setAttribute('offset', '100%');
-  s2.setAttribute('stop-color', '#0B1A45');
-  grad.append(s1, s2);
-  defs.append(grad);
-  const rect = document.createElementNS(ns, 'rect');
-  rect.setAttribute('width', '32');
-  rect.setAttribute('height', '32');
-  rect.setAttribute('rx', '9');
-  rect.setAttribute('fill', 'url(#brand-grad)');
-  // Balón con lupa: el balón es la lente y el mango sale por la esquina
-  const circle = document.createElementNS(ns, 'circle');
-  circle.setAttribute('cx', '14');
-  circle.setAttribute('cy', '14');
-  circle.setAttribute('r', '8.5');
-  circle.setAttribute('fill', 'none');
-  circle.setAttribute('stroke', '#fff');
-  circle.setAttribute('stroke-width', '2.2');
-  const pent = document.createElementNS(ns, 'path');
-  pent.setAttribute('d', 'M14 9.6l3.6 2.6-1.4 4.2h-4.4l-1.4-4.2z');
-  pent.setAttribute('fill', '#FFFFFF');
-  const handle = document.createElementNS(ns, 'path');
-  handle.setAttribute('d', 'M20.4 20.4l6 6');
-  handle.setAttribute('stroke', '#fff');
-  handle.setAttribute('stroke-width', '3.4');
-  handle.setAttribute('stroke-linecap', 'round');
-  svg.append(defs, rect, circle, pent, handle);
+  for (const [k, v] of Object.entries({ viewBox: '0 0 28 32', class: 'brand__mark', 'aria-hidden': 'true' })) svg.setAttribute(k, v);
+  const d = document.createElementNS(ns, 'path');
+  for (const [k, v] of Object.entries({ d: 'M4 5h7a11 11 0 0 1 0 22H4z', fill: 'none', stroke: 'currentColor', 'stroke-width': '4' })) d.setAttribute(k, v);
+  const spot = document.createElementNS(ns, 'circle');
+  for (const [k, v] of Object.entries({ cx: '12', cy: '16', r: '2.6', fill: 'currentColor' })) spot.setAttribute(k, v);
+  svg.append(d, spot);
   return svg;
-})();
+}
 
 const modeButtons = MODES.map(([key, label]) => h('button', { type: 'button', 'data-mode': key, onclick: () => setMode(key) }, label));
-const leagueSlot = h('div');
-const leagueContent = h('div', { class: 'stack', style: 'gap:16px' });
-const panel = h('main', { class: 'panel', id: 'analisis' });
+const leagueSlot = h('div', { class: 'selector__league' });
+const formSlot = h('div', { class: 'selector__form' });
+const panel = h('main', { class: 'panel', id: 'contenido' });
+/** Bajo el partido (o sola, si no hay ninguno abierto): la portada de la liga. */
+const homeSlot = h('div', { class: 'panel' });
 
 replaceChildren(
-  app,
+  document.getElementById('app')!,
   h(
     'header',
     { class: 'site-header' },
     h(
       'div',
-      { class: 'site-header__inner' },
-      h('h1', { class: 'brand' }, brandMark, h('span', null, 'Data', h('span', { class: 'brand__accent' }, 'Ball'))),
-      h('nav', { class: 'mode-nav', 'aria-label': 'Modo' }, modeButtons),
+      { class: 'wrap site-header__inner' },
+      h('h1', { class: 'brand' }, brandMark(), 'DataBall'),
+      h('nav', { class: 'mode-nav', 'aria-label': 'Secciones' }, modeButtons),
       themeToggle(),
     ),
   ),
-  h('div', { class: 'layout' }, h('aside', { class: 'sidebar', 'aria-label': 'Ligas y partidos' }, leagueSlot, leagueContent), panel),
+  h('section', { class: 'selector', 'aria-label': 'Elegir liga y partido' }, h('div', { class: 'wrap selector__inner' }, leagueSlot, formSlot)),
+  h('div', { class: 'wrap layout' }, panel, homeSlot),
   h(
     'footer',
     { class: 'site-footer' },
-    h(
-      'div',
-      { class: 'site-footer__inner' },
-      'Probabilidades estimadas a partir de datos históricos. No son consejo de apuestas. Juega con responsabilidad (+18).',
-    ),
+    h('p', { class: 'wrap' }, 'Probabilidades estimadas a partir de datos históricos. No son consejo de apuestas. Juega con responsabilidad (+18).'),
   ),
 );
 
@@ -107,45 +69,91 @@ replaceChildren(
 let leagues: LeagueInfo[] = [];
 let analysisIndex = new Map<string, AnalysisInfo>();
 let selector: LeagueSelector | null = null;
-let mode: Mode = store.get(MODE_KEY) === 'analisis' ? 'analisis' : 'pronosticos';
-const analysisState = defaultAnalysis();
+let mode: Mode = 'pronosticos';
+/** Estado del modo «Datos»; null hasta que se abre por primera vez. */
+let analysisState: AnalysisState | null = null;
+let analysisTab: string | null = null;
 const analysisContext = (): AnalysisContext => ({ leagues, index: analysisIndex });
-/** Último partido visto en la liga, para recuperarlo al volver del análisis. */
-let lastChoice: { leagueId: string; choice: FixtureChoice } | null = null;
+/** Partido abierto en cada liga nacional o competición europea; se conserva al ir a «Datos» y volver. */
+let shown: { leagueId: string; choice: FixtureChoice } | { leagueId: string; cross: CrossRequest } | null = null;
 let currentLeagueId: string | null = null;
+let defaultLeagueId: string | null = null;
 let bundle: LeagueBundle | null = null;
-let selectedFixtureId: string | null = null;
+let form: MatchForm | null = null;
 let loadToken = 0;
-/** Panel del cruce europeo activo (si la competición elegida es UEFA). */
 let cross: CrossPanel | null = null;
 const viewState = defaultViewState();
 /** Caché de predicciones por liga + fixture (id, fecha, árbitro). */
 const predCache = new Map<string, Prediction>();
 
-function placeholder(title: string, text: string): HTMLElement {
-  return h('div', { class: 'card placeholder' }, h('h2', null, title), h('p', { style: 'margin:0' }, text));
-}
+const leagueById = (id: string | null) => leagues.find((l) => l.id === id);
 
-function leagueById(id: string): LeagueInfo | undefined {
-  return leagues.find((l) => l.id === id);
-}
+/* ------------------------------- Dirección ------------------------------ */
 
-function markSelected(): void {
-  leagueContent.querySelectorAll<HTMLElement>('[data-fixture-id]').forEach((b) => {
-    b.setAttribute('aria-current', b.dataset.fixtureId === selectedFixtureId ? 'true' : 'false');
-  });
-}
-
-function revealPanel(): void {
-  // En móvil, llevar la vista al análisis.
-  if (window.matchMedia('(max-width: 899px)').matches) {
-    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+/**
+ * Refleja lo que se ve en la dirección y en el título. Solo se llama tras una acción del usuario:
+ * al cargar o al ir atrás se aplica la dirección, no se escribe.
+ */
+function writeUrl(how: 'push' | 'replace'): void {
+  const r: Partial<Route> = { mode, league: currentLeagueId };
+  if (mode === 'datos') r.tab = analysisState?.tab ?? null;
+  else if (shown && shown.leagueId === currentLeagueId) {
+    if ('cross' in shown) {
+      const { home, away, date } = shown.cross;
+      Object.assign(r, { home: home.team, homeLeague: home.leagueId, away: away.team, awayLeague: away.leagueId, date });
+    } else {
+      const { home, away, date, referee } = shown.choice.fixture;
+      Object.assign(r, { home, away, date: date.slice(0, 10), referee });
+    }
+    if (viewState.tab !== 'resumen') r.tab = viewState.tab;
   }
-  panel.querySelector<HTMLElement>('.match-head__teams')?.focus({ preventScroll: true });
+  const url = `${location.pathname}${buildSearch(r)}`;
+  if (url !== `${location.pathname}${location.search}`) history[how === 'push' ? 'pushState' : 'replaceState'](null, '', url);
 }
 
-function getPrediction(leagueId: string, b: LeagueBundle, choice: FixtureChoice): Prediction {
-  const f = choice.fixture;
+function setTitle(what?: string): void {
+  document.title = what ? `${what} | DataBall` : 'DataBall: pronósticos y datos de fútbol';
+}
+
+/** Deja el estado como dice la dirección; después hay que pintar con selectLeague. */
+function applyRoute(r: Route): string | null {
+  mode = r.mode;
+  syncMode();
+  const info = leagueById(r.league);
+  const id = info && (info.matchCount > 0 || isEuropean(info)) ? info.id : defaultLeagueId;
+  shown = null;
+  if (mode === 'datos') {
+    analysisTab = r.tab;
+    return id;
+  }
+  viewState.tab = isTab(r.tab) ? r.tab : 'resumen';
+  if (!id || id !== r.league || !r.home || !r.away) return id;
+  const date = r.date ?? todayLocal();
+  if (info && isEuropean(info)) {
+    if (r.homeLeague && r.awayLeague) {
+      shown = { leagueId: id, cross: { home: { leagueId: r.homeLeague, team: r.home }, away: { leagueId: r.awayLeague, team: r.away }, date, referee: null, fixtureId: null, round: null, manual: true } };
+    }
+  } else shown = { leagueId: id, choice: { fixture: manualFixture(r.home, r.away, date, r.referee), manual: true } };
+  return id;
+}
+
+window.addEventListener('popstate', () => {
+  const id = applyRoute(parseRoute(location.search));
+  if (!id) return;
+  selector?.setValue(id);
+  void selectLeague(id);
+});
+
+/* ------------------------------ Pronósticos ------------------------------ */
+
+/** Tras elegir partido, lleva la vista al resultado (en móvil queda bajo la selección). */
+function revealPanel(): void {
+  panel.querySelector<HTMLElement>('.match-head__title')?.focus({ preventScroll: true });
+  const top = panel.getBoundingClientRect().top;
+  if (top < 0 || top > window.innerHeight * 0.5) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function getPrediction(leagueId: string, b: LeagueBundle, f: Fixture): Prediction {
   const key = `${leagueId}|${f.id}|${f.date}|${f.home}|${f.away}|${f.referee ?? ''}`;
   let p = predCache.get(key);
   if (!p) {
@@ -155,20 +163,49 @@ function getPrediction(leagueId: string, b: LeagueBundle, choice: FixtureChoice)
   return p;
 }
 
+function renderHome(): void {
+  if (!bundle || !currentLeagueId) return;
+  const [b, id] = [bundle, currentLeagueId];
+  replaceChildren(
+    homeSlot,
+    leagueHome({
+      name: leagueById(id)?.name ?? '',
+      data: b.data,
+      selectedId: shown && 'choice' in shown ? shown.choice.fixture.id : null,
+      predictFor: (f) => {
+        try {
+          return getPrediction(id, b, f);
+        } catch {
+          return null;
+        }
+      },
+      onPick: openFixture,
+    }),
+  );
+}
+
+/** El usuario elige un partido (de la lista o con el formulario). */
+function openFixture(choice: FixtureChoice): void {
+  showFixture(choice);
+  writeUrl('push');
+  revealPanel();
+}
+
 function showFixture(choice: FixtureChoice): void {
   if (!bundle || !currentLeagueId) return;
-  selectedFixtureId = choice.fixture.id;
-  lastChoice = { leagueId: currentLeagueId, choice };
-  markSelected();
+  const f = choice.fixture;
+  shown = { leagueId: currentLeagueId, choice };
+  form?.show(f);
+  homeSlot.querySelectorAll<HTMLElement>('[data-fixture-id]').forEach((b) => b.setAttribute('aria-current', b.dataset.fixtureId === f.id ? 'true' : 'false'));
   let pred: Prediction;
   try {
-    pred = getPrediction(currentLeagueId, bundle, choice);
+    pred = getPrediction(currentLeagueId, bundle, f);
   } catch (err) {
     console.error(err);
     replaceChildren(panel, status('No se pudo calcular el pronóstico para este partido.', 'error'));
     return;
   }
-  const league = leagueById(currentLeagueId);
+  setTitle(`${f.home} – ${f.away}`);
   replaceChildren(
     panel,
     matchView({
@@ -176,42 +213,50 @@ function showFixture(choice: FixtureChoice): void {
       pred,
       homeStyles: bundle.styles,
       awayStyles: bundle.styles,
-      leagueName: league?.name ?? '',
+      leagueName: leagueById(currentLeagueId)?.name ?? '',
       homeLeagueId: currentLeagueId,
       awayLeagueId: currentLeagueId,
       analysis: analysisContext(),
       state: viewState,
+      onTab: () => writeUrl('replace'),
     }),
   );
-  revealPanel();
 }
 
-function renderLeagueContent(): void {
-  if (!bundle) return;
-  replaceChildren(
-    leagueContent,
-    upcomingList(bundle.data, selectedFixtureId, showFixture),
-    manualForm(bundle.data, showFixture),
-    averagesCard(bundle.data),
-  );
+/** Partido pedido en la dirección: se comprueba que los equipos existan y se completa con el calendario. */
+function restoreFixture(b: LeagueBundle, choice: FixtureChoice): void {
+  const f = choice.fixture;
+  const teams = currentTeams(b.data);
+  if (!teams.includes(f.home) || !teams.includes(f.away) || f.home === f.away) {
+    shown = null;
+    return;
+  }
+  const listed = upcoming(b.data).find((x) => x.home === f.home && x.away === f.away && x.date.slice(0, 10) === f.date.slice(0, 10));
+  showFixture(listed && !f.referee ? { fixture: listed, manual: false } : choice);
 }
 
 /* ------------------------------ Modo europeo ------------------------------ */
 
 async function showCross(compId: string, req: CrossRequest): Promise<void> {
   const token = loadToken;
-  const comp = leagueById(compId);
+  shown = { leagueId: compId, cross: req };
   replaceChildren(panel, status('Calculando el cruce…'));
   let hb: LeagueBundle;
   let ab: LeagueBundle;
   try {
     [hb, ab] = await Promise.all([loadLeague(req.home.leagueId), loadLeague(req.away.leagueId)]);
   } catch (err) {
-    if (token !== loadToken) return;
-    replaceChildren(panel, status(err instanceof Error ? err.message : 'No se pudieron cargar las ligas del cruce.', 'error'));
+    if (token === loadToken) replaceChildren(panel, status(err instanceof Error ? err.message : 'No se pudieron cargar las ligas del cruce.', 'error'));
     return;
   }
   if (token !== loadToken) return;
+  // Una dirección escrita a mano puede traer un equipo que no existe: sin datos no hay pronóstico
+  const unknown = [currentTeams(hb.data).includes(req.home.team) ? null : req.home.team, currentTeams(ab.data).includes(req.away.team) ? null : req.away.team].filter(Boolean);
+  if (unknown.length) {
+    shown = null;
+    replaceChildren(panel, status(`No encontramos ${unknown.map((t) => `«${t}»`).join(' ni ')} en su liga. Elige los equipos arriba.`, 'error'));
+    return;
+  }
   const key = `cross|${compId}|${req.home.leagueId}|${req.home.team}|${req.away.leagueId}|${req.away.team}|${req.date}|${req.referee ?? ''}`;
   let pred = predCache.get(key);
   if (!pred) {
@@ -228,20 +273,13 @@ async function showCross(compId: string, req: CrossRequest): Promise<void> {
       return;
     }
   }
-  const fixture: Fixture = {
-    id: req.fixtureId ?? `cross|${req.home.leagueId}|${req.home.team}|${req.away.leagueId}|${req.away.team}|${req.date}`,
-    date: req.date,
-    home: req.home.team,
-    away: req.away.team,
-    referee: req.referee,
-    round: req.round,
-  };
+  setTitle(`${req.home.team} – ${req.away.team}`);
   replaceChildren(
     panel,
     matchView({
-      choice: { fixture, manual: req.manual },
+      choice: { fixture: { id: key, date: req.date, home: req.home.team, away: req.away.team, referee: req.referee, round: req.round }, manual: req.manual },
       pred,
-      leagueName: comp?.name ?? 'Competición europea',
+      leagueName: leagueById(compId)?.name ?? 'Competición europea',
       homeStyles: hb.styles,
       awayStyles: ab.styles,
       homeOrigin: leagueOriginLabel(leagueById(req.home.leagueId)),
@@ -251,85 +289,70 @@ async function showCross(compId: string, req: CrossRequest): Promise<void> {
       analysis: analysisContext(),
       cross: true,
       state: viewState,
+      onTab: () => writeUrl('replace'),
     }),
   );
-  revealPanel();
 }
 
-async function pickEuropeanFixture(compId: string, f: Fixture): Promise<void> {
-  if (!cross) return;
-  const token = loadToken;
-  const panelRef = cross;
-  selectedFixtureId = f.id;
-  markSelected();
-  panelRef.showWarning(null);
-  replaceChildren(panel, status('Buscando los equipos en sus ligas…'));
-  const domestic = domesticLeagues(leagues);
-  const find = (name: string) => {
-    const p = matchParticipant(compId, name);
-    return p ? Promise.resolve(p) : resolveTeam(name, domestic);
-  };
-  const [home, away] = await Promise.all([find(f.home), find(f.away)]);
-  if (token !== loadToken || panelRef !== cross) return;
-  const date = f.date.slice(0, 10);
-  panelRef.setDate(date);
-  await Promise.all([panelRef.setSide('home', home), panelRef.setSide('away', away)]);
-  if (token !== loadToken) return;
-  if (!home || !away) {
-    const missing = [!home ? f.home : null, !away ? f.away : null].filter(Boolean).join(' y ');
-    panelRef.showWarning(`No se encontró ${missing} en las ligas domésticas disponibles. Elige la liga y el equipo a mano y pulsa «Analizar cruce».`);
-    replaceChildren(panel, placeholder('Completa el cruce', 'Selecciona a mano los equipos que faltan en el panel lateral.'));
-    return;
-  }
-  await showCross(compId, { home, away, date, referee: f.referee, fixtureId: f.id, round: f.round, manual: false });
-}
-
-async function selectEuropean(comp: LeagueInfo, token: number): Promise<void> {
-  cross = crossPanel({
+async function selectEuropean(comp: LeagueInfo): Promise<void> {
+  const own = crossPanel({
     competition: comp,
     leagues,
-    onAnalyze: (req) => {
-      selectedFixtureId = null;
-      markSelected();
-      cross?.showWarning(null);
-      void showCross(comp.id, req);
-    },
+    onAnalyze: (req) =>
+      void showCross(comp.id, req).then(() => {
+        writeUrl('push');
+        revealPanel();
+      }),
   });
-  replaceChildren(leagueContent, cross.el);
-  replaceChildren(
-    panel,
-    placeholder(comp.name, 'Elige la liga y el equipo de cada lado y pulsa «Analizar cruce» para ver el análisis del enfrentamiento.'),
-  );
-  // Si la competición tiene datos propios (con clave de API), mostrar sus próximos partidos.
-  if (comp.matchCount > 0 || comp.fixtureCount > 0) {
-    try {
-      const b = await loadLeague(comp.id);
-      if (token !== loadToken) return;
-      leagueContent.append(crossFixtureList(b.data.fixtures, selectedFixtureId, (f) => void pickEuropeanFixture(comp.id, f)));
-    } catch {
-      /* sin datos de la competición: solo cruce manual */
-    }
-  }
+  cross = own;
+  replaceChildren(formSlot, own.el);
+  replaceChildren(panel);
+  replaceChildren(homeSlot, h('section', { class: 'sheet' }, h('header', { class: 'sheet__head' }, h('h2', { class: 'title' }, comp.name), h('p', { class: 'hint' }, own.intro))));
+  if (!shown || shown.leagueId !== comp.id || !('cross' in shown)) return;
+  const req = shown.cross;
+  own.setDate(req.date);
+  await Promise.all([own.setSide('home', req.home), own.setSide('away', req.away)]);
+  if (cross === own) await showCross(comp.id, req);
 }
 
 /* --------------------------- Análisis de datos --------------------------- */
 
-function showAnalysis(info: LeagueInfo, token: number): void {
-  replaceChildren(leagueContent, coverageCard(analysisContext(), info.id, pickLeague));
-  void renderAnalysis(panel, info, analysisContext(), analysisState, () => token === loadToken, openForecast);
+async function showAnalysis(info: LeagueInfo, token: number): Promise<void> {
+  replaceChildren(formSlot);
+  setTitle(`Datos de ${info.name}`);
+  if (!analysisState) replaceChildren(panel, status('Cargando análisis de datos…'));
+  let view: typeof import('./ui/analysis/view');
+  try {
+    view = await import('./ui/analysis/view');
+  } catch {
+    if (token === loadToken) replaceChildren(panel, status('No se pudo cargar el análisis. Recarga la página para intentarlo de nuevo.', 'error'));
+    return;
+  }
+  if (token !== loadToken) return;
+  analysisState ??= view.defaultAnalysis();
+  if (view.isAnalysisTab(analysisTab)) analysisState.tab = analysisTab;
+  analysisTab = null;
+  if (stateLeagueId !== info.id) {
+    view.forgetLeague(analysisState);
+    if (stateLeagueId) analysisState.scope = 'liga';
+    stateLeagueId = info.id;
+  }
+  replaceChildren(homeSlot, view.coverageCard(analysisContext(), info.id, pickLeague));
+  await view.renderAnalysis(panel, info, analysisContext(), analysisState, () => token === loadToken, openForecast, () => writeUrl('replace'));
 }
+/** Liga a la que pertenece lo elegido en `analysisState`. */
+let stateLeagueId: string | null = null;
 
 /** Cambia de liga desde fuera del desplegable. */
 function pickLeague(id: string): void {
   selector?.setValue(id);
-  void changeLeague(id);
+  changeLeague(id);
+  window.scrollTo({ top: 0 });
 }
 
 /** Del comparador al pronóstico de ese mismo cruce. */
 function openForecast(r: ForecastRequest): void {
-  const date = todayLocal();
-  const fixture: Fixture = { id: `manual|${r.home}|${r.away}|${date}|`, date, home: r.home, away: r.away, referee: null, round: null };
-  lastChoice = { leagueId: r.leagueId, choice: { fixture, manual: true } };
+  shown = { leagueId: r.leagueId, choice: { fixture: manualFixture(r.home, r.away, todayLocal(), null), manual: true } };
   currentLeagueId = r.leagueId;
   selector?.setValue(r.leagueId);
   setMode('pronosticos');
@@ -337,24 +360,27 @@ function openForecast(r: ForecastRequest): void {
 }
 
 function syncMode(): void {
-  for (const b of modeButtons) b.setAttribute('aria-pressed', b.dataset.mode === mode ? 'true' : 'false');
+  for (const b of modeButtons) {
+    if (b.dataset.mode === mode) b.setAttribute('aria-current', 'page');
+    else b.removeAttribute('aria-current');
+  }
 }
 
 function setMode(next: Mode): void {
   if (next === mode) return;
   mode = next;
-  store.set(MODE_KEY, next);
   syncMode();
-  if (currentLeagueId) void selectLeague(currentLeagueId);
+  if (!currentLeagueId) return;
+  void selectLeague(currentLeagueId);
+  writeUrl('push');
 }
 
 /* ------------------------------ Selección ------------------------------ */
 
-async function changeLeague(id: string): Promise<void> {
-  lastChoice = null;
-  forgetLeague(analysisState);
-  analysisState.scope = 'liga';
-  await selectLeague(id);
+function changeLeague(id: string): void {
+  shown = null;
+  void selectLeague(id);
+  writeUrl('push');
 }
 
 async function selectLeague(id: string): Promise<void> {
@@ -362,48 +388,50 @@ async function selectLeague(id: string): Promise<void> {
   currentLeagueId = id;
   bundle = null;
   cross = null;
-  selectedFixtureId = null;
+  form = null;
   store.set(LEAGUE_KEY, id);
   const info = leagueById(id);
-  if (info && mode === 'analisis') {
-    showAnalysis(info, token);
-    return;
-  }
-  if (info && isEuropean(info)) {
-    await selectEuropean(info, token);
-    return;
-  }
-  replaceChildren(leagueContent, status('Cargando datos de la liga…'));
-  replaceChildren(panel, placeholder('Elige un partido', 'Selecciona un partido próximo o crea un enfrentamiento para ver el análisis.'));
+  if (!info) return;
+  if (mode === 'datos') return showAnalysis(info, token);
+  setTitle(info.name);
+  if (isEuropean(info)) return selectEuropean(info);
+  replaceChildren(panel);
+  replaceChildren(homeSlot, status('Cargando datos de la liga…'));
   try {
     const b = await loadLeague(id);
     if (token !== loadToken) return;
     bundle = b;
-    renderLeagueContent();
-    if (lastChoice?.leagueId === id) showFixture(lastChoice.choice);
+    form = matchForm(b.data, openFixture);
+    replaceChildren(formSlot, form.el);
+    if (shown?.leagueId === id && 'choice' in shown) restoreFixture(b, shown.choice);
+    renderHome();
   } catch (err) {
     if (token !== loadToken) return;
-    replaceChildren(leagueContent, status(err instanceof Error ? err.message : 'Error al cargar la liga.', 'error'));
+    replaceChildren(homeSlot, status(err instanceof Error ? err.message : 'Error al cargar la liga.', 'error'));
   }
 }
 
 async function start(): Promise<void> {
-  replaceChildren(leagueSlot, status('Cargando ligas…'));
-  replaceChildren(panel, placeholder('DataBall', 'Elige una liga para empezar.'));
+  replaceChildren(homeSlot, status('Cargando ligas…'));
   installShirtDefs();
+  // La liga más probable se pide ya, sin esperar a la lista de ligas (loadLeague la guarda)
+  const asked = parseRoute(location.search);
+  const guess = asked.league ?? store.get(LEAGUE_KEY) ?? 'esp-1';
+  if (asked.mode === 'pronosticos' && !guess.startsWith('uefa-')) loadLeague(guess).catch(() => undefined);
   try {
     [leagues, analysisIndex] = await Promise.all([loadLeagues(), loadAnalysisIndex(), loadKits()]);
   } catch (err) {
-    replaceChildren(leagueSlot, status(err instanceof Error ? err.message : 'Error al cargar las ligas.', 'error'));
+    replaceChildren(homeSlot, status(err instanceof Error ? err.message : 'Error al cargar las ligas.', 'error'));
     return;
   }
+  const valid = (id: string | null) => leagues.some((l) => l.id === id && (l.matchCount > 0 || isEuropean(l)));
   const saved = store.get(LEAGUE_KEY);
-  const valid = (id: string | null) => !!id && leagues.some((l) => l.id === id && (l.matchCount > 0 || isEuropean(l)));
-  const initial = valid(saved) ? saved : valid('esp-1') ? 'esp-1' : (leagues.find((l) => l.matchCount > 0)?.id ?? null);
-  selector = leagueSelector(leagues, initial, analysisIndex, (id) => void changeLeague(id));
+  defaultLeagueId = valid(saved) ? saved : valid('esp-1') ? 'esp-1' : (leagues.find((l) => l.matchCount > 0)?.id ?? null);
+  const initial = applyRoute(parseRoute(location.search));
+  selector = leagueSelector(leagues, initial, analysisIndex, changeLeague);
   replaceChildren(leagueSlot, selector.el);
   if (initial) void selectLeague(initial);
-  else replaceChildren(leagueContent, status('No hay ligas con datos todavía.'));
+  else replaceChildren(homeSlot, status('No hay ligas con datos todavía.'));
 }
 
 syncMode();

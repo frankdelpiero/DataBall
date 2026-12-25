@@ -12,7 +12,7 @@ import {
   type SectionKey,
 } from '../../analysis/metrics';
 import { fmt, ranking, scatter, type Tone } from '../charts';
-import { crest, statTile } from '../components';
+import { crest } from '../components';
 import { clearMatchColors, teamPaint } from '../teamColors';
 import { h } from '../dom';
 import {
@@ -154,14 +154,14 @@ export function exploreView(leagues: LoadedLeague[], st: ExploreState, set: (cha
     headlines(rows, st),
     block(
       reading?.title ?? `${my.label} frente a ${mx.label}`,
-      reading?.hint ?? 'Las líneas discontinuas marcan la media y dividen el gráfico en cuatro cuadrantes.',
+      'Las líneas discontinuas son la media.',
       h(
         'div',
         { class: 'chips', role: 'group', 'aria-label': 'Lecturas preparadas' },
         readings.map((r) =>
           h(
             'button',
-            { type: 'button', class: 'euro-chip', 'aria-pressed': r === reading ? 'true' : 'false', onclick: () => set({ x: r.x, y: r.y }) },
+            { type: 'button', class: 'chip', 'aria-pressed': r === reading ? 'true' : 'false', onclick: () => set({ x: r.x, y: r.y }) },
             r.title,
           ),
         ),
@@ -189,10 +189,11 @@ export function exploreView(leagues: LoadedLeague[], st: ExploreState, set: (cha
         tone,
         color: (o) => teamPaint(o.team),
         tip: tipOf([mx, my], st.per90),
+        zones: reading?.zones,
         labels: players ? 16 : 24,
         onPick: (o) => set({ highlight: o.id === st.highlight ? '' : o.id }),
       }),
-      hints.length ? h('p', { class: 'muted small', style: 'margin:0' }, hints.join(' ')) : null,
+      hints.length ? h('p', { class: 'hint' }, hints.join(' ')) : null,
     ),
     block(
       'Clasificación por métrica',
@@ -215,24 +216,36 @@ export function exploreView(leagues: LoadedLeague[], st: ExploreState, set: (cha
   ];
 }
 
-/** Quién encabeza las métricas clave de la sección. */
+/** Quién encabeza las métricas clave de la sección, en una lista. */
 function headlines(rows: Row[], st: ExploreState): HTMLElement {
-  const tiles = HEADLINES[st.level][st.section].flatMap((k) => {
+  const items = HEADLINES[st.level][st.section].flatMap((k) => {
     const m = catalogOf(st.level)[k];
     const least = !!m.lowerBetter && !MOST_WANTED.has(k);
     const sorted = sortBy(rows, m, st.per90, least);
     if (!sorted.length) return [];
     const label = labelOf(m, st.per90);
     const avg = fmt(mean(sorted.map((o) => valueOf(o, m, st.per90))), axisOf(m, st.per90).decimals);
-    const tile = statTile(
-      `${least ? 'Menos' : 'Más'} ${label.startsWith('x') ? label : label[0].toLowerCase() + label.slice(1)}`,
-      sorted[0].name,
-      `${textOf(sorted[0], m, st.per90)} (media ${avg})`,
-    );
-    tile.classList.add('stat-tile--name');
-    return [tile];
+    return [
+      h(
+        'tr',
+        null,
+        h('th', { scope: 'row' }, `${least ? 'Menos' : 'Más'} ${/^(x|%)/.test(label) ? label : label[0].toLowerCase() + label.slice(1)}`),
+        h('td', { class: 'is-name' }, sorted[0].name),
+        h('td', { class: 'is-likely' }, textOf(sorted[0], m, st.per90)),
+        h('td', null, avg),
+      ),
+    ];
   });
-  return h('div', { class: 'grid-4' }, tiles);
+  return h(
+    'div',
+    { class: 'table-wrap' },
+    h(
+      'table',
+      { class: 'table table--leaders' },
+      h('thead', null, h('tr', null, ['Quién lidera', st.level === 'players' ? 'Jugador' : 'Equipo', 'Valor', 'Media'].map((x) => h('th', { scope: 'col' }, x)))),
+      h('tbody', null, items),
+    ),
+  );
 }
 
 function table(rows: Row[], st: ExploreState, sub: (o: Row) => string | null, set: (c: Partial<ExploreState>) => void): HTMLElement {

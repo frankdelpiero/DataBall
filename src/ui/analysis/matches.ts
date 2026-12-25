@@ -1,9 +1,9 @@
 /** Partidos ya jugados: ficha del encuentro, nube con ejes a elegir y victorias "con menos peligro". */
 import type { AnalysisMatch, Pair } from '../../types';
 import { mirror, ranking, scatter, fmt, type MirrorRow } from '../charts';
-import { crest } from '../components';
+import { block as section, board } from '../components';
 import { h } from '../dom';
-import { clearMatchColors } from '../teamColors';
+import { setMatchColors } from '../teamColors';
 import { block, dayMonth, fullDate, selectField, type LoadedLeague, type Option } from './shared';
 
 type StatKey = 'goals' | 'xg' | 'shots' | 'onTarget' | 'corners' | 'fouls' | 'yellow' | 'red';
@@ -56,31 +56,23 @@ function sheet({ m, league }: Game): HTMLElement {
       textB: fmt(m[k][1], STATS[k].decimals),
       lowerBetter: group === 'Miscelánea',
     }));
-  const team = (name: string) => h('div', { class: 'board__team' }, crest(name), h('span', { class: 'board__name' }, name));
-  const half = m.halfTime[0] === null ? '' : ` · Al descanso, ${m.halfTime[0]}–${m.halfTime[1]}`;
+  setMatchColors(m.home, m.away);
   return h(
     'section',
-    { class: 'card stack' },
-    h('p', { class: 'match-head__meta', style: 'margin:0' }, `${league.info.name} · ${fullDate(m.date)}${half}`),
+    { class: 'match-head' },
     h(
       'div',
-      { class: 'board' },
-      team(m.home),
-      h(
-        'div',
-        { class: 'board__center' },
-        h('div', { class: 'board__xg' }, h('span', null, String(m.goals[0])), h('span', { class: 'board__xg-dash' }, '–'), h('span', null, String(m.goals[1]))),
-        h('span', { class: 'board__label' }, 'Resultado'),
-      ),
-      team(m.away),
+      { class: 'match-head__meta' },
+      h('p', null, h('strong', null, league.info.name), h('span', null, fullDate(m.date))),
+      m.halfTime[0] === null ? null : h('p', null, h('span', null, `Al descanso, ${m.halfTime[0]}–${m.halfTime[1]}`)),
     ),
-    h('p', { class: 'an-hint', style: 'text-align:center' }, verdict(m)),
-    ...['Ofensiva', 'Miscelánea'].map((g) => h('div', null, h('h3', { class: 'card__title', style: 'margin-bottom:4px' }, g), mirror(rows(g)))),
+    board({ home: m.home, away: m.away, values: [String(m.goals[0]), String(m.goals[1])], label: 'Resultado' }),
+    h('p', { class: 'verdict' }, verdict(m)),
+    h('div', { class: 'cols' }, ['Ofensiva', 'Miscelánea'].map((g) => section(g, mirror(rows(g))))),
   );
 }
 
 export function matchesView(leagues: LoadedLeague[], st: MatchesState, set: (c: Partial<MatchesState>) => void): HTMLElement[] {
-  clearMatchColors();
   const all = leagues
     .flatMap((league) => league.data.matches.map((m): Game => ({ id: `${league.info.id}|${m.date}|${m.home}`, m, league })))
     .sort((a, b) => b.m.date.localeCompare(a.m.date));
@@ -125,7 +117,7 @@ export function matchesView(leagues: LoadedLeague[], st: MatchesState, set: (c: 
         x: axis(st.x),
         y: axis(st.y),
         name: title,
-        tone: (g) => (g === current ? 'hl' : 'a'),
+        tone: (g) => (g === current ? 'hl' : 'rest'),
         tip: (g) => [
           ...[...new Set([st.x, st.y])].map((k): [string, string] => [STATS[k].label, fmt(sum(g.m[k]), STATS[k].decimals)]),
           [fullDate(g.m.date), ''],
@@ -142,7 +134,7 @@ export function matchesView(leagues: LoadedLeague[], st: MatchesState, set: (c: 
         value: (x) => x.gap,
         decimals: 2,
         name: (x) => title(x.g),
-        tone: () => 'a',
+        tone: () => 'x',
         tip: (x) => [[`xG ${x.g.m.home}`, fmt(x.g.m.xg[0], 2)], [`xG ${x.g.m.away}`, fmt(x.g.m.xg[1], 2)], [fullDate(x.g.m.date), '']],
       }),
     ),

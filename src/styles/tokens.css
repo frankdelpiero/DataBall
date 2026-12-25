@@ -1,163 +1,83 @@
 /*
- * Tokens de diseño: azul noche a negro. Oscuro por defecto; claro con data-theme="light".
- * Colores por mercado: goles = azul, córners = cian, tarjetas = amarillo.
+ * Tokens de diseño. Los nombres dicen para qué sirve cada color, no cuál es.
+ * Solo los equipos traen colores fuertes (teamColors.ts); el amarillo queda para las tarjetas amarillas y los avisos.
  */
+
+/* Archivo (licencia OFL en assets/fonts): peso 400 para texto, 700 estrecha para cifras y títulos */
+@font-face {
+  font-family: 'Archivo';
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url('../assets/fonts/archivo-latin-ext.woff2') format('woff2');
+  unicode-range: U+D, U+100-130, U+132-151, U+154-17F, U+18F, U+192, U+19D, U+1A0-1A1, U+1AF-1B0, U+1C4-1DC, U+1E6-1E7, U+1EA-1EB, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+259, U+272, U+2B9-2BA, U+2BC, U+2C7, U+2C9, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E24-1E25, U+1E62-1E63, U+1E6C-1E6D, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BC-20BD, U+2113;
+}
+@font-face {
+  font-family: 'Archivo';
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url('../assets/fonts/archivo-latin.woff2') format('woff2');
+  unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF;
+}
+
 :root {
+  color-scheme: light;
+
+  --color-fondo: #f4f6f5;
+  --color-superficie: #ffffff;
+  --color-texto: #111614;
+  --color-texto-suave: #55605a;
+  --color-linea: #d5dad7;
+  --color-linea-fuerte: #87928c;
+  --color-marca: #0f5c3f;
+  --color-marca-hover: #0b4730;
+  --color-marca-suave: #e6efea;
+  --color-sobre-marca: #ffffff;
+  /* Barras y marcas que no son de un equipo */
+  --color-dato: #0f5c3f;
+  --color-contexto: #a9b2ad;
+  --color-pista: #e6eae8;
+  --color-aviso: #f2b705;
+  --color-error: #b3261e;
+
+  /* Escala fija de texto */
+  --texto-s: 13px;
+  --texto-m: 15px;
+  --texto-l: 18px;
+  --texto-xl: 24px;
+  --texto-xxl: 48px;
+  --estrecha: 78%;
+  --fuente: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --radio: 4px;
+  --radio-s: 2px;
+  --alto-control: 42px;
+  --margen: 24px;
+}
+
+:root[data-theme='dark'] {
   color-scheme: dark;
 
-  /* Fondo (degradado azul → negro) y superficies */
-  --bg: #04060c;
-  --page-gradient: linear-gradient(180deg, #0d2257 0px, #0a1738 260px, #060b1a 620px, #030408 100%);
-  --surface: #0b1120;
-  --surface-solid: #0d1424;
-  --surface-2: #111a2e;
-  --surface-3: #1a2540;
-  --border: #1c2744;
-  --border-strong: #2e3f6b;
-  --input-bg: #0f182b;
-  --sidebar-bg: #070b15;
-
-  /* Cabecera */
-  --header-1: #12337f;
-  --header-2: #05070f;
-  --header-text: #ffffff;
-
-  /* Texto */
-  --text: #f3f6fc;
-  --text-2: #b3bdd4;
-  --text-3: #8491ad;
-
-  /* Acentos */
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --brand: #6ea8ff;
-  --green: #4f8cff;
-  --green-2: #7aa9ff;
-  --green-text: #8fb8ff;
-  --green-soft: rgba(79, 140, 255, 0.14);
-  --cyan: #22d3ee;
-  --cyan-2: #67e8f9;
-  --cyan-text: #67e8f9;
-  --cyan-soft: rgba(34, 211, 238, 0.12);
-  --amber: #facc15;
-  --amber-2: #fde047;
-  --amber-text: #fde047;
-  --amber-soft: rgba(250, 204, 21, 0.12);
-  --violet: #dbe4f5;
-  --violet-2: #ffffff;
-  --violet-text: #e6ecfa;
-  --violet-soft: rgba(219, 228, 245, 0.1);
-  --slate: #55617d;
-  --red-text: #ff8a80;
-  --red-soft: rgba(255, 99, 88, 0.14);
-  --gold: #fde047;
-
-  --accent: var(--green);
-  --accent-soft: var(--green-soft);
-  --on-accent: #ffffff;
-  --track: #1d2845;
-
-  /* Forma */
-  --radius: 8px;
-  --radius-md: 6px;
-  --radius-sm: 6px;
-  --shadow: none;
-  --shadow-hover: 0 8px 22px -12px rgba(0, 0, 0, 0.9);
-  --blur: none;
-
-  /* Tipografía */
-  --font: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-display: var(--font);
-
-  --focus: 0 0 0 3px rgba(110, 168, 255, 0.6);
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --t-fast: 160ms;
+  --color-fondo: #101512;
+  --color-superficie: #18201b;
+  --color-texto: #eef2ef;
+  --color-texto-suave: #a5b0aa;
+  --color-linea: #2b362f;
+  --color-linea-fuerte: #6b7871;
+  --color-marca: #5fbf93;
+  --color-marca-hover: #7dcfa8;
+  --color-marca-suave: #22312a;
+  --color-sobre-marca: #101512;
+  --color-dato: #5fbf93;
+  --color-contexto: #5d6963;
+  --color-pista: #2b362f;
+  --color-error: #ff9a91;
 }
 
-:root[data-theme='light'] {
-  color-scheme: light;
-  --sidebar-bg: #e6eaf2;
-  --header-1: #12337f;
-  --header-2: #05070f;
-  --header-text: #ffffff;
-  --brand: #8fb8ff;
-
-  --bg: #eef1f7;
-  --page-gradient: linear-gradient(180deg, #dbe5fb 0px, #eef1f7 420px);
-  --surface: #ffffff;
-  --surface-solid: #ffffff;
-  --surface-2: #f4f6fb;
-  --surface-3: #e8ecf5;
-  --border: #dce2ee;
-  --border-strong: #b9c4da;
-  --input-bg: #ffffff;
-
-  --text: #0a1022;
-  --text-2: #434e68;
-  --text-3: #5d6882;
-
-  --primary: #1d4ed8;
-  --primary-hover: #1e40af;
-  --green: #1d4ed8;
-  --green-2: #2563eb;
-  --green-text: #1e40af;
-  --green-soft: rgba(29, 78, 216, 0.1);
-  --cyan: #0891b2;
-  --cyan-2: #06b6d4;
-  --cyan-text: #0e7490;
-  --cyan-soft: rgba(8, 145, 178, 0.12);
-  --amber: #ca8a04;
-  --amber-2: #eab308;
-  --amber-text: #854d0e;
-  --amber-soft: rgba(202, 138, 4, 0.13);
-  --violet: #0a1022;
-  --violet-2: #1f2a44;
-  --violet-text: #0a1022;
-  --violet-soft: rgba(10, 16, 34, 0.08);
-  --slate: #9aa5bd;
-  --red-text: #b91c1c;
-  --red-soft: rgba(220, 38, 38, 0.1);
-  --gold: #854d0e;
-
-  --accent: #1d4ed8;
-  --accent-soft: var(--green-soft);
-  --on-accent: #ffffff;
-  --track: #e3e8f2;
-
-  --shadow: 0 1px 3px rgba(10, 16, 34, 0.07);
-  --shadow-hover: 0 12px 28px -16px rgba(10, 16, 34, 0.35);
-  --focus: 0 0 0 3px rgba(29, 78, 216, 0.45);
-}
-
-/* Ámbitos de mercado: los componentes usan --m, --m2, --m-soft y --m-text. */
-:root,
-.m-goals {
-  --m: var(--green);
-  --m2: var(--green-2);
-  --m-soft: var(--green-soft);
-  --m-text: var(--green-text);
-}
-.m-corners {
-  --m: var(--cyan);
-  --m2: var(--cyan-2);
-  --m-soft: var(--cyan-soft);
-  --m-text: var(--cyan-text);
-}
-.m-cards {
-  --m: var(--amber);
-  --m2: var(--amber-2);
-  --m-soft: var(--amber-soft);
-  --m-text: var(--amber-text);
-}
-.m-violet {
-  --m: var(--violet);
-  --m2: var(--violet-2);
-  --m-soft: var(--violet-soft);
-  --m-text: var(--violet-text);
-}
-.m-neutral {
-  --m: var(--slate);
-  --m2: var(--slate);
-  --m-soft: var(--surface-3);
-  --m-text: var(--text-2);
+@media (max-width: 699px) {
+  :root {
+    --margen: 16px;
+    --alto-control: 44px;
+  }
 }

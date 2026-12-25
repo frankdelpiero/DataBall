@@ -4,14 +4,14 @@ const KEY = 'ap.theme';
 type Theme = 'light' | 'dark';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
-/** Tema actual: oscuro por defecto salvo que el usuario haya elegido el claro. */
+/** El script de index.html ya ha fijado el tema: el elegido o, si no hay, el del sistema. */
 function currentTheme(): Theme {
   return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
 }
 
-export function initTheme(): void {
-  const saved = store.get(KEY);
-  document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+/** Color de la barra del navegador en el móvil (--color-superficie). */
+function paintBrowserBar(theme: Theme): void {
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#ffffff' : '#18201b');
 }
 
 function icon(kind: Theme): SVGSVGElement {
@@ -43,13 +43,15 @@ function icon(kind: Theme): SVGSVGElement {
 
 /** Botón conmutador claro/oscuro (guarda la elección). */
 export function themeToggle(): HTMLButtonElement {
-  const btn = h('button', { type: 'button', class: 'btn btn--ghost theme-btn' });
+  const btn = h('button', { type: 'button', class: 'theme-btn' });
   const sync = () => {
     const dark = currentTheme() === 'dark';
-    const label = h('span', null, dark ? 'Tema claro' : 'Tema oscuro');
     while (btn.firstChild) btn.removeChild(btn.firstChild);
-    btn.append(icon(dark ? 'light' : 'dark'), label);
-    btn.setAttribute('aria-label', dark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
+    btn.append(icon(dark ? 'light' : 'dark'));
+    const label = dark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro';
+    btn.setAttribute('aria-label', label);
+    btn.title = label;
+    paintBrowserBar(currentTheme());
   };
   btn.addEventListener('click', () => {
     const next: Theme = currentTheme() === 'dark' ? 'light' : 'dark';

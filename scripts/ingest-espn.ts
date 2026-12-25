@@ -1,12 +1,13 @@
 /**
- * Rellena con ESPN los partidos recientes que football-data.co.uk aún no ha publicado.
+ * Rellena con ESPN los partidos recientes que football-data.co.uk aún no ha publicado y
+ * el calendario de los próximos 14 días (el CSV solo trae 2 o 3).
  *
  *   npx tsx scripts/ingest-espn.ts            → todas las ligas con código de ESPN
  *   npx tsx scripts/ingest-espn.ts esp-1      → solo esa liga
  *
  * Para cada liga busca los días entre el último partido del CSV de la temporada y ayer
  * (como mucho 21 días) y guarda los partidos terminados en
- * data/cache/espn-normalized/{leagueId}.json  { matches, fixtures: [] }.
+ * data/cache/espn-normalized/{leagueId}.json  { matches, fixtures }.
  * build-dataset los fusiona como las demás fuentes: si el CSV trae después el mismo
  * partido, manda el CSV y ESPN solo rellena huecos.
  *
@@ -16,13 +17,17 @@
  */
 
 import { existsSync, readFileSync } from 'node:fs';
-import type { Match } from '../src/types';
+import type { Fixture, Match } from '../src/types';
 import { LEAGUES, csvSeasonCode, seasonLabel, splitSeasonStart } from './leagues';
 import { ESPN, ESPN_ALIASES } from './lib/espn';
 import { dmyToIso, p, parseCsv, writeJson } from './lib/util';
 
 const SITE = 'https://site.api.espn.com/apis/site/v2/sports/soccer';
 const MAX_DAYS = 21;
+/** Días de calendario que se piden por delante. */
+const FIXTURE_DAYS = 14;
+/** Ligas que se consultan a la vez. */
+const THREADS = 5;
 const OUT_DIR = p('data', 'cache', 'espn-normalized');
 const only = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 
@@ -75,6 +80,26 @@ function lastCsvDate(csvCode: string): string | null {
   return last;
 }
 
+const teamName = (n: string) => ESPN_ALIASES[n] ?? n;
+
+/** Próximos partidos: ESPN rechaza los rangos de días, así que se piden los meses que abarcan la ventana. */
+async function upcoming(slug: string): Promise<Fixture[]> {
+  const now = Date.now();
+  const until = now + FIXTURE_DAYS * 86400000;
+  const months = [...new Set([now, until].map((t) => ymd(isoDay(new Date(t))).slice(0, 6)))];
+  const boards = await Promise.all(months.map((m) => get<{ events?: EspnEvent[] }>(`${SITE}/${slug}/scoreboard?dates=${m}`)));
+  return boards
+    .flatMap((b) => b?.events ?? [])
+    .filter((e) => e.status.type.name === 'STATUS_SCHEDULED' && Date.parse(e.date) > now && Date.parse(e.date) <= until)
+    .flatMap((e) => {
+      const side = (k: 'home' | 'away') => e.competitions[0]?.competitors.find((t) => t.homeAway === k)?.team.displayName;
+      const [home, away] = [side('home'), side('away')];
+      return home && away
+        ? [{ id: '', date: new Date(e.date).toISOString(), home: teamName(home), away: teamName(away), referee: null, round: null }]
+        : [];
+    });
+}
+
 async function league(id: string, slug: string): Promise<void> {
   const lg = LEAGUES.find((l) => l.id === id);
   if (!lg?.csvCode) return;
@@ -102,14 +127,13 @@ async function league(id: string, slug: string): Promise<void> {
       const stat = (teamId: string, name: string) =>
         int(sum?.boxscore?.teams?.find((t) => t.team.id === teamId)?.statistics?.find((s) => s.name === name)?.displayValue);
       const referee = sum?.gameInfo?.officials?.find((o) => /referee/i.test(o.position?.name ?? '') || !o.position)?.displayName ?? null;
-      const name = (n: string) => ESPN_ALIASES[n] ?? n;
       const date = e.date.slice(0, 10);
       matches.push({
         id: '',
         date,
         season: seasonLabel(lg, splitSeasonStart(new Date(`${date}T12:00:00Z`))),
-        home: name(h.team.displayName),
-        away: name(a.team.displayName),
+        home: teamName(h.team.displayName),
+        away: teamName(a.team.displayName),
         homeGoals: hg,
         awayGoals: ag,
         homeCorners: stat(h.team.id, 'wonCorners'),
@@ -126,12 +150,15 @@ async function league(id: string, slug: string): Promise<void> {
       });
     }
   }
-  writeJson(`${OUT_DIR}/${id}.json`, { generatedAt: new Date().toISOString(), source: 'ESPN', from: days[0] ?? null, matches, fixtures: [] });
-  console.log(`  ✓ ${id}: CSV hasta ${last} · ESPN ${days.length ? `${days[0]} → ${days[days.length - 1]}` : 'al día'} · ${matches.length} partidos nuevos`);
+  const fixtures = await upcoming(slug);
+  writeJson(`${OUT_DIR}/${id}.json`, { generatedAt: new Date().toISOString(), source: 'ESPN', from: days[0] ?? null, matches, fixtures });
+  console.log(`  ✓ ${id}: CSV hasta ${last} · ESPN ${days.length ? `${days[0]} → ${days[days.length - 1]}` : 'al día'} · ${matches.length} partidos nuevos · ${fixtures.length} próximos`);
 }
 
 console.log('ESPN · partidos recientes que faltan en football-data');
-for (const [id, slug] of Object.entries(ESPN)) {
-  if (only.length && !only.includes(id)) continue;
-  await league(id, slug);
-}
+const queue = Object.entries(ESPN).filter(([id]) => !only.length || only.includes(id));
+await Promise.all(
+  Array.from({ length: THREADS }, async () => {
+    for (let next = queue.shift(); next; next = queue.shift()) await league(...next);
+  }),
+);

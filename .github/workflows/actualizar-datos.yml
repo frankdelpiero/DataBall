@@ -1,4 +1,5 @@
-# Actualiza public/data cada lunes y sube el cambio; Netlify republica solo al detectar el commit.
+# Actualiza public/data cada lunes y sube el cambio al repositorio. Solo llega a la web si Netlify está
+# enlazado a GitHub; mientras no lo esté, publica scripts/weekly-update.ps1 (ver README).
 name: Actualizar datos
 
 on:

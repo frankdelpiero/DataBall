@@ -2,6 +2,7 @@
  * Equipaciones (colores de la camiseta de casa) y participantes de las competiciones UEFA.
  * Datos estáticos: public/data/kits.json y public/data/uefa/participants.json.
  */
+import { teamLabel } from './teamNames';
 import { normName } from './text';
 
 export type KitPattern = 'plain' | 'stripes' | 'hoops' | 'halves' | 'sash' | 'sleeves';
@@ -34,7 +35,7 @@ let participants: ParticipantsFile | null = null;
 
 async function optionalJson<T>(url: string): Promise<T | null> {
   try {
-    const res = await fetch(url, { cache: 'no-cache' });
+    const res = await fetch(url);
     if (!res.ok) return null;
     // El servidor de desarrollo puede devolver index.html para rutas inexistentes.
     if ((res.headers.get('content-type') ?? '').includes('text/html')) return null;
@@ -79,7 +80,7 @@ export function loadKits(): Promise<void> {
     if (kits) {
       for (const teams of Object.values(kits)) {
         if (!teams || typeof teams !== 'object') continue;
-        for (const [team, kit] of Object.entries(teams)) if (validKit(kit)) addKit(team, kit);
+        for (const [team, kit] of Object.entries(teams)) if (validKit(kit)) addKit(teamLabel(team), kit);
       }
     }
     if (parts && parts.competitions && typeof parts.competitions === 'object') {
@@ -87,6 +88,7 @@ export function loadKits(): Promise<void> {
       for (const list of Object.values(parts.competitions)) {
         if (!Array.isArray(list)) continue;
         for (const p of list) {
+          if (p.dataName) p.dataName = teamLabel(p.dataName);
           if (!validKit(p.kit)) {
             delete p.kit;
             continue;
@@ -125,20 +127,6 @@ export function hashColor(team: string): string {
 
 export function kitFor(team: string): Kit {
   return kitByName.get(team) ?? kitByNorm.get(normName(team)) ?? { primary: hashColor(team), secondary: '#ffffff', pattern: 'plain' };
-}
-
-/** Color representativo del equipo (para brillos y barras). */
-export function teamColor(team: string): string {
-  const k = kitFor(team);
-  // Si el color principal es casi blanco o casi negro, usar el secundario como acento.
-  const lum = luminance(k.primary);
-  if ((lum > 0.85 || lum < 0.03) && luminance(k.secondary) <= 0.85 && luminance(k.secondary) >= 0.03) return k.secondary;
-  return k.primary;
-}
-
-function luminance(hex: string): number {
-  const v = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
-  return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
 }
 
 /* --------------------------------- Camiseta --------------------------------- */

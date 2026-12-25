@@ -1,5 +1,5 @@
 /** Piezas comunes de las vistas de análisis: filas, controles y textos. */
-import type { AnalysisData, AnalysisLevel, AnalysisMatch, AnalysisPlayer, LeagueInfo, Pair } from '../../types';
+import type { AnalysisData, AnalysisMatch, AnalysisPlayer, LeagueInfo, Pair } from '../../types';
 import {
   PLAYER_METRICS,
   READINGS,
@@ -14,6 +14,7 @@ import {
   type Subject,
 } from '../../analysis/metrics';
 import { fmt, type Axis, type TipRow } from '../charts';
+import { block as section } from '../components';
 import { h, nextId, type Child } from '../dom';
 
 /** Equipo o jugador con lo necesario para pintarlo. */
@@ -63,16 +64,6 @@ export function toLoaded(info: LeagueInfo, data: AnalysisData): LoadedLeague {
   }));
   return league;
 }
-
-export const COVERAGE: Record<AnalysisLevel | 'no', { badge: string; text: string; detail: string }> = {
-  completo: { badge: 'badge badge--alta', text: 'Análisis completo', detail: 'Todas las métricas de equipos, jugadores y partidos.' },
-  parcial: {
-    badge: 'badge badge--media',
-    text: 'Análisis parcial',
-    detail: 'La fuente no publica intercepciones, duelos, centros ni otras métricas avanzadas de esta liga.',
-  },
-  no: { badge: 'badge badge--baja', text: 'Sin análisis de datos', detail: 'Solo pronósticos: faltan xG por partido o estadísticas de jugadores en nuestras fuentes.' },
-};
 
 /* ------------------------------- Valores -------------------------------- */
 
@@ -165,17 +156,7 @@ export const sectionPicker = (value: SectionKey, onChange: (s: SectionKey) => vo
 export const per90Picker = (per90: boolean, onChange: (v: boolean) => void) =>
   segmented('Valores', { si: 'Por 90 min', no: 'Totales' }, per90 ? 'si' : 'no', (v) => onChange(v === 'si'));
 
-/** Tarjeta con título y explicación. */
+/** Bloque con título y explicación. */
 export function block(title: string, hint: string | null, ...children: (Child | Child[])[]): HTMLElement {
-  return h(
-    'section',
-    { class: 'card stack' },
-    h(
-      'div',
-      null,
-      h('h3', { class: 'card__title', style: 'margin:0' }, title),
-      hint ? h('p', { class: 'an-hint', style: 'margin-top:6px' }, hint) : null,
-    ),
-    ...children,
-  );
+  return section(title, hint ? h('p', { class: 'hint' }, hint) : null, ...children);
 }

@@ -14,7 +14,6 @@ import {
 } from '../../analysis/metrics';
 import type { AnalysisMatch, Pair } from '../../types';
 import { columns, empty, gauge, legend, lines, mirror, radar, ranking, scatter, withTip, type LineSeries, type MirrorRow, type TipRow, type Tone } from '../charts';
-import { crest, statTile } from '../components';
 import { h } from '../dom';
 import { num1, num2 } from '../format';
 import { setMatchColors } from '../teamColors';
@@ -50,37 +49,33 @@ const total = (o: Row, k: string) => o.stats[k] ?? 0;
 
 /* -------------------------------- Equipos ------------------------------- */
 
-function teamCard(t: Row, tone: Tone): HTMLElement {
-  const run = matchesOf(t)
-    .slice(-5)
-    .map((m) => {
-      const [own, rival] = seenBy(m, t.name, m.goals) as [number, number];
-      const r = own > rival ? 'G' : own < rival ? 'P' : 'E';
-      return h('i', { class: `is-${r.toLowerCase()}`, ...withTip(`${m.home} ${m.goals[0]}–${m.goals[1]} ${m.away}`, [[dayMonth(m.date), '']]) }, r);
-    });
+/** La temporada de los dos equipos, en una tabla. */
+function seasonTable(a: Row, b: Row): HTMLElement {
+  const run = (t: Row) =>
+    matchesOf(t)
+      .slice(-5)
+      .map((m) => {
+        const [own, rival] = seenBy(m, t.name, m.goals) as [number, number];
+        const r = own > rival ? 'G' : own < rival ? 'P' : 'E';
+        return h('i', { class: `is-${r.toLowerCase()}`, ...withTip(`${m.home} ${m.goals[0]}–${m.goals[1]} ${m.away}`, [[dayMonth(m.date), '']]) }, r);
+      });
+  const row = (t: Row, tone: Tone) =>
+    h(
+      'tr',
+      null,
+      h('th', { scope: 'row' }, h('i', { class: `swatch is-${tone}` }), t.name, a.league === b.league ? null : h('small', null, t.league.info.name), h('span', { class: 'form-run' }, run(t))),
+      [ordinal(t.rank), String(t.points), `${total(t, 'g')}-${total(t, 'e')}-${total(t, 'p')}`, `${total(t, 'gf')}–${total(t, 'gc')}`, `${num1(total(t, 'xgf'))}–${num1(total(t, 'xgc'))}`].map((v) => h('td', null, v)),
+    );
   return h(
-    'section',
-    { class: `card team-card is-${tone}` },
+    'div',
+    { class: 'table-wrap' },
     h(
-      'div',
-      { class: 'team-card__head' },
-      crest(t.name, 'sm'),
-      h(
-        'div',
-        null,
-        h('div', { class: 'team-card__name' }, t.name),
-        h('div', { class: 'muted small' }, `${t.league.info.name} · ${t.n90} partidos: ${total(t, 'g')} G, ${total(t, 'e')} E, ${total(t, 'p')} P`),
-      ),
+      'table',
+      { class: 'table' },
+      h('caption', { class: 'sr-only' }, 'Temporada de los dos equipos y sus últimos cinco partidos'),
+      h('thead', null, h('tr', null, ['Equipo y últimos cinco', 'Puesto', 'Puntos', 'G\u2060-\u2060E\u2060-\u2060P', 'Goles', 'xG'].map((x) => h('th', { scope: 'col' }, x)))),
+      h('tbody', null, row(a, 'a'), row(b, 'b')),
     ),
-    h(
-      'div',
-      { class: 'stat-tiles' },
-      statTile('Puesto', ordinal(t.rank)),
-      statTile('Puntos', String(t.points)),
-      statTile('Goles', `${total(t, 'gf')}–${total(t, 'gc')}`),
-      statTile('xG', `${num1(total(t, 'xgf'))}–${num1(total(t, 'xgc'))}`),
-    ),
-    h('div', { class: 'form-run' }, 'Últimos cinco', run),
   );
 }
 
@@ -105,7 +100,7 @@ function duels(attack: Row, defence: Row): HTMLElement {
   return h(
     'div',
     null,
-    h('h4', { class: 'section-title', style: 'margin:6px 0 4px' }, `Ataque ${attack.name} contra defensa ${defence.name}`),
+    h('h4', null, `Ataque ${attack.name} contra defensa ${defence.name}`),
     h(
       'div',
       { class: 'table-wrap' },
@@ -175,7 +170,7 @@ export function compareView(a: Row, b: Row, st: CompareState, set: (c: Partial<C
     .map((m): MirrorRow => {
       const tip = (t: Row, tone: Tone): TipRow => {
         const r = standing(t, t.league.teams, m);
-        return [t.name, `${textOf(t, m, st.per90)} · ${r ? `${ordinal(r.rank)} de ${r.of}` : 'sin dato'}`, tone];
+        return [t.name, `${textOf(t, m, st.per90)}${r ? ` (${ordinal(r.rank)} de ${r.of})` : ''}`, tone];
       };
       return {
         label: m.label,
@@ -239,42 +234,54 @@ export function compareView(a: Row, b: Row, st: CompareState, set: (c: Partial<C
       ? 'Todavía no se han enfrentado en liga esta temporada.'
       : 'Datos de la liga de cada equipo.';
 
-  return [
-    h('div', { class: 'grid-2' }, teamCard(a, 'a'), teamCard(b, 'b')),
-    h('div', { class: 'an-filters' }, sectionPicker(st.section, goTo), per90Picker(st.per90, (per90) => set({ per90 }))),
-    block(
+  const index: [string, HTMLElement][] = [];
+  /** Bloque que además figura en el índice. */
+  const part = (name: string, ...args: Parameters<typeof block>) => {
+    const el = block(...args);
+    index.push([name, el]);
+    return el;
+  };
+  const content = [
+    seasonTable(a, b),
+    part(
+      'Cara a cara',
       `Cara a cara: ${section}`,
-      'En negrita, quién sale mejor. Pasa por encima de una fila para ver el puesto de cada uno en su liga.',
+      'En negrita, quién sale mejor. La raya central es el reparto a partes iguales.',
+      h('div', { class: 'an-filters' }, sectionPicker(st.section, goTo), per90Picker(st.per90, (per90) => set({ per90 }))),
       mirrorRows.length ? h('div', null, legend(both), mirror(mirrorRows)) : empty('Esta liga no publica datos de esta sección.'),
     ),
     h(
       'div',
-      { class: 'grid-2' },
-      block(
+      { class: 'cols' },
+      part(
+        'Perfil',
         'Perfil de juego',
         'Percentil dentro de su liga: en el borde, el mejor. En los datos en contra, cuanto más fuera, menos concede.',
         radar({ axes: axes.map((m) => m.label), series: [profile(a, 'a'), profile(b, 'b')] }),
       ),
-      block(
+      part(
+        'Goleadores',
         'Goleadores y asistentes',
         'Totales de la temporada en liga.',
         h('div', { class: 'tops' }, best(a, 'a', 'gol'), best(b, 'b', 'gol')),
-        h('h4', { class: 'section-title', style: 'margin:4px 0 0' }, 'Asistencias'),
+        h('h4', null, 'Asistencias'),
         h('div', { class: 'tops' }, best(a, 'a', 'ast'), best(b, 'b', 'ast')),
       ),
     ),
-    block(
+    part(
+      'Paradas',
       'Porcentaje de paradas',
       leagues.length > 1 ? 'La raya marca la media de las dos ligas.' : 'La raya marca la media de la liga.',
       h('div', { class: 'gauges' }, dial(a, 'a'), dial(b, 'b')),
     ),
-    block(
+    part(
+      'Ataque y defensa',
       'Dónde puede decidirse el partido',
       'Cruza lo que genera cada ataque con lo que concede la defensa rival. Entre paréntesis, el puesto en su liga (1.º es el mejor). Hay ventaja si la diferencia de percentil supera 25 puntos.',
-      duels(a, b),
-      duels(b, a),
+      h('div', { class: 'cols' }, duels(a, b), duels(b, a)),
     ),
-    block(
+    part(
+      'Jugadores',
       `Jugadores de ambos equipos: ${section}`,
       st.per90 ? `Elige los dos ejes. Solo jugadores con ${MIN_MINUTES} minutos o más.` : 'Elige los dos ejes.',
       h(
@@ -298,7 +305,8 @@ export function compareView(a: Row, b: Row, st: CompareState, set: (c: Partial<C
         }),
       ),
     ),
-    block(
+    part(
+      'Destacados',
       'Los más destacados',
       null,
       h('div', { class: 'an-filters' }, selectField('Métrica', options, st.rank, (rank) => set({ rank }))),
@@ -316,7 +324,8 @@ export function compareView(a: Row, b: Row, st: CompareState, set: (c: Partial<C
         }),
       ),
     ),
-    block(
+    part(
+      'Faltas',
       second === PLAYER_METRICS.inter ? 'Faltas e intercepciones por jugador' : 'Faltas y entradas ganadas por jugador',
       'Los que más faltas cometen entre los dos equipos, en totales.',
       columns({
@@ -328,14 +337,16 @@ export function compareView(a: Row, b: Row, st: CompareState, set: (c: Partial<C
         ],
       }),
     ),
-    block(
+    part(
+      'Forma',
       'Estado de forma',
       'Diferencia de xG (a favor menos en contra), media de los últimos cinco partidos. Por encima de cero, genera más de lo que concede.',
       lines({ series: [xgForm(a, 'a'), xgForm(b, 'b')], xLabel: 'Partido', yLabel: 'Diferencia de xG', decimals: 2 }),
     ),
-    block(
+    part(
+      'En su liga',
       'Peligro ofensivo y contención',
-      'xG por partido. Abajo a la derecha: crea mucho y concede poco.',
+      'xG por partido de todos los equipos.',
       scatter({
         rows: rivals,
         x: axisOf(TEAM_METRICS.xgf, true),
@@ -343,10 +354,12 @@ export function compareView(a: Row, b: Row, st: CompareState, set: (c: Partial<C
         name: (o) => o.name,
         tone: (o) => (o === a ? 'a' : o === b ? 'b' : 'rest'),
         tip: tipOf([TEAM_METRICS.xgf, TEAM_METRICS.xgc, TEAM_METRICS.gf, TEAM_METRICS.gc], true),
+        zones: ['Crea poco, concede mucho', 'Crea y concede', 'Crea poco, concede poco', 'Crea mucho, concede poco'],
         labels: 14,
       }),
     ),
-    block(
+    part(
+      'Casa y fuera',
       'En casa y fuera',
       directText,
       h(
@@ -365,4 +378,15 @@ export function compareView(a: Row, b: Row, st: CompareState, set: (c: Partial<C
       ),
     ),
   ];
+  const [season, ...rest] = content;
+  return [season, indexNav(index), ...rest];
+}
+
+/** Índice fijo de la página: la comparación es larga, sobre todo en el móvil. */
+function indexNav(items: [string, HTMLElement][]): HTMLElement {
+  return h(
+    'nav',
+    { class: 'index', 'aria-label': 'Ir a' },
+    items.map(([name, el]) => h('button', { type: 'button', onclick: () => el.scrollIntoView({ behavior: 'smooth', block: 'start' }) }, name)),
+  );
 }

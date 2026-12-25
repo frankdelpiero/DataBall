@@ -1,97 +1,79 @@
 /** Componentes reutilizables de la vista de partido. */
 import type { MarketLine, Prediction, TeamSplit } from '../types';
 import { recommend, type Recommendation } from '../model/recommend';
-import { h, nextId } from './dom';
-import { hit, level, line, num2, pct } from './format';
+import { h, nextId, type Child } from './dom';
+import { hit, line, num2, pct } from './format';
 import { shirtSvg } from './kits';
 
-export type Market = 'goals' | 'corners' | 'cards' | 'violet' | 'neutral';
+/** Un solo color para los datos; el amarillo se reserva para las tarjetas amarillas. */
+export type Tint = 'dato' | 'amarillas';
 
-/** Clase CSS que fija las variables de color del mercado (--m, --m2…). */
-export function marketClass(m: Market): string {
-  return `m-${m}`;
+/** Bloque de contenido: título y cuerpo, separado del anterior por una línea. */
+export function block(title: string, ...children: (Child | Child[])[]): HTMLElement {
+  return h('section', { class: 'block' }, h('h3', { class: 'block__title' }, title), ...children);
 }
 
-/** Fila con barra de probabilidad (degradado del mercado) + porcentaje. */
-export function probRow(label: string, p: number, opts: { market?: Market } = {}): HTMLElement {
+/** Fila con etiqueta, barra y porcentaje. */
+export function probRow(label: string, p: number, tint: Tint = 'dato'): HTMLElement {
   const width = Math.max(0, Math.min(1, p)) * 100;
   return h(
     'div',
-    { class: `prob lvl-${level(p)}${opts.market ? ` ${marketClass(opts.market)}` : ''}` },
+    { class: `prob is-${tint}` },
     h('span', { class: 'prob__label' }, label),
-    h('span', { class: 'prob__value' }, pct(p)),
     h(
       'div',
       { class: 'prob__track', role: 'meter', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': Math.round(width), 'aria-label': `${label}: ${pct(p)}` },
       h('div', { class: 'prob__fill', style: `width:${width.toFixed(1)}%` }),
     ),
+    h('span', { class: 'prob__value' }, pct(p)),
   );
 }
 
-export function statTile(label: string, value: string, sub?: string, opts: { total?: boolean } = {}): HTMLElement {
-  return h(
-    'div',
-    { class: opts.total ? 'stat-tile stat-tile--total' : 'stat-tile' },
-    h('div', { class: 'stat-tile__label' }, label),
-    h('div', { class: 'stat-tile__value' }, value),
-    sub ? h('div', { class: 'stat-tile__label' }, sub) : null,
-  );
+export function statTile(label: string, value: string): HTMLElement {
+  return h('div', { class: 'figure' }, h('dt', null, label), h('dd', null, value));
 }
 
-const SVG_NS = 'http://www.w3.org/2000/svg';
-function svgEl(tag: string, attrs: Record<string, string>): SVGElement {
-  const el = document.createElementNS(SVG_NS, tag);
-  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
-  return el;
+/** Cifras sueltas en línea: etiqueta pequeña y número grande. */
+export function figures(items: [string, string][]): HTMLElement {
+  return h('dl', { class: 'figures' }, items.map(([l, v]) => statTile(l, v)));
 }
-
-/** Indicador circular (anillo SVG) con animación de llenado (CSS, respeta reduced-motion). */
-export function ringCard(label: string, p: number | null, market: Market, sub?: string): HTMLElement {
-  const r = 42;
-  const c = 2 * Math.PI * r;
-  const v = p === null || !Number.isFinite(p) ? 0 : Math.max(0, Math.min(1, p));
-  const gid = nextId('ring-grad');
-  const svg = svgEl('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true', focusable: 'false' });
-  const defs = svgEl('defs', {});
-  const grad = svgEl('linearGradient', { id: gid, x1: '0', y1: '0', x2: '1', y2: '1' });
-  grad.append(svgEl('stop', { offset: '0%', class: 'ring__stop1' }), svgEl('stop', { offset: '100%', class: 'ring__stop2' }));
-  defs.append(grad);
-  const track = svgEl('circle', { cx: '50', cy: '50', r: String(r), class: 'ring__track', 'stroke-width': '9' });
-  const val = svgEl('circle', {
-    cx: '50',
-    cy: '50',
-    r: String(r),
-    class: 'ring__val',
-    'stroke-width': '9',
-    stroke: `url(#${gid})`,
-    transform: 'rotate(-90 50 50)',
-    'stroke-dasharray': c.toFixed(2),
-    'stroke-dashoffset': (c * (1 - v)).toFixed(2),
-    style: `--ring-c:${c.toFixed(2)}`,
-  });
-  svg.append(defs, track);
-  if (p !== null) svg.append(val);
-  return h(
-    'section',
-    { class: `card ring-card ${marketClass(market)}`, role: 'img', 'aria-label': `${label}: ${p === null ? 'sin datos' : pct(p)}` },
-    h('div', { class: 'ring' }, svg, h('span', { class: 'ring__center' }, p === null ? '—' : pct(p))),
-    h('div', { class: 'ring__label' }, label),
-    sub ? h('div', { class: 'ring__sub' }, sub) : null,
-  );
-}
-
-/* ------------------------------- Escudos ------------------------------- */
-
-export { teamColor } from './kits';
 
 /** Camiseta con los colores del equipo (sustituye al escudo). */
 export function crest(team: string, size: 'md' | 'sm' | 'xs' = 'md'): HTMLElement {
-  const el = h('span', { class: `shirt shirt--${size}`, title: team, 'aria-hidden': 'true' });
+  const el = h('span', { class: `shirt shirt--${size}`, 'aria-hidden': 'true' });
   el.append(shirtSvg(team));
   return el;
 }
 
-/** Tabla de histórico estilo AdamChoi: local en casa / visitante fuera. */
+/** Marcador: equipos, dos cifras y el rótulo que dice qué son. En móvil, un equipo por fila. */
+export function board(o: {
+  home: string;
+  away: string;
+  homeOrigin?: string | null;
+  awayOrigin?: string | null;
+  values: [string, string];
+  label: string;
+}): HTMLElement {
+  const team = (side: 'home' | 'away', name: string, origin?: string | null) =>
+    h(
+      'div',
+      { class: `board__team board__team--${side}` },
+      crest(name),
+      h('span', { class: 'board__name' }, name, origin ? h('small', null, origin) : null),
+    );
+  return h(
+    'div',
+    { class: 'board' },
+    h('p', { class: 'board__label' }, o.label),
+    team('home', o.home, o.homeOrigin),
+    h('b', { class: 'board__value board__value--home' }, o.values[0]),
+    h('span', { class: 'board__dash', 'aria-hidden': 'true' }, '–'),
+    h('b', { class: 'board__value board__value--away' }, o.values[1]),
+    team('away', o.away, o.awayOrigin),
+  );
+}
+
+/** Tabla de histórico: local en casa / visitante fuera. */
 export function historyTable(m: MarketLine, home: string, away: string, caption: string): HTMLElement {
   const rows: [string, 'last5' | 'last10' | 'season'][] = [
     ['Últimos 5', 'last5'],
@@ -108,7 +90,7 @@ export function historyTable(m: MarketLine, home: string, away: string, caption:
       h(
         'thead',
         null,
-        h('tr', null, h('th', { scope: 'col', title: 'Partidos que superaron la línea' }, 'Superan la línea'), h('th', { scope: 'col' }, `${home} en casa`), h('th', { scope: 'col' }, `${away} fuera`)),
+        h('tr', null, h('th', { scope: 'col' }, 'Superan la línea'), h('th', { scope: 'col' }, `${home} en casa`), h('th', { scope: 'col' }, `${away} fuera`)),
       ),
       h(
         'tbody',
@@ -121,85 +103,61 @@ export function historyTable(m: MarketLine, home: string, away: string, caption:
   );
 }
 
-/** Tarjeta completa de un mercado Over: probabilidad y tabla histórica. */
-export function marketCard(title: string, m: MarketLine, pred: Prediction, market: Market = 'goals', unit = ''): HTMLElement {
-  return h(
-    'div',
-    { class: `card stack ${marketClass(market)}` },
-    h('h3', { class: 'card__title', style: 'margin:0' }, title),
-    ...sideRows(m, unit, market),
-    historyTable(m, pred.home, pred.away, title.startsWith('Histórico') ? title : `Histórico ${title}`),
-  );
-}
-
 /** Filas «Más de» y «Menos de» de una línea; la más probable va primero. */
-export function sideRows(m: MarketLine, unit: string, market: Market): HTMLElement[] {
-  const u = unit ? ` ${unit}` : '';
-  const over = probRow(`Más de ${line(m.line)}${u}`, m.pOver, { market });
-  const under = probRow(`Menos de ${line(m.line)}${u}`, 1 - m.pOver, { market });
+export function sideRows(m: MarketLine, unit: string, tint: Tint): HTMLElement[] {
+  const over = probRow(`Más de ${line(m.line)} ${unit}`, m.pOver, tint);
+  const under = probRow(`Menos de ${line(m.line)} ${unit}`, 1 - m.pOver, tint);
   return m.pOver >= 0.5 ? [over, under] : [under, over];
 }
 
-/** Lado más probable de una línea: Over si P(más de) ≥ 50 %, si no Under. */
+/** Lado más probable de una línea. */
 export function likelySide(m: MarketLine): { label: 'Más de' | 'Menos de'; p: number } {
   return m.pOver >= 0.5 ? { label: 'Más de', p: m.pOver } : { label: 'Menos de', p: 1 - m.pOver };
 }
 
 /**
- * Tarjeta «Recomendación» de un mercado (mismo criterio que la skill: Over en la línea más
- * alta con P ≥ umbral o Under en la más baja con P(menos de) ≥ umbral; gana el más probable).
+ * «Línea destacada» de un mercado (mismo criterio que la skill: «más de» en la línea más alta
+ * con P ≥ umbral o «menos de» en la más baja con P ≥ umbral; gana el lado más probable).
  */
-export function recommendationCard(
-  lines: MarketLine[],
-  unit: string,
-  threshold: number,
-  market: Market,
-  allowed: readonly number[],
-): HTMLElement {
+export function highlightedLine(lines: MarketLine[], unit: string, threshold: number, tint: Tint, allowed: readonly number[]): HTMLElement {
   const usable = lines.filter((l) => allowed.includes(l.line));
   const r: Recommendation | null = recommend(usable, threshold);
-  const th = Math.round(threshold * 100);
+  const th = pct(threshold);
   if (!r) {
     // Línea más equilibrada para mostrar dónde está la incertidumbre.
     const bal = [...usable].sort((a, b) => Math.abs(a.pOver - 0.5) - Math.abs(b.pOver - 0.5))[0];
-    return h(
-      'section',
-      { class: `card reco reco--none ${marketClass(market)}`, 'aria-label': `Recomendación de ${unit}` },
-      h('div', { class: 'reco__head' }, h('h3', { class: 'card__title', style: 'margin:0' }, 'Recomendación'), h('span', { class: 'badge badge--neutral' }, 'Sin recomendación clara')),
+    return block(
+      'Sin línea destacada',
       h(
         'p',
-        { class: 'reco__text' },
-        `Ningún lado llega al ${th} %.`,
-        bal ? ` Línea más equilibrada: ${line(bal.line)} ${unit} (más de ${pct(bal.pOver)} · menos de ${pct(1 - bal.pOver)}).` : '',
+        { class: 'hint' },
+        `Ninguna línea de ${unit} llega al ${th}.`,
+        bal ? ` La más igualada es ${line(bal.line)}: más de, ${pct(bal.pOver)}; menos de, ${pct(1 - bal.pOver)}.` : '',
       ),
     );
   }
-  const side = r.side === 'over' ? 'Más de' : 'Menos de';
+  const over = r.side === 'over';
   // El otro lado, si también llega al umbral (se menciona como alternativa).
   const sorted = [...usable].sort((a, b) => a.line - b.line);
-  const otherLine =
-    r.side === 'over' ? sorted.find((l) => 1 - l.pOver >= threshold) : [...sorted].reverse().find((l) => l.pOver >= threshold);
-  const other = otherLine
-    ? { side: r.side === 'over' ? 'under' : 'over', line: otherLine.line, prob: r.side === 'over' ? 1 - otherLine.pOver : otherLine.pOver }
-    : null;
+  const other = over ? sorted.find((l) => 1 - l.pOver >= threshold) : [...sorted].reverse().find((l) => l.pOver >= threshold);
+  const fails = Math.max(1, Math.round((1 - r.prob) * 10));
   return h(
     'section',
-    { class: `card reco ${marketClass(market)}`, 'aria-label': `Recomendación de ${unit}` },
-    h('div', { class: 'reco__head' }, h('h3', { class: 'card__title', style: 'margin:0' }, 'Recomendación'), h('span', { class: `badge ${r.side === 'over' ? 'badge--alta' : 'badge--comp'}` }, r.side === 'over' ? 'Over' : 'Under')),
-    probRow(`${side} ${line(r.line)} ${unit}`, r.prob, { market }),
+    { class: `block lead is-${tint}` },
+    h('h3', { class: 'block__title' }, 'Línea destacada'),
+    h('p', { class: 'lead__value' }, h('b', null, pct(r.prob)), h('span', null, `${over ? 'Más de' : 'Menos de'} ${line(r.line)} ${unit}`)),
     h(
       'p',
-      { class: 'reco__text muted small' },
-      r.side === 'over'
-        ? `Línea más alta con al menos un ${th} % de que se supere: gana con ${Math.ceil(r.line)} o más.`
-        : `Línea más baja con al menos un ${th} % de que no se llegue: ${side.toLowerCase()} ${line(r.line)} ${unit} gana si hay ${Math.floor(r.line)} o menos.`,
-      other ? ` También cumple: ${other.side === 'over' ? 'más de' : 'menos de'} ${line(other.line)} (${pct(other.prob)}).` : '',
-      ` Recuerda: un ${pct(r.prob)} falla aproximadamente ${Math.max(1, Math.round((1 - r.prob) * 10))} de cada 10 veces.`,
+      { class: 'hint' },
+      over ? `Se cumple con ${Math.ceil(r.line)} o más. ` : `Se cumple con ${Math.floor(r.line)} o menos. `,
+      `Es la línea más ${over ? 'alta' : 'baja'} que llega al ${th}.`,
+      other ? ` También llega «${over ? 'menos' : 'más'} de ${line(other.line)}» (${pct(over ? 1 - other.pOver : other.pOver)}).` : '',
+      ` Un ${pct(r.prob)} falla ${fails} de cada 10 veces.`,
     ),
   );
 }
 
-/** Mini tabla con todas las líneas de un mercado. */
+/** Tabla con todas las líneas de un mercado. */
 export function linesTable(lines: MarketLine[], unit: string, selected: number, home: string, away: string): HTMLElement {
   return h(
     'div',
@@ -211,15 +169,7 @@ export function linesTable(lines: MarketLine[], unit: string, selected: number, 
       h(
         'thead',
         null,
-        h(
-          'tr',
-          null,
-          h('th', { scope: 'col' }, 'Línea'),
-          h('th', { scope: 'col' }, 'Más de'),
-          h('th', { scope: 'col' }, 'Menos de'),
-          h('th', { scope: 'col', title: `${home} en casa, temporada` }, 'Local casa'),
-          h('th', { scope: 'col', title: `${away} fuera, temporada` }, 'Visit. fuera'),
-        ),
+        h('tr', null, ['Línea', 'Más de', 'Menos de', `La supera ${home} en casa`, `La supera ${away} fuera`].map((t) => h('th', { scope: 'col' }, t))),
       ),
       h(
         'tbody',
@@ -246,10 +196,10 @@ export function lineSelect(label: string, lines: readonly number[], value: numbe
   const sel = h(
     'select',
     { id, class: 'select' },
-    lines.map((l) => h('option', { value: String(l), selected: l === value }, `Línea ${line(l)}`)),
+    lines.map((l) => h('option', { value: String(l), selected: l === value }, line(l))),
   );
   sel.addEventListener('change', () => onChange(Number(sel.value)));
-  return h('div', { class: 'field' }, h('label', { for: id }, label), sel);
+  return h('div', { class: 'field field--inline' }, h('label', { for: id }, label), sel);
 }
 
 export type SplitMode = 'venue' | 'all';
@@ -263,7 +213,7 @@ function splitRow(s: TeamSplit, context: string): HTMLElement {
   return h(
     'tr',
     null,
-    h('th', { scope: 'row' }, `${s.team} `, h('span', { class: 'muted small' }, `(${context})`)),
+    h('th', { scope: 'row' }, s.team, context ? h('small', null, context) : null),
     h('td', null, String(pj)),
     h('td', null, `${s.wins}-${s.draws}-${s.losses}`),
     h('td', null, pj ? num2(s.avgGoalsFor) : '—'),
@@ -274,29 +224,23 @@ function splitRow(s: TeamSplit, context: string): HTMLElement {
   );
 }
 
-/** Sección de splits con conmutador "Local en casa / Visitante fuera" vs "General". */
+/** Medias por partido de los dos equipos, en su campo o en general. */
 export function splitsSection(pred: Prediction, mode: SplitMode, onMode: (m: SplitMode) => void): HTMLElement {
-  const titleId = nextId('splits');
   const btn = (m: SplitMode, text: string) =>
     h('button', { type: 'button', 'aria-pressed': m === mode ? 'true' : 'false', onclick: () => m !== mode && onMode(m) }, text);
   const [a, b] =
     mode === 'venue'
       ? [splitRow(pred.splits.homeAtHome, 'en casa'), splitRow(pred.splits.awayAway, 'fuera')]
-      : [splitRow(pred.splits.homeAll, 'general'), splitRow(pred.splits.awayAll, 'general')];
+      : [splitRow(pred.splits.homeAll, ''), splitRow(pred.splits.awayAll, '')];
 
   return h(
     'section',
-    { class: 'card', 'aria-labelledby': titleId },
+    { class: 'block' },
     h(
       'div',
-      { class: 'splits-head' },
-      h('h3', { class: 'card__title', id: titleId, style: 'margin:0' }, 'Rendimiento por contexto'),
-      h(
-        'div',
-        { class: 'segmented', role: 'group', 'aria-label': 'Contexto de las estadísticas' },
-        btn('venue', 'Local en casa / Visitante fuera'),
-        btn('all', 'General'),
-      ),
+      { class: 'block__head' },
+      h('h3', { class: 'block__title' }, 'Medias por partido'),
+      h('div', { class: 'segmented', role: 'group', 'aria-label': 'Partidos que cuentan' }, btn('venue', 'En casa y fuera'), btn('all', 'Todos')),
     ),
     h(
       'div',
@@ -311,19 +255,12 @@ export function splitsSection(pred: Prediction, mode: SplitMode, onMode: (m: Spl
           h(
             'tr',
             null,
-            h('th', { scope: 'col' }, 'Equipo'),
-            h('th', { scope: 'col', title: 'Partidos jugados' }, 'PJ'),
-            h('th', { scope: 'col', title: 'Ganados-Empatados-Perdidos' }, 'G-E-P'),
-            h('th', { scope: 'col', title: 'Goles a favor por partido' }, 'GF/p'),
-            h('th', { scope: 'col', title: 'Goles en contra por partido' }, 'GC/p'),
-            h('th', { scope: 'col', title: 'Córners a favor por partido' }, 'Cór. F/p'),
-            h('th', { scope: 'col', title: 'Córners en contra por partido' }, 'Cór. C/p'),
-            h('th', { scope: 'col', title: 'Amarillas propias por partido' }, 'Amar./p'),
+            ['Equipo', 'Partidos', 'G\u2060-\u2060E\u2060-\u2060P', 'Goles', 'Encajados', 'Córners', 'Córners en contra', 'Amarillas'].map((t) => h('th', { scope: 'col' }, t)),
           ),
         ),
         h('tbody', null, a, b),
       ),
     ),
-    h('p', { class: 'muted small', style: 'margin:8px 0 0' }, 'Temporada en curso (o la última disputada por el equipo). PJ: partidos jugados; G-E-P: ganados, empatados, perdidos.'),
+    h('p', { class: 'hint' }, 'Temporada en curso, o la última que disputó el equipo. G-E-P: ganados, empatados y perdidos.'),
   );
 }

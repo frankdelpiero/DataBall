@@ -1,31 +1,25 @@
-/** Vista de partido: cabecera + pestañas accesibles. */
+/** Vista de partido: marcador + pestañas accesibles. */
 import type { MarketLine, Prediction, StyleCard, StyleFile } from '../types';
 import { CARD_LINES, CORNER_LINES } from '../types';
-import { append, extLink, h, nextId, replaceChildren } from './dom';
+import { append, extLink, h, nextId, replaceChildren, status } from './dom';
 import { fmtDate, line, num2, pct } from './format';
 import { RECOMMEND_LINES, THRESHOLDS } from '../model/recommend';
-import {
-  crest,
-  likelySide,
-  lineSelect,
-  linesTable,
-  marketCard,
-  marketClass,
-  probRow,
-  recommendationCard,
-  ringCard,
-  sideRows,
-  splitsSection,
-  statTile,
-  teamColor,
-  type Market,
-  type SplitMode,
-} from './components';
+import { block, board, figures, highlightedLine, historyTable, likelySide, lineSelect, linesTable, probRow, sideRows, splitsSection, type SplitMode, type Tint } from './components';
 import type { FixtureChoice } from './leaguePanel';
-import { defaultCompare, type CompareState } from './analysis/compare';
-import { matchAnalysis, type AnalysisContext } from './analysis/view';
+import { setMatchColors } from './teamColors';
+import type { CompareState } from './analysis/compare';
+import type { AnalysisContext, StyleFact } from './analysis/view';
 
-export type TabKey = 'resumen' | 'goles' | 'corners' | 'tarjetas' | 'estilo' | 'analisis';
+const TABS = [
+  ['resumen', 'Resumen'],
+  ['goles', 'Goles'],
+  ['corners', 'Córners'],
+  ['tarjetas', 'Tarjetas'],
+  ['estilo', 'Estilo'],
+  ['analisis', 'Análisis'],
+] as const;
+export type TabKey = (typeof TABS)[number][0];
+export const isTab = (v: string | null): v is TabKey => TABS.some(([k]) => k === v);
 
 /** Estado de la vista que se conserva al cambiar de partido. */
 export interface ViewState {
@@ -33,31 +27,18 @@ export interface ViewState {
   cornerLine: number;
   cardLine: number;
   splitMode: SplitMode;
-  compare: CompareState;
+  /** Se rellena al abrir «Análisis» por primera vez. */
+  compare: CompareState | null;
 }
 
 export function defaultViewState(): ViewState {
-  return { tab: 'resumen', cornerLine: 9.5, cardLine: 4.5, splitMode: 'venue', compare: defaultCompare() };
+  return { tab: 'resumen', cornerLine: 9.5, cardLine: 4.5, splitMode: 'venue', compare: null };
 }
 
-const TABS: { key: TabKey; label: string; market: Market }[] = [
-  { key: 'resumen', label: 'Resumen', market: 'goals' },
-  { key: 'goles', label: 'Goles', market: 'goals' },
-  { key: 'corners', label: 'Córners', market: 'corners' },
-  { key: 'tarjetas', label: 'Tarjetas', market: 'cards' },
-  { key: 'estilo', label: 'Estilo', market: 'violet' },
-  { key: 'analisis', label: 'Análisis', market: 'goals' },
-];
-
-const RELIABILITY_TEXT: Record<Prediction['reliability'], string> = {
-  alta: 'Fiabilidad alta',
-  media: 'Fiabilidad media',
-  baja: 'Fiabilidad baja',
-};
-const RELIABILITY_HINT: Record<Prediction['reliability'], string> = {
-  alta: 'Ambos equipos tienen al menos 10 partidos en su contexto (casa/fuera) esta temporada.',
-  media: 'Al menos 5 partidos en el contexto relevante de cada equipo.',
-  baja: 'Pocos partidos en el contexto relevante: tómalo con cautela.',
+const RELIABILITY: Record<Prediction['reliability'], [string, string]> = {
+  alta: ['Fiabilidad alta', 'Los dos equipos han jugado al menos 10 partidos en su campo o fuera esta temporada.'],
+  media: ['Fiabilidad media', 'Los dos equipos han jugado al menos 5 partidos en su campo o fuera esta temporada.'],
+  baja: ['Fiabilidad baja', 'Alguno de los equipos ha jugado muy pocos partidos en su campo o fuera: tómalo con cautela.'],
 };
 
 function findLine(lines: MarketLine[] | null, l: number): MarketLine | undefined {
@@ -82,131 +63,69 @@ export interface MatchViewContext {
   /** Cruce entre ligas (modo europeo). */
   cross?: boolean;
   state: ViewState;
+  onTab: () => void;
 }
 
-function boardTeam(team: string, origin: string | null | undefined): HTMLElement {
-  return h(
-    'div',
-    { class: 'board__team' },
-    crest(team),
-    h('span', { class: 'board__name' }, team),
-    origin ? h('span', { class: 'board__origin' }, origin) : null,
-  );
-}
-
-function x12Bar(pred: Prediction): HTMLElement {
-  const parts: { key: '1' | 'x' | '2'; p: number; label: string; long: string }[] = [
-    { key: '1', p: pred.pHome, label: '1', long: pred.home },
-    { key: 'x', p: pred.pDraw, label: 'X', long: 'Empate' },
-    { key: '2', p: pred.pAway, label: '2', long: pred.away },
+/** Barra dividida 1X2 con los colores de cada equipo. */
+function resultBar(pred: Prediction): HTMLElement {
+  const parts: [string, number, string][] = [
+    ['a', pred.pHome, `Gana ${pred.home}`],
+    ['x', pred.pDraw, 'Empate'],
+    ['b', pred.pAway, `Gana ${pred.away}`],
   ];
-  const sum = parts.reduce((a, b) => a + b.p, 0) || 1;
   return h(
     'div',
-    { class: 'x12' },
-    h(
-      'div',
-      {
-        class: 'x12__bar',
-        role: 'img',
-        'aria-label': `Probabilidades 1X2: victoria ${pred.home} ${pct(pred.pHome)}, empate ${pct(pred.pDraw)}, victoria ${pred.away} ${pct(pred.pAway)}`,
-      },
-      parts.map((x) => h('span', { class: `x12__seg x12__seg--${x.key}`, style: `flex:${((x.p / sum) * 100).toFixed(2)} 1 0` })),
-    ),
-    h(
-      'div',
-      { class: 'x12__legend', 'aria-hidden': 'true' },
-      parts.map((x) =>
-        h(
-          'div',
-          { class: `x12__item x12__item--${x.key}` },
-          h('span', { class: 'x12__pct' }, pct(x.p)),
-          h('span', { class: 'x12__lbl' }, `${x.label} · ${x.long}`),
-        ),
-      ),
-    ),
+    { class: 'result' },
+    h('div', { class: 'result__bar', 'aria-hidden': 'true' }, parts.map(([k, p]) => h('i', { class: `is-${k}`, style: `flex-grow:${(p * 100).toFixed(2)}` }))),
+    h('dl', { class: 'result__legend' }, parts.map(([, p, label]) => h('div', null, h('dt', null, label), h('dd', null, pct(p))))),
   );
 }
 
-function scoreboard(ctx: MatchViewContext): HTMLElement {
+function matchHead(ctx: MatchViewContext): HTMLElement {
   const { choice, pred } = ctx;
   const f = choice.fixture;
-  const sep = () => h('span', { class: 'meta-sep', 'aria-hidden': 'true' }, '·');
+  const [level, why] = RELIABILITY[pred.reliability];
   return h(
-    'div',
-    { class: 'card match-head', style: `--crest-home:${teamColor(pred.home)};--crest-away:${teamColor(pred.away)}` },
+    'header',
+    { class: 'match-head' },
+    h('h2', { class: 'match-head__title sr-only', tabindex: -1 }, `${pred.home} contra ${pred.away}`),
     h(
       'div',
       { class: 'match-head__meta' },
-      ctx.cross ? h('span', { class: 'badge badge--comp' }, ctx.leagueName) : h('span', { class: 'meta-item' }, ctx.leagueName),
-      sep(),
-      h('span', { class: 'meta-item' }, fmtDate(f.date, !choice.manual)),
-      sep(),
-      h('span', { class: 'meta-item' }, `Árbitro: ${f.referee ?? 'sin asignar'}`),
-      choice.manual ? h('span', { class: 'badge badge--neutral' }, ctx.cross ? 'Cruce manual' : 'Enfrentamiento manual') : null,
-      h('span', { class: `badge badge--${pred.reliability}`, title: RELIABILITY_HINT[pred.reliability] }, RELIABILITY_TEXT[pred.reliability]),
+      h('p', null, h('strong', null, ctx.leagueName), h('span', null, fmtDate(f.date, !choice.manual))),
+      h('p', null, f.referee ? h('span', null, `Árbitro: ${f.referee}`) : null, h('span', { class: pred.reliability === 'baja' ? 'is-warning' : '', title: why }, level)),
     ),
-    h('h2', { class: 'match-head__teams sr-only', tabindex: -1 }, `${pred.home} contra ${pred.away}`),
-    h(
-      'div',
-      { class: 'board' },
-      boardTeam(pred.home, ctx.homeOrigin),
-      h(
-        'div',
-        { class: 'board__center' },
-        h(
-          'div',
-          { class: 'board__xg', 'aria-label': `Goles esperados: ${num2(pred.lambdaHome)} a ${num2(pred.lambdaAway)}` },
-          h('span', null, num2(pred.lambdaHome)),
-          h('span', { class: 'board__xg-dash', 'aria-hidden': 'true' }, '–'),
-          h('span', null, num2(pred.lambdaAway)),
-        ),
-        h('span', { class: 'board__label' }, 'Goles esperados'),
-      ),
-      boardTeam(pred.away, ctx.awayOrigin),
-    ),
-    x12Bar(pred),
-    ctx.cross ? h('p', { class: 'cross-note' }, 'Cruce estimado con datos de liga doméstica ajustados por nivel de liga') : null,
+    board({
+      home: pred.home,
+      away: pred.away,
+      homeOrigin: ctx.homeOrigin,
+      awayOrigin: ctx.awayOrigin,
+      values: [num2(pred.lambdaHome), num2(pred.lambdaAway)],
+      label: 'Goles esperados',
+    }),
+    resultBar(pred),
+    ctx.cross ? h('p', { class: 'hint' }, 'Estimado con los datos de la liga nacional de cada equipo, ajustados por el nivel de cada liga.') : null,
   );
 }
 
 export function matchView(ctx: MatchViewContext): HTMLElement {
   const { pred, state } = ctx;
   const base = nextId('mv');
+  setMatchColors(pred.home, pred.away);
 
-  const header = scoreboard(ctx);
-
-  const tablist = h('div', { class: 'tablist', role: 'tablist', 'aria-label': 'Secciones del análisis' });
-  const indicator = h('span', { class: 'tab-indicator', 'aria-hidden': 'true' });
-  const panel = h('div', { class: 'tabpanel', role: 'tabpanel', tabindex: 0 });
-  const tabButtons = TABS.map((t) =>
-    h('button', { type: 'button', class: 'tab', role: 'tab', id: `${base}-tab-${t.key}`, 'aria-controls': `${base}-panel` }, t.label),
+  const tablist = h('div', { class: 'tablist tablist--match', role: 'tablist', 'aria-label': 'Secciones del pronóstico' });
+  const panel = h('div', { class: 'tabpanel', role: 'tabpanel', tabindex: 0, id: `${base}-panel` });
+  const tabButtons = TABS.map(([key, label]) =>
+    h('button', { type: 'button', class: 'tab', role: 'tab', id: `${base}-tab-${key}`, 'aria-controls': `${base}-panel` }, label),
   );
-  panel.id = `${base}-panel`;
-
-  /** Coloca la "píldora" animada bajo la pestaña activa. */
-  function placeIndicator(): void {
-    const i = TABS.findIndex((t) => t.key === state.tab);
-    const b = tabButtons[i];
-    if (!b || !b.offsetWidth) return;
-    indicator.style.width = `${b.offsetWidth}px`;
-    indicator.style.transform = `translateX(${b.offsetLeft}px)`;
-    indicator.classList.add('is-ready');
-    tablist.classList.add('has-indicator');
-  }
 
   function renderPanel(): void {
     tabButtons.forEach((b, i) => {
-      const selected = TABS[i].key === state.tab;
+      const selected = TABS[i][0] === state.tab;
       b.setAttribute('aria-selected', selected ? 'true' : 'false');
       b.tabIndex = selected ? 0 : -1;
     });
-    const market = TABS.find((t) => t.key === state.tab)?.market ?? 'goals';
-    tablist.className = `tablist ${marketClass(market)}${indicator.classList.contains('is-ready') ? ' has-indicator' : ''}`;
-    panel.className = `tabpanel ${marketClass(market)}`;
-    placeIndicator();
     panel.setAttribute('aria-labelledby', `${base}-tab-${state.tab}`);
-    const rerender = () => renderPanel();
     let content: HTMLElement[];
     switch (state.tab) {
       case 'resumen':
@@ -216,17 +135,17 @@ export function matchView(ctx: MatchViewContext): HTMLElement {
         content = goalsTab(pred);
         break;
       case 'corners':
-        content = cornersTab(pred, state, rerender);
+        content = cornersTab(pred, state, renderPanel);
         break;
       case 'tarjetas':
-        content = cardsTab(pred, state, rerender);
+        content = cardsTab(pred, state, renderPanel);
         break;
       case 'estilo':
         content = styleTab(ctx);
         break;
       case 'analisis':
-        // Ya incluye su propia tabla de casa y fuera: no necesita la de contexto
-        replaceChildren(panel, matchAnalysis({ leagueId: ctx.homeLeagueId, team: pred.home }, { leagueId: ctx.awayLeagueId, team: pred.away }, ctx.analysis, state.compare));
+        // Ya incluye su propia tabla de casa y fuera: no necesita la de medias
+        replaceChildren(panel, analysisTab(ctx));
         return;
     }
     replaceChildren(
@@ -241,8 +160,9 @@ export function matchView(ctx: MatchViewContext): HTMLElement {
   }
 
   function select(i: number, focus: boolean): void {
-    state.tab = TABS[i].key;
+    state.tab = TABS[i][0];
     renderPanel();
+    ctx.onTab();
     if (focus) tabButtons[i].focus();
   }
 
@@ -250,91 +170,49 @@ export function matchView(ctx: MatchViewContext): HTMLElement {
     b.addEventListener('click', () => select(i, false));
     b.addEventListener('keydown', (ev) => {
       const n = TABS.length;
-      let next = -1;
-      if (ev.key === 'ArrowRight') next = (i + 1) % n;
-      else if (ev.key === 'ArrowLeft') next = (i - 1 + n) % n;
-      else if (ev.key === 'Home') next = 0;
-      else if (ev.key === 'End') next = n - 1;
-      if (next >= 0) {
-        ev.preventDefault();
-        select(next, true);
-      }
+      const next = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[ev.key];
+      if (next === undefined) return;
+      ev.preventDefault();
+      select(next, true);
     });
   });
-  append(tablist, indicator, tabButtons);
+  append(tablist, tabButtons);
   renderPanel();
-  if (typeof ResizeObserver !== 'undefined') {
-    new ResizeObserver(() => placeIndicator()).observe(tablist);
-  } else {
-    requestAnimationFrame(placeIndicator);
-  }
 
-  return h('article', { class: 'stack', 'aria-label': `Análisis ${pred.home} contra ${pred.away}` }, header, h('div', { class: 'card' }, tablist, panel), referenceLinks(pred));
+  return h('article', { class: 'sheet', 'aria-label': `Pronóstico de ${pred.home} contra ${pred.away}` }, matchHead(ctx), tablist, panel, referenceLinks());
 }
 
 /* ------------------------------- Pestañas ------------------------------- */
 
 function summaryTab(pred: Prediction, state: ViewState): HTMLElement[] {
-  const o25 = findLine(pred.goals, 2.5);
-  const cl = findLine(pred.corners, state.cornerLine);
-  const yl = findLine(pred.cards, state.cardLine);
-  const total = pred.lambdaHome + pred.lambdaAway;
-
-  // Cada anillo muestra el lado más probable de la línea: «Más de» o «Menos de».
-  const ring = (m: MarketLine | undefined, l: number, unit: string, market: Market, missing: string) => {
-    if (!m) return ringCard(`Más de ${line(l)} ${unit}`, null, market, missing);
+  // Cada fila muestra el lado más probable de la línea: «Más de» o «Menos de».
+  const row = (lines: MarketLine[] | null, l: number, unit: string, tint: Tint = 'dato') => {
+    const m = findLine(lines, l);
+    if (!m) return null;
     const s = likelySide(m);
-    return ringCard(`${s.label} ${line(l)} ${unit}`, s.p, market);
+    return probRow(`${s.label} ${line(l)} ${unit}`, s.p, tint);
   };
+  const missing = [pred.corners ? null : 'córners', pred.cards ? null : 'tarjetas'].filter(Boolean).join(' ni ');
+  const top = pred.topScores.slice(0, 6);
   return [
     h(
       'div',
-      { class: 'grid-4' },
-      ring(o25, 2.5, 'goles', 'goals', 'Sin datos'),
-      ring(cl, state.cornerLine, 'córners', 'corners', 'Sin datos de córners'),
-      ring(yl, state.cardLine, 'amarillas', 'cards', 'Sin datos de tarjetas'),
-      ringCard('Ambos marcan', pred.pBtts, 'violet'),
-    ),
-    h(
-      'div',
-      { class: 'grid-2' },
-      h(
-        'section',
-        { class: 'card stack m-goals' },
-        h('h3', { class: 'card__title', style: 'margin:0' }, 'Resultado (1X2)'),
-        probRow(`Victoria ${pred.home}`, pred.pHome, { market: 'goals' }),
-        probRow('Empate', pred.pDraw, { market: 'neutral' }),
-        probRow(`Victoria ${pred.away}`, pred.pAway, { market: 'violet' }),
-      ),
-      h(
-        'section',
-        { class: 'card stack m-goals' },
-        h('h3', { class: 'card__title', style: 'margin:0' }, 'Goles esperados'),
+      { class: 'cols cols--wide-first' },
+      block(
+        'Lo más probable',
         h(
           'div',
-          { class: 'stat-tiles' },
-          statTile(pred.home, num2(pred.lambdaHome)),
-          statTile(pred.away, num2(pred.lambdaAway)),
-          statTile('Total', num2(total), undefined, { total: true }),
+          { class: 'probs' },
+          row(pred.goals, 2.5, 'goles'),
+          probRow(pred.pBtts >= 0.5 ? 'Ambos marcan' : 'Alguno no marca', pred.pBtts >= 0.5 ? pred.pBtts : 1 - pred.pBtts),
+          row(pred.cards, state.cardLine, 'amarillas', 'amarillas'),
+          row(pred.corners, state.cornerLine, 'córners'),
         ),
-        probRow('Ambos marcan', pred.pBtts, { market: 'violet' }),
+        missing ? h('p', { class: 'hint' }, `Las fuentes no publican ${missing} de esta liga.`) : null,
       ),
-    ),
-    h(
-      'section',
-      { class: 'card m-goals' },
-      h('h3', { class: 'card__title' }, 'Marcadores más probables'),
-      h(
-        'ol',
-        { class: 'score-list' },
-        pred.topScores.slice(0, 6).map((s) =>
-          h(
-            'li',
-            { class: 'score-chip' },
-            h('span', { class: 'score-chip__score' }, `${s.home}-${s.away}`),
-            h('span', { class: 'score-chip__p' }, pct(s.p)),
-          ),
-        ),
+      block(
+        'Marcadores más probables',
+        h('ol', { class: 'scores' }, top.map((s) => h('li', null, h('b', null, `${s.home}–${s.away}`), h('span', null, pct(s.p))))),
       ),
     ),
   ];
@@ -343,107 +221,121 @@ function summaryTab(pred: Prediction, state: ViewState): HTMLElement[] {
 function goalsTab(pred: Prediction): HTMLElement[] {
   const lines = [...pred.goals].sort((a, b) => a.line - b.line);
   return [
-    recommendationCard(lines, 'goles', THRESHOLDS.goals, 'goals', RECOMMEND_LINES.goals),
+    highlightedLine(lines, 'goles', THRESHOLDS.goals, 'dato', RECOMMEND_LINES.goals),
     h(
       'div',
-      { class: 'card' },
-      h('h3', { class: 'card__title' }, 'Goles esperados'),
-      h(
-        'div',
-        { class: 'stat-tiles' },
-        statTile(pred.home, num2(pred.lambdaHome)),
-        statTile(pred.away, num2(pred.lambdaAway)),
-        statTile('Total', num2(pred.lambdaHome + pred.lambdaAway), undefined, { total: true }),
-      ),
+      { class: 'cols' },
+      lines.map((m) => block(`${line(m.line)} goles`, h('div', { class: 'probs probs--stacked' }, sideRows(m, 'goles', 'dato')), historyTable(m, pred.home, pred.away, `Histórico de ${line(m.line)} goles`))),
     ),
-    ...lines.map((m) => marketCard(`Línea ${line(m.line)} goles`, m, pred, 'goals', 'goles')),
   ];
 }
 
-function expectedTiles(title: string, e: { home: number; away: number; total: number }, pred: Prediction, extra?: HTMLElement | null): HTMLElement {
-  return h(
-    'div',
-    { class: 'card' },
-    h('h3', { class: 'card__title' }, title),
-    h('div', { class: 'stat-tiles' }, statTile(pred.home, num2(e.home)), statTile(pred.away, num2(e.away)), statTile('Total', num2(e.total), undefined, { total: true })),
-    extra ?? null,
-  );
+/** Córners y Tarjetas comparten estructura: línea destacada, media esperada, línea a elegir y tabla. */
+function marketTab(o: {
+  pred: Prediction;
+  lines: MarketLine[];
+  expected: { home: number; away: number; total: number };
+  unit: string;
+  tint: Tint;
+  threshold: number;
+  allowed: readonly number[];
+  options: readonly number[];
+  selected: number;
+  note?: string;
+  onLine: (l: number) => void;
+}): HTMLElement[] {
+  const { pred } = o;
+  const m = findLine(o.lines, o.selected);
+  return [
+    h(
+      'div',
+      { class: 'cols' },
+      highlightedLine(o.lines, o.unit, o.threshold, o.tint, o.allowed),
+      block(
+        `${o.unit[0].toUpperCase()}${o.unit.slice(1)} por partido, estimación`,
+        figures([
+          [pred.home, num2(o.expected.home)],
+          [pred.away, num2(o.expected.away)],
+          ['Total', num2(o.expected.total)],
+        ]),
+        o.note ? h('p', { class: 'hint' }, o.note) : null,
+      ),
+    ),
+    h(
+      'section',
+      { class: 'block' },
+      h('div', { class: 'block__head' }, h('h3', { class: 'block__title' }, 'Elige una línea'), lineSelect(`Línea de ${o.unit}`, o.options, o.selected, o.onLine)),
+      m
+        ? h('div', { class: 'cols' }, h('div', { class: `probs is-${o.tint}` }, sideRows(m, o.unit, o.tint)), historyTable(m, pred.home, pred.away, `Partidos con más de ${line(m.line)} ${o.unit}`))
+        : h('p', { class: 'notice' }, 'Línea no disponible.'),
+    ),
+    block('Todas las líneas', linesTable(o.lines, o.unit, o.selected, pred.home, pred.away)),
+  ];
 }
 
 function cornersTab(pred: Prediction, state: ViewState, rerender: () => void): HTMLElement[] {
-  if (!pred.corners || !pred.expectedCorners) {
-    return [h('p', { class: 'notice' }, 'Esta liga no publica córners en las fuentes gratuitas.')];
-  }
-  const available = CORNER_LINES.filter((l) => findLine(pred.corners, l));
-  if (!findLine(pred.corners, state.cornerLine) && available.length) state.cornerLine = available[Math.floor(available.length / 2)];
-  const m = findLine(pred.corners, state.cornerLine);
-  return [
-    recommendationCard(pred.corners, 'córners', THRESHOLDS.corners, 'corners', RECOMMEND_LINES.corners),
-    expectedTiles('Córners esperados', pred.expectedCorners, pred),
-    h(
-      'div',
-      { class: 'card stack' },
-      h(
-        'div',
-        { class: 'line-head' },
-        h('h3', { class: 'card__title', style: 'margin:0' }, 'Línea de córners'),
-        lineSelect('Línea de córners totales', available, state.cornerLine, (l) => {
-          state.cornerLine = l;
-          rerender();
-          focusSelect();
-        }),
-      ),
-      ...(m ? sideRows(m, 'córners', 'corners') : []),
-    ),
-    m ? historyCard(m, pred, `Histórico: partidos con más de ${line(m.line)} córners`, 'corners') : h('p', { class: 'notice' }, 'Línea no disponible.'),
-    h('div', { class: 'card' }, h('h3', { class: 'card__title' }, 'Todas las líneas'), linesTable(pred.corners, 'córners', state.cornerLine, pred.home, pred.away)),
-  ];
+  if (!pred.corners || !pred.expectedCorners) return [h('p', { class: 'notice' }, 'Las fuentes no publican los córners de esta liga.')];
+  const options = CORNER_LINES.filter((l) => findLine(pred.corners, l));
+  if (!findLine(pred.corners, state.cornerLine) && options.length) state.cornerLine = options[Math.floor(options.length / 2)];
+  return marketTab({
+    pred,
+    lines: pred.corners,
+    expected: pred.expectedCorners,
+    unit: 'córners',
+    tint: 'dato',
+    threshold: THRESHOLDS.corners,
+    allowed: RECOMMEND_LINES.corners,
+    options,
+    selected: state.cornerLine,
+    onLine: (l) => {
+      state.cornerLine = l;
+      rerender();
+      focusSelect();
+    },
+  });
 }
 
 function cardsTab(pred: Prediction, state: ViewState, rerender: () => void): HTMLElement[] {
-  if (!pred.cards || !pred.expectedYellow) {
-    return [h('p', { class: 'notice' }, 'Esta liga no publica tarjetas en las fuentes gratuitas.')];
-  }
-  const available = CARD_LINES.filter((l) => findLine(pred.cards, l));
-  if (!findLine(pred.cards, state.cardLine) && available.length) state.cardLine = available[Math.floor(available.length / 2)];
-  const m = findLine(pred.cards, state.cardLine);
-  const refText =
-    pred.refereeFactor !== null
-      ? `Factor árbitro: ×${num2(pred.refereeFactor)} (${pred.refereeFactor > 1.02 ? 'más tarjetas de lo habitual' : pred.refereeFactor < 0.98 ? 'menos tarjetas de lo habitual' : 'neutro'})`
-      : 'Sin factor de árbitro (árbitro no asignado o sin historial).';
-  return [
-    recommendationCard(pred.cards, 'amarillas', THRESHOLDS.cards, 'cards', RECOMMEND_LINES.cards),
-    expectedTiles('Amarillas esperadas', pred.expectedYellow, pred, h('p', { class: 'muted small', style: 'margin:10px 0 0' }, refText)),
-    h(
-      'div',
-      { class: 'card stack' },
-      h(
-        'div',
-        { class: 'line-head' },
-        h('h3', { class: 'card__title', style: 'margin:0' }, 'Línea de amarillas'),
-        lineSelect('Línea de amarillas totales', available, state.cardLine, (l) => {
-          state.cardLine = l;
-          rerender();
-          focusSelect();
-        }),
-      ),
-      ...(m ? sideRows(m, 'amarillas', 'cards') : []),
-    ),
-    m ? historyCard(m, pred, `Histórico: partidos con más de ${line(m.line)} amarillas`, 'cards') : h('p', { class: 'notice' }, 'Línea no disponible.'),
-    h('div', { class: 'card' }, h('h3', { class: 'card__title' }, 'Todas las líneas'), linesTable(pred.cards, 'amarillas', state.cardLine, pred.home, pred.away)),
-  ];
+  if (!pred.cards || !pred.expectedYellow) return [h('p', { class: 'notice' }, 'Las fuentes no publican las tarjetas de esta liga.')];
+  const options = CARD_LINES.filter((l) => findLine(pred.cards, l));
+  if (!findLine(pred.cards, state.cardLine) && options.length) state.cardLine = options[Math.floor(options.length / 2)];
+  const f = pred.refereeFactor;
+  return marketTab({
+    pred,
+    lines: pred.cards,
+    expected: pred.expectedYellow,
+    unit: 'amarillas',
+    tint: 'amarillas',
+    threshold: THRESHOLDS.cards,
+    allowed: RECOMMEND_LINES.cards,
+    options,
+    selected: state.cardLine,
+    note:
+      f === null
+        ? 'Sin ajuste por árbitro: no está asignado o no tiene historial.'
+        : `El árbitro multiplica la estimación por ${num2(f)}${f > 1.02 ? ': saca más tarjetas de lo habitual.' : f < 0.98 ? ': saca menos tarjetas de lo habitual.' : ': está en la media.'}`,
+    onLine: (l) => {
+      state.cardLine = l;
+      rerender();
+      focusSelect();
+    },
+  });
 }
 
 /** Tras re-renderizar, devuelve el foco al desplegable de línea. */
 function focusSelect(): void {
-  requestAnimationFrame(() => document.querySelector<HTMLSelectElement>('.line-head select')?.focus());
+  requestAnimationFrame(() => document.querySelector<HTMLSelectElement>('.block__head select')?.focus({ preventScroll: true }));
 }
 
-function historyCard(m: MarketLine, pred: Prediction, title: string, market: Market): HTMLElement {
-  const wrap = marketCard(title, m, pred, market);
-  // En esta vista las probabilidades ya se muestran arriba: dejamos solo la tabla.
-  wrap.querySelectorAll('.prob').forEach((el) => el.remove());
-  return wrap;
+/** Carga el módulo de análisis solo cuando hace falta (es la parte más pesada de la web). */
+function analysisTab(ctx: MatchViewContext): HTMLElement {
+  const host = h('div', null, status('Cargando análisis de datos…'));
+  void import('./analysis/view')
+    .then((m) =>
+      replaceChildren(host, m.matchAnalysis({ leagueId: ctx.homeLeagueId, team: ctx.pred.home }, { leagueId: ctx.awayLeagueId, team: ctx.pred.away }, ctx.analysis, ctx.state)),
+    )
+    .catch(() => replaceChildren(host, status('No se pudo cargar el análisis. Recarga la página para intentarlo de nuevo.', 'error')));
+  return host;
 }
 
 /* -------------------------------- Estilo -------------------------------- */
@@ -457,79 +349,102 @@ const SCALES: { key: 'possession' | 'pressing' | 'directness' | 'setPieces' | 'a
   { key: 'wingPlay', label: 'Juego por bandas' },
 ];
 
-function scaleRow(label: string, v: number): HTMLElement {
-  const val = Math.max(0, Math.min(5, Math.round(v)));
+const sentences = (t: string) => t.match(/[^.!?]+(?:[.!?]+(?=\s|$)|[.!?](?=\S)[^.!?]*)*[.!?]*/g)?.map((s) => s.trim()).filter(Boolean) ?? [];
+/** De la ficha, la frase que mejor resume: la primera que lleva una cifra o, si no hay, la primera. */
+function keySentence(text: string): string {
+  const all = sentences(text);
+  return all.find((s) => /\d/.test(s.replace(/\d-\d-\d(-\d)?/g, ''))) ?? all[0] ?? text;
+}
+
+function compareTable(caption: string, home: string, away: string, rows: [string, string, string][]): HTMLElement {
   return h(
     'div',
-    { class: 'scale' },
-    h('span', null, label),
+    { class: 'table-wrap' },
     h(
-      'span',
-      { class: 'scale__segs', role: 'img', 'aria-label': `${label}: ${val} de 5` },
-      [1, 2, 3, 4, 5].map((i) => h('span', { class: i <= val ? 'scale__seg is-on' : 'scale__seg' })),
+      'table',
+      { class: 'table table--versus' },
+      h('caption', { class: 'sr-only' }, caption),
+      h('thead', null, h('tr', null, h('td', null), h('th', { scope: 'col' }, home), h('th', { scope: 'col' }, away))),
+      h('tbody', null, rows.map(([l, a, b]) => h('tr', null, h('th', { scope: 'row' }, l), h('td', null, a), h('td', null, b)))),
     ),
   );
 }
 
-function styleHead(team: string, role: string): HTMLElement {
-  return h('div', { class: 'style-head' }, crest(team, 'sm'), h('h3', { class: 'card__title' }, `${team} `, h('span', { class: 'card__subtitle' }, role)));
-}
-
-function styleCard(team: string, role: string, card: StyleCard | undefined, missing: string): HTMLElement {
-  if (!card) {
-    return h('section', { class: 'card' }, styleHead(team, role), h('p', { class: 'muted', style: 'margin:0' }, missing));
-  }
-  return h(
-    'section',
-    { class: 'card' },
-    styleHead(team, role),
+function styleNotes(team: string, card: StyleCard | undefined): HTMLElement {
+  if (!card) return block(team, h('p', { class: 'hint' }, 'Sin ficha de estilo para este equipo.'));
+  const rest = sentences(card.summary).filter((s) => s !== keySentence(card.summary));
+  return block(
+    team,
     h(
-      'div',
-      { class: 'style-meta' },
-      h('span', null, `Sistema: ${card.formation || '—'}`),
-      h('span', null, `Entrenador: ${card.coach ?? '—'}`),
-      card.updatedAt ? h('span', null, `Actualizada: ${fmtDate(card.updatedAt.slice(0, 10), false)}`) : null,
+      'ul',
+      { class: 'notes' },
+      h('li', null, keySentence(card.summary)),
+      card.homeNotes ? h('li', null, card.homeNotes) : null,
+      card.awayNotes ? h('li', null, card.awayNotes) : null,
     ),
-    h('p', { class: 'style-summary' }, card.summary),
-    h('div', { class: 'stack', style: 'gap:6px;margin-bottom:12px' }, SCALES.map((s) => scaleRow(s.label, card[s.key]))),
-    h('div', { class: 'stack', style: 'gap:6px;margin-bottom:12px' }, h('p', { class: 'note' }, h('strong', null, 'En casa: '), card.homeNotes || '—'), h('p', { class: 'note' }, h('strong', null, 'Fuera: '), card.awayNotes || '—')),
-    card.sources?.length
-      ? [
-          h('h4', { class: 'section-title' }, 'Fuentes'),
-          h(
+    h(
+      'details',
+      { class: 'more' },
+      h('summary', null, 'Más detalle y fuentes'),
+      rest.length ? h('p', null, rest.join(' ')) : null,
+      card.sources?.length
+        ? h(
             'ul',
             { class: 'sources' },
-            card.sources.map((s) =>
-              h('li', null, extLink(s.url, s.title || s.url), h('span', { class: 'muted' }, ` — ${s.outlet}${s.date ? `, ${fmtDate(s.date.slice(0, 10), false)}` : ''}`)),
-            ),
-          ),
-        ]
-      : null,
+            card.sources.map((s) => h('li', null, extLink(s.url, s.title || s.url), h('span', null, ` ${s.outlet}${s.date ? `, ${fmtDate(s.date.slice(0, 10), false)}` : ''}`))),
+          )
+        : null,
+      card.updatedAt ? h('p', { class: 'hint' }, `Ficha del ${fmtDate(card.updatedAt.slice(0, 10), false)}.`) : null,
+    ),
   );
 }
 
 function styleTab(ctx: MatchViewContext): HTMLElement[] {
   const { pred } = ctx;
   const find = (styles: StyleFile | null, t: string) => styles?.teams.find((c) => c.team === t);
-  const out: HTMLElement[] = [];
-  if (!ctx.cross && !ctx.homeStyles) out.push(h('p', { class: 'notice' }, 'Todavía no hay fichas de estilo para esta liga.'));
-  const missing = (styles: StyleFile | null) =>
-    styles ? 'Sin ficha de estilo para este equipo.' : ctx.cross ? 'Su liga todavía no tiene fichas de estilo.' : 'Sin ficha de estilo para este equipo.';
-  const role = (r: string, origin: string | null | undefined) => (ctx.cross && origin ? `${r} · ${origin}` : r);
-  out.push(
+  const a = find(ctx.homeStyles, pred.home);
+  const b = find(ctx.awayStyles, pred.away);
+
+  // Primero el dato medido; la valoración de la prensa, después y explicada
+  const facts = h('div', { class: 'cols__cell' });
+  if ([ctx.homeLeagueId, ctx.awayLeagueId].every((id) => ctx.analysis.index.has(id))) {
+    replaceChildren(facts, block('En datos', status('Cargando datos de la temporada…')));
+    void import('./analysis/view')
+      .then((m) => m.styleFacts({ leagueId: ctx.homeLeagueId, team: pred.home }, { leagueId: ctx.awayLeagueId, team: pred.away }, ctx.analysis))
+      .then((rows: StyleFact[]) => {
+        if (!rows.length) return facts.remove();
+        replaceChildren(
+          facts,
+          block('En datos', compareTable('Datos de estilo de la temporada', pred.home, pred.away, rows), h('p', { class: 'hint' }, 'Medias por partido esta temporada. Entre paréntesis, el puesto en su liga de más a menos.')),
+        );
+      })
+      .catch(() => facts.remove());
+  }
+  if (!a && !b) return [facts, h('p', { class: 'notice' }, 'Todavía no hay fichas de estilo de estos equipos.')];
+
+  const score = (c: StyleCard | undefined, k: (typeof SCALES)[number]['key']) => (c ? `${c[k]} de 5` : '—');
+  return [
     h(
       'div',
-      { class: 'grid-2' },
-      styleCard(pred.home, role('local', ctx.homeOrigin), find(ctx.homeStyles, pred.home), missing(ctx.homeStyles)),
-      styleCard(pred.away, role('visitante', ctx.awayOrigin), find(ctx.awayStyles, pred.away), missing(ctx.awayStyles)),
+      { class: 'cols' },
+      facts.firstChild ? facts : null,
+      block(
+        'Según la prensa',
+        compareTable('Valoración de estilo', pred.home, pred.away, [
+          ['Entrenador', a?.coach ?? '—', b?.coach ?? '—'],
+          ['Sistema', a?.formation || '—', b?.formation || '—'],
+          ...SCALES.map((s): [string, string, string] => [s.label, score(a, s.key), score(b, s.key)]),
+        ]),
+        h('p', { class: 'hint' }, '1 es muy poco y 5 es mucho. Es una valoración orientativa a partir de las crónicas citadas, no una medición.'),
+      ),
     ),
-  );
-  return out;
+    h('div', { class: 'cols' }, styleNotes(pred.home, a), styleNotes(pred.away, b)),
+  ];
 }
 
 /* ------------------------------ Referencias ----------------------------- */
 
-function referenceLinks(pred: Prediction): HTMLElement {
+function referenceLinks(): HTMLElement {
   const links: [string, string][] = [
     ['AdamChoi', 'https://www.adamchoi.co.uk'],
     ['Sofascore', 'https://www.sofascore.com/'],
@@ -538,13 +453,10 @@ function referenceLinks(pred: Prediction): HTMLElement {
     ['Marca', 'https://www.marca.com/futbol.html'],
     ['AS', 'https://as.com/futbol/'],
   ];
-  const id = nextId('refs');
   return h(
-    'section',
-    { class: 'card', 'aria-labelledby': id },
-    h('h3', { class: 'section-title', id }, 'Consultar en otras fuentes'),
-    h('div', { class: 'ref-links' }, links.map(([t, u]) => extLink(u, t, { 'aria-label': `${t} (abre en pestaña nueva)` }))),
-    h('p', { class: 'muted small', style: 'margin:8px 0 0' }, `Busca «${pred.home}» o «${pred.away}» en cada sitio para contrastar.`),
+    'p',
+    { class: 'ref-links' },
+    h('span', null, 'Contrasta en'),
+    links.map(([t, u]) => extLink(u, t, { 'aria-label': `${t} (abre en pestaña nueva)` })),
   );
 }
-

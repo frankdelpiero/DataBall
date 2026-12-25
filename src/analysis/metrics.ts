@@ -49,7 +49,7 @@ export const TEAM_METRICS = define({
   dxg: { label: 'Goles − xG', sections: ['ofensiva'], decimals: 2, calc: (o) => minus(o.gf, o.xgf), hint: 'Positivo: marca más de lo que generan sus ocasiones.' },
   tir: { label: 'Tiros', sections: ['ofensiva'] },
   tp: { label: 'Tiros a puerta', sections: ['ofensiva'] },
-  ptp: { label: '% tiros a puerta', sections: ['ofensiva'], kind: 'pct', calc: (o) => pct(o.tp, o.tir), hint: 'Puntería: tiros a puerta entre tiros totales.' },
+  ptp: { label: '% tiros a puerta', sections: ['ofensiva'], kind: 'pct', calc: (o) => pct(o.tp, o.tir), hint: 'Tiros a puerta entre tiros totales.' },
   gtp: { label: 'Goles por tiro a puerta', sections: ['ofensiva'], kind: 'ratio', calc: (o) => ratio(o.gf, o.tp) },
   gt: { label: 'Goles por tiro', sections: ['ofensiva'], kind: 'ratio', calc: (o) => ratio(o.gf, o.tir) },
   xgt: { label: 'xG por tiro', sections: ['ofensiva'], kind: 'ratio', decimals: 3, calc: (o) => ratio(o.xgf, o.tir), hint: 'Calidad media de cada disparo.' },
@@ -150,69 +150,71 @@ export const PLAYER_METRICS = define({
   pp: { label: 'Goles en propia puerta', sections: ['miscelanea'], lowerBetter: true },
 });
 
+/** Qué significa cada cuadrante: arriba izquierda, arriba derecha, abajo izquierda, abajo derecha ('' = sin rótulo). */
+export type Zones = [string, string, string, string];
 export interface Reading {
   title: string;
   x: string;
   y: string;
-  hint: string;
+  zones: Zones;
 }
 
-/** Lecturas preparadas: pares de ejes con una explicación de cómo leer el gráfico. */
+/** Lecturas preparadas: pares de ejes con el rótulo de sus cuadrantes. */
 export const READINGS: Record<Level, Record<SectionKey, Reading[]>> = {
   teams: {
     ofensiva: [
-      { title: 'Puntería', x: 'tir', y: 'ptp', hint: 'Arriba a la derecha: tira mucho y con puntería. Abajo a la derecha: dispara mucho, pero mal.' },
-      { title: 'Peligrosidad', x: 'tir', y: 'gt', hint: 'Arriba a la izquierda: necesita pocos tiros para marcar.' },
-      { title: 'Suerte o pegada', x: 'xgf', y: 'gf', hint: 'Por encima del resto con el mismo xG: está marcando más de lo que generan sus ocasiones, algo difícil de sostener.' },
-      { title: 'Cantidad o calidad', x: 'tir', y: 'xgt', hint: 'A la derecha, volumen de tiro; arriba, tiros desde mejores posiciones.' },
-      { title: 'Remate a puerta', x: 'tp', y: 'gtp', hint: 'Arriba: convierte en gol gran parte de lo que va a puerta.' },
+      { title: 'Puntería', x: 'tir', y: 'ptp', zones: ['Pocos tiros, buena puntería', 'Muchos y a puerta', '', 'Muchos, pero fuera'] },
+      { title: 'Peligrosidad', x: 'tir', y: 'gt', zones: ['Marca con pocos tiros', 'Mucho tiro y gol', '', 'Tira mucho, marca poco'] },
+      { title: 'Suerte o pegada', x: 'xgf', y: 'gf', zones: ['Marca más de lo esperado', 'Ataque dominante', 'Ataque pobre', 'Marca menos de lo esperado'] },
+      { title: 'Cantidad o calidad', x: 'tir', y: 'xgt', zones: ['Pocos y claros', 'Muchos y claros', 'Pocos y malos', 'Muchos y malos'] },
+      { title: 'Remate a puerta', x: 'tp', y: 'gtp', zones: ['Pocos, pero gol', 'Muchos y gol', '', 'Muchos sin premio'] },
     ],
     creacion: [
-      { title: 'Posesión con sentido', x: 'pos', y: 'pasTiro', hint: 'Abajo a la derecha: mucha posesión que no acaba en tiro.' },
-      { title: 'Estilo de juego', x: 'plar', y: 'pos', hint: 'Arriba a la izquierda: toque y control. Abajo a la derecha: juego directo.' },
-      { title: 'Juego por bandas', x: 'cen', y: 'pcen', hint: 'Arriba a la derecha: centra mucho y bien.' },
+      { title: 'Posesión con sentido', x: 'pos', y: 'pasTiro', zones: ['Crea sin balón', 'Domina y crea', '', 'Domina sin crear'] },
+      { title: 'Estilo de juego', x: 'plar', y: 'pos', zones: ['Toque y control', '', '', 'Juego directo'] },
+      { title: 'Juego por bandas', x: 'cen', y: 'pcen', zones: ['Centra poco y bien', 'Centra mucho y bien', '', 'Centra mucho y mal'] },
     ],
     defensiva: [
-      { title: 'Solidez defensiva', x: 'inter', y: 'gc', hint: 'Abajo a la derecha: intercepta mucho y encaja poco.' },
-      { title: 'Lo que concede', x: 'tirC', y: 'xgtC', hint: 'Abajo a la izquierda: concede pocos tiros y malos.' },
-      { title: 'Merecido o no', x: 'xgc', y: 'gc', hint: 'Por debajo del resto con el mismo xG en contra: encaja menos de lo que merece.' },
-      { title: 'Presión y duelo', x: 'recu', y: 'pdue', hint: 'Arriba a la derecha: recupera mucho y gana los duelos.' },
+      { title: 'Solidez defensiva', x: 'inter', y: 'gc', zones: ['Roba poco, encaja mucho', '', '', 'Roba mucho, encaja poco'] },
+      { title: 'Lo que concede', x: 'tirC', y: 'xgtC', zones: ['Pocos, pero claros', 'Muchos y claros', 'Pocos y malos', 'Muchos y malos'] },
+      { title: 'Merecido o no', x: 'xgc', y: 'gc', zones: ['Encaja más de lo esperado', '', '', 'Encaja menos de lo esperado'] },
+      { title: 'Presión y duelo', x: 'recu', y: 'pdue', zones: ['', 'Recupera y gana duelos', '', 'Recupera, pierde duelos'] },
     ],
     porteros: [
-      { title: 'Fiabilidad', x: 'tpC', y: 'ppar', hint: 'Arriba a la derecha: le llegan mucho y aun así responde.' },
-      { title: 'Puntos que da la portería', x: 'gev', y: 'p0', hint: 'Arriba a la derecha: encaja menos de lo esperado y lo traduce en porterías a cero.' },
+      { title: 'Fiabilidad', x: 'tpC', y: 'ppar', zones: ['Poco trabajo, seguro', 'Mucho trabajo, seguro', '', 'Mucho trabajo, inseguro'] },
+      { title: 'Puntos que da la portería', x: 'gev', y: 'p0', zones: ['', 'Evita goles y deja a cero', '', ''] },
     ],
     miscelanea: [
-      { title: 'Inteligencia', x: 'inter', y: 'fal', hint: 'Abajo a la derecha: roba balones sin hacer falta.' },
-      { title: 'Caos', x: 'fal', y: 'ama', hint: 'Arriba a la izquierda: pocas faltas pero muchas tarjetas.' },
-      { title: 'Faltas: dar y recibir', x: 'fal', y: 'falR', hint: 'Arriba a la izquierda: le hacen más faltas de las que comete.' },
+      { title: 'Inteligencia', x: 'inter', y: 'fal', zones: ['Falta sin robar', 'Intenso', '', 'Roba sin falta'] },
+      { title: 'Caos', x: 'fal', y: 'ama', zones: ['Pocas faltas, muchas tarjetas', '', '', 'Muchas faltas, pocas tarjetas'] },
+      { title: 'Faltas: dar y recibir', x: 'fal', y: 'falR', zones: ['Recibe más que comete', '', '', 'Comete más que recibe'] },
     ],
   },
   players: {
     ofensiva: [
-      { title: 'Definición', x: 'tir', y: 'gol', hint: 'Arriba a la izquierda: marca mucho con pocos tiros.' },
-      { title: 'xG y xA (Premier)', x: 'xa', y: 'xg', hint: 'Arriba: rematador. A la derecha: creador. En la esquina, ambas cosas.' },
-      { title: 'Presencia en el área', x: 'tArea', y: 'gol', hint: 'Arriba a la izquierda: pocos toques en el área, pero letales.' },
-      { title: 'Goles y asistencias', x: 'ast', y: 'gol', hint: 'Esquina superior derecha: los más completos en ataque.' },
+      { title: 'Definición', x: 'tir', y: 'gol', zones: ['Marca con pocos tiros', 'Goleador', '', 'Tira mucho, marca poco'] },
+      { title: 'xG y xA (Premier)', x: 'xa', y: 'xg', zones: ['Rematador', 'Completo', '', 'Creador'] },
+      { title: 'Presencia en el área', x: 'tArea', y: 'gol', zones: ['Letal', 'Goleador de área', '', 'Mucha área, poco gol'] },
+      { title: 'Goles y asistencias', x: 'ast', y: 'gol', zones: ['Goleador', 'Completo', '', 'Asistente'] },
     ],
     creacion: [
-      { title: 'Creadores', x: 'pasTiro', y: 'ast', hint: 'Abajo a la derecha: crea mucho, pero sus compañeros no lo aprovechan.' },
-      { title: 'Progresión', x: 'cond', y: 'pasTiro', hint: 'Arriba a la derecha: conduce y además genera tiros.' },
-      { title: 'Seguridad con balón', x: 'pas', y: 'ppas', hint: 'Arriba a la derecha: participa mucho y casi no falla.' },
+      { title: 'Creadores', x: 'pasTiro', y: 'ast', zones: ['Asiste con poco', 'Gran creador', '', 'Crea sin premio'] },
+      { title: 'Progresión', x: 'cond', y: 'pasTiro', zones: ['Crea sin conducir', 'Conduce y crea', '', 'Conduce sin crear'] },
+      { title: 'Seguridad con balón', x: 'pas', y: 'ppas', zones: ['Poco y seguro', 'Mucho y seguro', '', 'Mucho y arriesgado'] },
     ],
     defensiva: [
-      { title: 'Robo', x: 'inter', y: 'entOk', hint: 'Arriba a la derecha: corta pases y gana entradas.' },
-      { title: 'Recuperadores', x: 'recu', y: 'pdue', hint: 'Arriba a la derecha: recupera mucho y gana sus duelos.' },
+      { title: 'Robo', x: 'inter', y: 'entOk', zones: ['Gana entradas', 'Corta y gana', '', 'Corta pases'] },
+      { title: 'Recuperadores', x: 'recu', y: 'pdue', zones: ['Gana duelos', 'Recupera y gana', '', 'Recupera mucho'] },
     ],
     porteros: [
-      { title: 'Fiabilidad', x: 'par', y: 'ppar', hint: 'Arriba a la derecha: muy exigido y muy fiable.' },
-      { title: 'Portero activo', x: 'inter', y: 'recu', hint: 'A la derecha y arriba: sale de la portería a cortar y recuperar.' },
-      { title: 'Juego con los pies', x: 'larOk', y: 'ppas', hint: 'Arriba a la derecha: combina mucho pase largo bueno con acierto.' },
+      { title: 'Fiabilidad', x: 'par', y: 'ppar', zones: ['Poco trabajo, seguro', 'Mucho trabajo, seguro', '', 'Mucho trabajo, inseguro'] },
+      { title: 'Portero activo', x: 'inter', y: 'recu', zones: ['', 'Sale a cortar', 'Bajo palos', ''] },
+      { title: 'Juego con los pies', x: 'larOk', y: 'ppas', zones: ['Juega en corto', 'Largo y preciso', '', 'Largo y arriesgado'] },
     ],
     miscelanea: [
-      { title: 'Inteligencia', x: 'inter', y: 'fal', hint: 'Abajo a la derecha: roba sin cometer faltas.' },
-      { title: 'Faltas y amarillas', x: 'fal', y: 'ama', hint: 'Arriba a la izquierda: ve tarjetas con pocas faltas.' },
-      { title: 'Los más castigados', x: 'fal', y: 'falR', hint: 'Arriba: los que más faltas provocan.' },
+      { title: 'Inteligencia', x: 'inter', y: 'fal', zones: ['Falta sin robar', 'Intenso', '', 'Roba sin falta'] },
+      { title: 'Faltas y amarillas', x: 'fal', y: 'ama', zones: ['Tarjeta fácil', '', '', 'Se libra de tarjetas'] },
+      { title: 'Los más castigados', x: 'fal', y: 'falR', zones: ['Recibe muchas', 'Da y recibe', '', 'Comete muchas'] },
     ],
   },
 };

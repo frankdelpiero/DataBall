@@ -20,7 +20,8 @@
     "fiabilidad": "tsx scripts/fiabilidad.ts",
     "umbrales": "tsx scripts/umbrales.ts",
     "pronostico": "tsx scripts/pronostico.ts",
-    "resultados": "tsx scripts/actualizar-resultados.ts"
+    "resultados": "tsx scripts/actualizar-resultados.ts",
+    "publicar": "tsx scripts/publicar.ts"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

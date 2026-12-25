@@ -3,12 +3,14 @@ import type { AnalysisInfo, LeagueInfo } from '../../types';
 import { hideTip, mountCharts } from '../charts';
 import { loadAnalysis } from '../data';
 import { h, replaceChildren, status, type Child } from '../dom';
+import { COVERAGE } from '../coverage';
 import { isEuropean } from '../leagueSelector';
 import { teamPicker } from '../teamPicker';
 import { compareView, defaultCompare, type CompareState } from './compare';
 import { defaultExplore, exploreView, type ExploreState } from './explore';
 import { defaultMatches, matchesView, type MatchesState } from './matches';
-import { COVERAGE, fullDate, selectField, toLoaded, type LoadedLeague, type Option, type Row } from './shared';
+import { TEAM_METRICS, standing } from '../../analysis/metrics';
+import { fullDate, ordinal, selectField, textOf, toLoaded, type LoadedLeague, type Option, type Row } from './shared';
 
 export interface AnalysisContext {
   leagues: LeagueInfo[];
@@ -19,9 +21,10 @@ export interface AnalysisContext {
 type Tab = 'explorar' | 'comparar' | 'partidos';
 const TABS: [Tab, string][] = [
   ['explorar', 'Explorar'],
-  ['comparar', 'Comparar dos equipos'],
+  ['comparar', 'Comparar equipos'],
   ['partidos', 'Partidos'],
 ];
+export const isAnalysisTab = (v: string | null): v is Tab => TABS.some(([k]) => k === v);
 type Scope = 'liga' | 'top5' | 'todas';
 const TOP5 = ['esp-1', 'eng-1', 'ita-1', 'ger-1', 'fra-1'];
 
@@ -80,37 +83,29 @@ function repaint(host: HTMLElement, children: (Child | Child[])[]): void {
 
 const levelOf = (id: string, ctx: AnalysisContext) => ctx.index.get(id)?.level ?? 'no';
 
-/** Tarjeta lateral: qué ligas tienen análisis, cuáles parcial y cuáles no. */
+/** Qué ligas tienen análisis y cuáles no; plegado, al pie de la página. */
 export function coverageCard(ctx: AnalysisContext, current: string, onPick: (id: string) => void): HTMLElement {
   const withData = ctx.leagues.filter((l) => l.matchCount > 0 && !isEuropean(l));
   const group = (level: 'completo' | 'parcial') => [
-    h('div', { class: 'coverage__group' }, h('span', { class: COVERAGE[level].badge }, COVERAGE[level].text)),
+    h('h4', null, COVERAGE[level].text),
+    level === 'parcial' ? h('p', { class: 'hint' }, COVERAGE.parcial.detail) : null,
     h(
       'div',
-      { class: 'coverage__list' },
+      { class: 'chips' },
       withData
         .filter((l) => levelOf(l.id, ctx) === level)
-        .map((l) =>
-          h(
-            'button',
-            { type: 'button', class: 'euro-chip', 'aria-pressed': l.id === current ? 'true' : 'false', onclick: () => onPick(l.id) },
-            l.name,
-            h('small', null, l.country),
-          ),
-        ),
+        .map((l) => h('button', { type: 'button', class: 'chip', 'aria-pressed': l.id === current ? 'true' : 'false', onclick: () => onPick(l.id) }, `${l.name} (${l.country})`)),
     ),
-    level === 'parcial' ? h('p', { class: 'coverage__none', style: 'margin-top:8px' }, 'Sin intercepciones, duelos, centros ni otras métricas avanzadas: la fuente no las publica.') : null,
   ];
   const without = withData.filter((l) => levelOf(l.id, ctx) === 'no').sort((a, b) => a.country.localeCompare(b.country, 'es') || a.tier - b.tier);
-  // En móvil va plegada para que el análisis quede a la vista
   return h(
     'details',
-    { class: 'card coverage', open: !window.matchMedia('(max-width: 899px)').matches },
-    h('summary', { class: 'section-title' }, 'Ligas con análisis de datos'),
+    { class: 'sheet coverage' },
+    h('summary', null, 'Ligas con análisis de datos'),
     ...group('completo'),
     ...group('parcial'),
-    h('div', { class: 'coverage__group' }, h('span', { class: COVERAGE.no.badge }, `${COVERAGE.no.text} (${without.length})`)),
-    h('p', { class: 'coverage__none' }, `Solo tienen pronósticos: ${without.map((l) => `${l.name} (${l.country})`).join(', ')}.`),
+    h('h4', null, COVERAGE.no.text),
+    h('p', { class: 'hint' }, `${without.map((l) => `${l.name} (${l.country})`).join(', ')}.`),
   );
 }
 
@@ -141,6 +136,7 @@ export async function renderAnalysis(
   st: AnalysisState,
   alive: () => boolean,
   onForecast: (r: ForecastRequest) => void,
+  onTab: () => void,
 ): Promise<void> {
   const paint = async (): Promise<void> => {
     const ids = st.scope === 'liga' ? [league.id] : [...ctx.index.keys()].filter((id) => st.scope === 'todas' || TOP5.includes(id));
@@ -153,11 +149,8 @@ export async function renderAnalysis(
     const header = (hint: string) =>
       h(
         'div',
-        { class: 'stack' },
-        h(
-          'div',
-          { class: 'line-head' },
-          h('div', null, h('h2', { class: 'an-title' }, 'Análisis de datos'), h('p', { class: 'an-hint', style: 'margin-top:4px' }, hint)),
+        { class: 'sheet__head sheet__head--split' },
+          h('div', null, h('h2', { class: 'title' }, st.scope === 'liga' ? league.name : scopes.find(([v]) => v === st.scope)?.[1]), hint ? h('p', { class: 'hint' }, hint) : null),
           ctx.index.size
             ? selectField('Ligas incluidas', scopes, st.scope, (v) => {
                 st.scope = v as Scope;
@@ -165,23 +158,22 @@ export async function renderAnalysis(
                 void paint();
               })
             : null,
-        ),
       );
 
     if (st.scope === 'liga' && own === 'no') {
       repaint(host, [
         h(
           'div',
-          { class: 'card stack' },
-          header(`${league.name} · ${league.country}`),
+          { class: 'sheet flow' },
+          header(''),
           h(
             'p',
-            { class: 'notice notice--warn' },
+            { class: 'notice' },
             isEuropean(league)
               ? `El análisis de datos se hace por liga nacional. Para un cruce de ${league.name}, crea el enfrentamiento en «Pronósticos» y abre su pestaña «Análisis»: funciona si las ligas de los dos equipos tienen datos.`
               : `${league.name} (${league.country}) no tiene análisis de datos: nuestras fuentes no ofrecen a la vez xG por partido y estadísticas de equipos y jugadores de esta liga. Sus pronósticos siguen disponibles.`,
           ),
-          h('p', { class: 'an-hint' }, 'Elige una de las ligas con análisis en el panel lateral, o amplía arriba las ligas incluidas.'),
+          h('p', { class: 'hint' }, 'Abajo tienes las ligas con análisis. También puedes ampliar las ligas incluidas.'),
         ),
       ]);
       return;
@@ -198,7 +190,6 @@ export async function renderAnalysis(
     if (!alive()) return;
 
     const until = leagues.map((l) => l.data.until).sort().at(-1) ?? '';
-    const names = st.scope === 'liga' ? `${league.name} · ${league.country}` : scopes.find(([v]) => v === st.scope)?.[1];
     const tabs = h(
       'div',
       { class: 'tablist', role: 'tablist', 'aria-label': 'Secciones del análisis de datos' },
@@ -212,6 +203,7 @@ export async function renderAnalysis(
             'aria-selected': st.tab === key ? 'true' : 'false',
             onclick: () => {
               st.tab = key;
+              onTab();
               void paint();
             },
           },
@@ -223,17 +215,17 @@ export async function renderAnalysis(
     repaint(host, [
       h(
         'div',
-        { class: 'card stack' },
-        header(`${names}, temporada ${leagues[0].data.season}. Partidos hasta el ${fullDate(until)}.`),
-        partial ? h('p', { class: 'notice notice--warn' }, h('strong', null, `${COVERAGE.parcial.text}. `), COVERAGE.parcial.detail) : null,
+        { class: 'sheet flow' },
+        header(`Temporada ${leagues[0].data.season}. Partidos hasta el ${fullDate(until)}.`),
         tabs,
-      ),
-      body(leagues),
-      h(
-        'p',
-        { class: 'muted small', style: 'margin:0' },
+        partial ? h('p', { class: 'notice' }, `${COVERAGE.parcial.text}: ${COVERAGE.parcial.detail[0].toLowerCase()}${COVERAGE.parcial.detail.slice(1)}`) : null,
+        body(leagues),
+        h(
+          'p',
+          { class: 'hint sources-note' },
         'Fuentes: ESPN (equipos y jugadores), football-data.co.uk (partidos y xG) y Fantasy Premier League (xG y xA por jugador, solo Premier). ' +
           '«Por 90» divide entre partidos jugados (equipos) o entre minutos (jugadores). Quien cambió de club dentro de la liga figura en el actual con todos sus datos.',
+        ),
       ),
     ]);
   };
@@ -267,13 +259,14 @@ export async function renderAnalysis(
     return [
       h(
         'div',
-        { class: 'card stack' },
-        h('div', { class: 'an-vs' }, picker('Equipo A', 'a', a, b), h('span', null, 'VS'), picker('Equipo B', 'b', b, a)),
+        { class: 'an-vs' },
+        picker('Equipo A', 'a', a, b),
+        picker('Equipo B', 'b', b, a),
         a.league === b.league
           ? h(
               'button',
               { type: 'button', class: 'btn', onclick: () => onForecast({ leagueId: a.league.info.id, home: a.name, away: b.name }) },
-              `Ver pronóstico de ${a.name} – ${b.name}`,
+              'Ver pronóstico',
             )
           : null,
       ),
@@ -292,8 +285,9 @@ export interface MatchSide {
 }
 
 /** Contenido de la pestaña «Análisis» de un partido; avisa si alguna de las ligas no tiene datos. */
-export function matchAnalysis(home: MatchSide, away: MatchSide, ctx: AnalysisContext, st: CompareState): HTMLElement {
-  const host = h('div', { class: 'stack', style: 'gap:14px' });
+export function matchAnalysis(home: MatchSide, away: MatchSide, ctx: AnalysisContext, holder: { compare: CompareState | null }): HTMLElement {
+  const st = (holder.compare ??= defaultCompare());
+  const host = h('div', { class: 'flow' });
   const nameOf = (id: string) => {
     const l = ctx.leagues.find((x) => x.id === id);
     return l ? `${l.name} (${l.country})` : id;
@@ -304,8 +298,8 @@ export function matchAnalysis(home: MatchSide, away: MatchSide, ctx: AnalysisCon
     const available = [...ctx.index.keys()].map(nameOf).join(', ');
     replaceChildren(
       host,
-      h('p', { class: 'notice notice--warn' }, `${missing.map(nameOf).join(' y ')}: sin análisis de datos. Nuestras fuentes no ofrecen a la vez xG por partido y estadísticas de equipos y jugadores.`),
-      h('p', { class: 'an-hint' }, available ? `Disponible en: ${available}.` : 'Todavía no se han generado datos de análisis.'),
+      h('p', { class: 'notice' }, `${missing.map(nameOf).join(' y ')}: sin análisis de datos. Nuestras fuentes no ofrecen a la vez xG por partido y estadísticas de equipos y jugadores.`),
+      h('p', { class: 'hint' }, available ? `Disponible en: ${available}.` : 'Todavía no se han generado datos de análisis.'),
     );
     return host;
   }
@@ -322,7 +316,7 @@ export function matchAnalysis(home: MatchSide, away: MatchSide, ctx: AnalysisCon
       const partial = ids.filter((id) => ctx.index.get(id)?.level === 'parcial');
       const paint = (): void =>
         repaint(host, [
-          partial.length ? h('p', { class: 'notice notice--warn' }, h('strong', null, `${COVERAGE.parcial.text} en ${partial.map(nameOf).join(' y ')}. `), COVERAGE.parcial.detail) : null,
+          partial.length ? h('p', { class: 'notice' }, `${COVERAGE.parcial.text} en ${partial.map(nameOf).join(' y ')}. ${COVERAGE.parcial.detail}`) : null,
           compareView(a, b, st, (change) => {
             Object.assign(st, change);
             paint();
@@ -332,4 +326,24 @@ export function matchAnalysis(home: MatchSide, away: MatchSide, ctx: AnalysisCon
     })
     .catch((err: unknown) => replaceChildren(host, status(err instanceof Error ? err.message : 'No se pudo cargar el análisis.', 'error')));
   return host;
+}
+
+/** Fila de la tabla «En datos»: [métrica, local, visitante]. */
+export type StyleFact = [string, string, string];
+const STYLE_METRICS = ['pos', 'plar', 'cen', 'cor', 'tir', 'recu', 'fal', 'ama'];
+
+/** Cómo juega cada equipo según las estadísticas de la temporada, con su puesto en la liga. */
+export async function styleFacts(home: MatchSide, away: MatchSide, ctx: AnalysisContext): Promise<StyleFact[]> {
+  const leagues = await load([...new Set([home.leagueId, away.leagueId])], ctx);
+  const [a, b] = [home, away].map((s) => leagues.find((l) => l.info.id === s.leagueId)?.teams.find((t) => t.name === s.team));
+  if (!a || !b) return [];
+  return STYLE_METRICS.flatMap((k): StyleFact[] => {
+    // Aquí el puesto va de más a menos, también en faltas y tarjetas
+    const m = { ...TEAM_METRICS[k], lowerBetter: false };
+    const [x, y] = [a, b].map((t) => {
+      const r = standing(t, t.league.teams, m);
+      return r ? `${textOf(t, m, true)} (${ordinal(r.rank)})` : null;
+    });
+    return x && y ? [[m.label, x, y]] : [];
+  });
 }

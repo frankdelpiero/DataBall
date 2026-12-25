@@ -1,13 +1,11 @@
-/** Panel lateral del modo europeo: cruce entre equipos de ligas distintas. */
-import type { Fixture, LeagueData, LeagueInfo } from '../types';
+/** Selección del modo europeo: cruce entre equipos de ligas distintas. */
+import type { LeagueInfo } from '../types';
 import { h, nextId, replaceChildren, store } from './dom';
 import { loadLeague } from './data';
-import { fmtDate, tierLabel, todayLocal } from './format';
+import { todayLocal } from './format';
 import { currentTeams } from './leaguePanel';
 import { isEuropean } from './leagueSelector';
-import { crest } from './components';
 import { competitionParticipants, participantsSeason, type Participant } from './kits';
-import { normName } from './text';
 import { teamPicker, type PickerOption, type TeamPicker } from './teamPicker';
 
 export interface CrossPick {
@@ -82,42 +80,7 @@ export function domesticLeagues(leagues: LeagueInfo[]): LeagueInfo[] {
 }
 
 export function leagueOriginLabel(l: LeagueInfo | undefined): string | null {
-  return l ? `${l.name} · ${l.country}` : null;
-}
-
-/* ----------------------- Búsqueda de equipos por nombre ----------------------- */
-
-export { normName };
-
-function findIn(data: LeagueData, name: string): string | null {
-  const teams = currentTeams(data);
-  if (teams.includes(name)) return name;
-  const n = normName(name);
-  return teams.find((t) => normName(t) === n) ?? null;
-}
-
-/**
- * Busca un equipo por nombre en las ligas domésticas (coincidencia exacta o normalizada).
- * Recorre primero las ligas preferidas y después por nivel (primeras divisiones antes).
- */
-export async function resolveTeam(name: string, domestic: LeagueInfo[], preferred: string[] = []): Promise<CrossPick | null> {
-  const order = [...domestic].sort((a, b) => {
-    const pa = preferred.indexOf(a.id);
-    const pb = preferred.indexOf(b.id);
-    const ra = pa < 0 ? 99 : pa;
-    const rb = pb < 0 ? 99 : pb;
-    return ra - rb || (a.tier || 99) - (b.tier || 99);
-  });
-  for (const l of order) {
-    try {
-      const b = await loadLeague(l.id);
-      const t = findIn(b.data, name);
-      if (t) return { leagueId: l.id, team: t };
-    } catch {
-      /* liga no disponible: seguir buscando */
-    }
-  }
-  return null;
+  return l ? `${l.name}, ${l.country}` : null;
 }
 
 /** Valor de opción de un participante con datos ("liga|equipo"). */
@@ -131,25 +94,12 @@ function parsePick(v: string): CrossPick | null {
   return { leagueId: v.slice(0, i), team: v.slice(i + 1) };
 }
 
-/** Busca un equipo (nombre de la API o de la prensa) entre los participantes de la competición. */
-export function matchParticipant(compId: string, name: string): CrossPick | null {
-  const list = competitionParticipants(compId);
-  if (!list) return null;
-  const n = normName(name);
-  const p = list.find((x) => x.leagueId && x.dataName && (normName(x.name) === n || normName(x.dataName) === n));
-  return p?.leagueId && p.dataName ? { leagueId: p.leagueId, team: p.dataName } : null;
-}
-
-/** Nombre "de prensa" de un equipo si figura en alguna lista de participantes. */
-export function displayName(compId: string, pick: CrossPick): string {
-  const p = competitionParticipants(compId)?.find((x) => x.leagueId === pick.leagueId && x.dataName === pick.team);
-  return p?.name ?? pick.team;
-}
-
 /* --------------------------------- Panel --------------------------------- */
 
 export interface CrossPanel {
   el: HTMLElement;
+  /** Explicación del modo, para la portada de la competición. */
+  intro: string;
   /** Fija liga + equipo de un lado (null = solo limpia el equipo). */
   setSide(side: Side, pick: CrossPick | null): Promise<void>;
   setDate(date: string): void;
@@ -164,10 +114,9 @@ export function crossPanel(opts: {
   const domestic = domesticLeagues(opts.leagues);
   const state = loadState(domestic);
   const save = () => store.set(STATE_KEY, JSON.stringify(state));
-  const titleId = nextId('cross-title');
   const dateId = nextId('cross-date');
 
-  const warning = h('p', { class: 'notice notice--warn', role: 'status', hidden: true });
+  const warning = h('p', { class: 'notice', role: 'status', hidden: true });
   const error = h('p', { class: 'form-error', role: 'alert', hidden: true });
 
   const leagueOptions = () => {
@@ -181,19 +130,19 @@ export function crossPanel(opts: {
       h(
         'optgroup',
         { label: country },
-        ls.map((l) => h('option', { value: l.id }, `${l.name} · ${tierLabel(l.tier)}`)),
+        ls.map((l) => h('option', { value: l.id }, l.name)),
       ),
     );
   };
 
   const participants = competitionParticipants(opts.competition.id);
-  const compShort = opts.competition.name.replace(/^UEFA\s+/i, '');
   const leagueName = (id: string | null) => (id ? (opts.leagues.find((l) => l.id === id)?.name ?? id) : '');
   const pickerOptions: PickerOption[] = (participants ?? []).map((p: Participant) => {
     const ok = !!(p.leagueId && p.dataName && domestic.some((l) => l.id === p.leagueId));
     return {
       value: ok ? pickValue({ leagueId: p.leagueId!, team: p.dataName! }) : `nodata|${p.name}`,
-      label: p.name,
+      label: p.dataName ?? p.name,
+      keywords: p.name,
       kitTeam: p.dataName ?? p.name,
       group: p.country,
       sublabel: ok ? leagueName(p.leagueId) : 'Sin datos de su liga',
@@ -209,7 +158,6 @@ export function crossPanel(opts: {
     picker: TeamPicker | null;
     compBox: HTMLElement;
     leaguesBox: HTMLElement;
-    shirt: HTMLElement;
     token: number;
     el: HTMLElement;
   }
@@ -221,43 +169,25 @@ export function crossPanel(opts: {
     const team = h('select', { id: tid, class: 'select', required: true });
     const picker = participants
       ? teamPicker({
-          label: side === 'home' ? `Equipo local (${compShort})` : `Equipo visitante (${compShort})`,
+          label: side === 'home' ? 'Local' : 'Visitante',
           placeholder: side === 'home' ? 'Elige local…' : 'Elige visitante…',
           options: pickerOptions,
           value: side === 'home' ? savedPicks.home : savedPicks.away,
           onChange: () => syncState(side),
         })
       : null;
-    const compBox = h('div', { class: 'stack', style: 'gap:8px' }, picker?.el ?? null);
-    const shirt = h('span', { class: 'cross-side__shirt' });
+    const compBox = h('div', null, picker?.el ?? null);
     const leaguesBox = h(
       'div',
-      { class: 'cross-side__leagues' },
-      shirt,
-      h(
-        'div',
-        { class: 'stack', style: 'gap:8px;flex:1;min-width:0' },
-        h('div', { class: 'field' }, h('label', { for: lid }, 'Liga de origen'), league),
-        h('div', { class: 'field' }, h('label', { for: tid }, 'Equipo'), team),
-      ),
+      { class: 'side__leagues' },
+      h('div', { class: 'field' }, h('label', { for: lid }, side === 'home' ? 'Liga del local' : 'Liga del visitante'), league),
+      h('div', { class: 'field' }, h('label', { for: tid }, side === 'home' ? 'Local' : 'Visitante'), team),
     );
-    const el = h(
-      'fieldset',
-      { class: `cross-side cross-side--${side}`, style: 'margin:0;min-width:0' },
-      h('legend', { class: 'sr-only' }, side === 'home' ? 'Equipo local' : 'Equipo visitante'),
-      h('div', { class: 'cross-side__title', 'aria-hidden': 'true' }, side === 'home' ? 'Local' : 'Visitante'),
-      compBox,
-      leaguesBox,
-    );
-    return { league, team, picker, compBox, leaguesBox, shirt, token: 0, el };
+    const el = h('fieldset', { class: 'side' }, h('legend', { class: 'sr-only' }, side === 'home' ? 'Equipo local' : 'Equipo visitante'), compBox, leaguesBox);
+    return { league, team, picker, compBox, leaguesBox, token: 0, el };
   }
 
   const ui: Record<Side, SideUi> = { home: buildSide('home'), away: buildSide('away') };
-
-  function renderShirt(side: Side): void {
-    const t = ui[side].team.value;
-    replaceChildren(ui[side].shirt, t ? crest(t, 'md') : h('span', { class: 'picker__empty-shirt picker__empty-shirt--lg', 'aria-hidden': 'true' }));
-  }
 
   async function fillTeams(side: Side, wanted: string): Promise<void> {
     const s = ui[side];
@@ -279,7 +209,6 @@ export function crossPanel(opts: {
       if (token !== s.token) return;
       replaceChildren(s.team, h('option', { value: '' }, 'No se pudo cargar la liga'));
     }
-    renderShirt(side);
   }
 
   function syncState(side: Side): void {
@@ -294,7 +223,6 @@ export function crossPanel(opts: {
       state.picks[opts.competition.id] = { home: ui.home.picker?.value() ?? '', away: ui.away.picker?.value() ?? '' };
       state.mode = mode;
     }
-    renderShirt(side);
     save();
   }
 
@@ -325,7 +253,7 @@ export function crossPanel(opts: {
   const modeSwitch = participants
     ? h(
         'div',
-        { class: 'segmented cross-mode', role: 'group', 'aria-label': 'Cómo elegir los equipos' },
+        { class: 'segmented', role: 'group', 'aria-label': 'Cómo elegir los equipos' },
         (modeBtns.comp = h('button', { type: 'button', onclick: () => setMode('comp') }, 'Participantes')),
         (modeBtns.leagues = h('button', { type: 'button', onclick: () => setMode('leagues') }, 'Cualquier liga')),
       )
@@ -336,15 +264,12 @@ export function crossPanel(opts: {
 
   const form = h(
     'form',
-    { class: 'stack', novalidate: true },
-    modeSwitch,
+    { class: 'match-form', novalidate: true },
     ui.home.el,
-    h('span', { class: 'cross-vs', 'aria-hidden': 'true' }, 'VS'),
     ui.away.el,
-    h('div', { class: 'field' }, h('label', { for: dateId }, 'Fecha'), date),
-    warning,
-    error,
-    h('button', { type: 'submit', class: 'btn btn--primary' }, 'Analizar cruce'),
+    h('div', { class: 'field field--date' }, h('label', { for: dateId }, 'Fecha'), date),
+    h('button', { type: 'submit', class: 'btn btn--primary' }, 'Analizar'),
+    h('div', { class: 'match-form__more' }, modeSwitch, warning, error),
   );
   setMode(mode);
 
@@ -374,30 +299,16 @@ export function crossPanel(opts: {
 
   const season = participantsSeason();
   const withoutData = pickerOptions.filter((o) => o.disabled).length;
-  const intro = participants
-    ? `Elige los equipos de la fase de liga${season ? ` ${season}` : ''}. Se usan los datos de su liga doméstica, ajustados por el nivel de cada liga.` +
-      (withoutData ? ` ${withoutData} participantes no tienen datos de su liga y aparecen desactivados.` : '')
-    : 'Elige la liga de origen y el equipo de cada lado. Se usan los datos de su liga doméstica, ajustados por el nivel de cada liga.';
+  const intro =
+    (participants ? `Participantes de la fase de liga${season ? ` ${season}` : ''}, o equipos de cualquier liga. ` : 'Elige la liga y el equipo de cada lado. ') +
+    'El pronóstico usa los datos de su liga nacional, ajustados por el nivel de cada liga.' +
+    (withoutData ? ` ${withoutData} participantes no tienen datos de su liga y no se pueden elegir.` : '');
 
-  const el = h(
-    'section',
-    { class: 'card', 'aria-labelledby': titleId },
-    h(
-      'div',
-      { class: 'comp-banner', style: 'margin-bottom:12px' },
-      h(
-        'div',
-        null,
-        h('div', { class: 'section-title', style: 'margin:0' }, 'Cruce europeo'),
-        h('h2', { class: 'comp-banner__name', id: titleId }, opts.competition.name),
-      ),
-    ),
-    h('p', { class: 'muted small', style: 'margin:0 0 12px' }, intro),
-    domestic.length === 0 ? h('p', { class: 'notice' }, 'No hay ligas domésticas con datos.') : form,
-  );
+  const el = domestic.length ? form : h('p', { class: 'notice' }, 'No hay ligas nacionales con datos.');
 
   return {
     el,
+    intro,
     async setSide(side, pick) {
       const s = ui[side];
       if (pick && s.picker && pickerOptions.some((o) => o.value === pickValue(pick) && !o.disabled)) {
@@ -422,45 +333,4 @@ export function crossPanel(opts: {
       warning.hidden = !text;
     },
   };
-}
-
-/** Lista de próximos partidos de la competición europea (si hay datos). */
-export function crossFixtureList(fixtures: Fixture[], selectedId: string | null, onPick: (f: Fixture) => void): HTMLElement {
-  const titleId = nextId('cross-fixtures');
-  const cutoff = Date.now() - 3 * 3600 * 1000;
-  const list = fixtures
-    .filter((f) => {
-      const t = new Date(f.date).getTime();
-      return Number.isNaN(t) || t >= cutoff;
-    })
-    .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
-  return h(
-    'section',
-    { class: 'card', 'aria-labelledby': titleId },
-    h('h2', { class: 'section-title', id: titleId }, 'Próximos partidos'),
-    list.length === 0
-      ? h('p', { class: 'notice' }, 'No hay partidos próximos publicados. Usa el cruce manual de arriba.')
-      : h(
-          'ul',
-          { class: 'fixture-list' },
-          list.map((f) =>
-            h(
-              'li',
-              null,
-              h(
-                'button',
-                {
-                  type: 'button',
-                  class: 'fixture-btn',
-                  'aria-current': f.id === selectedId ? 'true' : 'false',
-                  'data-fixture-id': f.id,
-                  onclick: () => onPick(f),
-                },
-                h('span', { class: 'fixture-btn__teams' }, crest(f.home, 'xs'), h('span', null, `${f.home} – ${f.away}`), crest(f.away, 'xs')),
-                h('span', { class: 'fixture-btn__date' }, fmtDate(f.date) + (f.round ? ` · ${f.round}` : '')),
-              ),
-            ),
-          ),
-        ),
-  );
 }

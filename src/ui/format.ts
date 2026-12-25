@@ -6,7 +6,7 @@ const dec2 = new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2, maximumF
 
 export function pct(p: number | null | undefined): string {
   if (p === null || p === undefined || !Number.isFinite(p)) return '—';
-  return `${pctFmt.format(p * 100)}%`;
+  return `${pctFmt.format(p * 100)}\u00a0%`;
 }
 
 export function num1(x: number | null | undefined): string {
@@ -22,15 +22,10 @@ export function line(l: number): string {
   return dec1.format(l);
 }
 
-/** "7/10 · 70%" estilo AdamChoi. */
+/** "7/10 (70 %)": veces que se superó la línea. */
 export function hit(hr: HitRate): string {
   if (hr.total === 0 || hr.rate === null) return '—';
-  return `${hr.hits}/${hr.total} · ${pct(hr.rate)}`;
-}
-
-export type Level = 'high' | 'mid' | 'low';
-export function level(p: number): Level {
-  return p >= 0.65 ? 'high' : p >= 0.45 ? 'mid' : 'low';
+  return `${hr.hits}/${hr.total} (${pct(hr.rate)})`;
 }
 
 /** Fecha "YYYY-MM-DD" sin hora → Date local (evita desfase por zona horaria). */
@@ -57,6 +52,14 @@ export function fmtDate(iso: string, withTime = true): string {
   return withTime && hasTime ? dateTimeFmt.format(d) : dateFmt.format(d);
 }
 
+const dayFmt = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+const hourFmt = new Intl.DateTimeFormat('es-ES', { hour: '2-digit', minute: '2-digit' });
+/** Día y hora de un partido por separado: ["sábado, 2 de enero", "14:00"]. */
+export function dayAndTime(iso: string): [string, string] {
+  const { d, hasTime } = parseDate(iso);
+  return [dayFmt.format(d), hasTime ? hourFmt.format(d) : ''];
+}
+
 /** Fecha local de hoy en formato YYYY-MM-DD. */
 export function todayLocal(): string {
   const d = new Date();
@@ -64,6 +67,3 @@ export function todayLocal(): string {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
 
-export function tierLabel(tier: number): string {
-  return tier === 0 ? 'Copa / UEFA' : `Nivel ${tier}`;
-}
