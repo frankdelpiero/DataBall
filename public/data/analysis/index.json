@@ -3,126 +3,126 @@
     "leagueId": "esp-1",
     "level": "completo",
     "season": "2026-27",
-    "until": "2026-12-14",
-    "updatedAt": "2026-12-21T12:15:46.479Z"
+    "until": "2026-12-21",
+    "updatedAt": "2026-12-25T16:46:59.438Z"
   },
   {
     "leagueId": "esp-2",
     "level": "parcial",
     "season": "2026-27",
-    "until": "2026-12-14",
-    "updatedAt": "2026-12-21T12:16:12.126Z"
+    "until": "2026-12-21",
+    "updatedAt": "2026-12-25T16:47:27.528Z"
   },
   {
     "leagueId": "eng-1",
     "level": "completo",
     "season": "2026-27",
-    "until": "2026-12-14",
-    "updatedAt": "2026-12-21T12:16:32.008Z"
+    "until": "2026-12-21",
+    "updatedAt": "2026-12-25T16:47:50.137Z"
   },
   {
     "leagueId": "eng-2",
     "level": "completo",
     "season": "2026-27",
-    "until": "2026-12-13",
-    "updatedAt": "2026-12-21T12:16:59.079Z"
+    "until": "2026-12-19",
+    "updatedAt": "2026-12-25T16:48:18.906Z"
   },
   {
     "leagueId": "eng-3",
     "level": "parcial",
     "season": "2026-27",
-    "until": "2026-12-15",
-    "updatedAt": "2026-12-21T12:17:25.296Z"
+    "until": "2026-12-22",
+    "updatedAt": "2026-12-25T16:48:46.191Z"
   },
   {
     "leagueId": "eng-4",
     "level": "parcial",
     "season": "2026-27",
-    "until": "2026-12-15",
-    "updatedAt": "2026-12-21T12:17:50.020Z"
+    "until": "2026-12-20",
+    "updatedAt": "2026-12-25T16:49:12.846Z"
   },
   {
     "leagueId": "ita-1",
     "level": "completo",
     "season": "2026-27",
-    "until": "2026-12-14",
-    "updatedAt": "2026-12-21T12:18:14.890Z"
+    "until": "2026-12-20",
+    "updatedAt": "2026-12-25T16:49:35.924Z"
   },
   {
     "leagueId": "ita-2",
     "level": "parcial",
     "season": "2026-27",
-    "until": "2026-12-13",
-    "updatedAt": "2026-12-21T12:18:37.452Z"
+    "until": "2026-12-20",
+    "updatedAt": "2026-12-25T16:50:00.864Z"
   },
   {
     "leagueId": "ger-1",
     "level": "completo",
     "season": "2026-27",
-    "until": "2026-12-13",
-    "updatedAt": "2026-12-21T12:18:55.694Z"
+    "until": "2026-12-20",
+    "updatedAt": "2026-12-25T16:50:19.477Z"
   },
   {
     "leagueId": "ger-2",
     "level": "parcial",
     "season": "2026-27",
-    "until": "2026-12-13",
-    "updatedAt": "2026-12-21T12:19:13.491Z"
+    "until": "2026-12-20",
+    "updatedAt": "2026-12-25T16:50:39.933Z"
   },
   {
     "leagueId": "fra-1",
     "level": "completo",
     "season": "2026-27",
     "until": "2026-12-13",
-    "updatedAt": "2026-12-21T12:19:32.241Z"
+    "updatedAt": "2026-12-25T16:51:01.243Z"
   },
   {
     "leagueId": "fra-2",
     "level": "parcial",
     "season": "2026-27",
     "until": "2026-12-14",
-    "updatedAt": "2026-12-21T12:19:52.092Z"
+    "updatedAt": "2026-12-25T16:51:21.375Z"
   },
   {
     "leagueId": "ned-1",
     "level": "completo",
     "season": "2026-27",
-    "until": "2026-12-13",
-    "updatedAt": "2026-12-21T12:20:11.749Z"
+    "until": "2026-12-20",
+    "updatedAt": "2026-12-25T16:51:42.973Z"
   },
   {
     "leagueId": "por-1",
     "level": "completo",
     "season": "2026-27",
-    "until": "2026-12-14",
-    "updatedAt": "2026-12-21T12:20:30.717Z"
+    "until": "2026-12-22",
+    "updatedAt": "2026-12-25T16:52:03.849Z"
   },
   {
     "leagueId": "bel-1",
     "level": "parcial",
     "season": "2026-27",
-    "until": "2026-12-13",
-    "updatedAt": "2026-12-21T12:20:50.466Z"
+    "until": "2026-12-20",
+    "updatedAt": "2026-12-25T16:52:25.875Z"
   },
   {
     "leagueId": "sco-1",
     "level": "parcial",
     "season": "2026-27",
-    "until": "2026-12-13",
-    "updatedAt": "2026-12-21T12:21:03.698Z"
+    "until": "2026-12-20",
+    "updatedAt": "2026-12-25T16:52:40.768Z"
   },
   {
     "leagueId": "tur-1",
     "level": "parcial",
     "season": "2026-27",
-    "until": "2026-12-14",
-    "updatedAt": "2026-12-21T12:21:22.595Z"
+    "until": "2026-12-21",
+    "updatedAt": "2026-12-25T16:53:02.387Z"
   },
   {
     "leagueId": "gre-1",
     "level": "parcial",
     "season": "2026-27",
-    "until": "2026-12-16",
-    "updatedAt": "2026-12-21T12:21:37.887Z"
+    "until": "2026-12-23",
+    "updatedAt": "2026-12-25T16:53:19.554Z"
   }
 ]

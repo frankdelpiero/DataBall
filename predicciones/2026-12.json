@@ -547,7 +547,7 @@
       "esperado": {
         "goles": 2.53,
         "corners": 9.36,
-        "tarjetas": 4.0
+        "tarjetas": 4
       },
       "resultado_rojas": 1
     },
@@ -637,7 +637,7 @@
       "esperado": {
         "goles": 1.96,
         "corners": 9.69,
-        "tarjetas": 3.0
+        "tarjetas": 3
       },
       "resultado_rojas": 1
     },
@@ -912,47 +912,6 @@
       "resultado_rojas": 0
     },
     {
-      "liga": "Premier League",
-      "liga_id": "eng-1",
-      "jornada": "16",
-      "fecha_partido": "2026-12-21",
-      "local": "Chelsea",
-      "visitante": "Aston Villa",
-      "equipos_datos": {
-        "local": "Chelsea",
-        "visitante": "Aston Villa"
-      },
-      "modelo": "dossier.py (Python, anterior a la unificación)",
-      "informe_enviado": "2026-12-16T14:59 (versión corregida)",
-      "pick_1x2": "visitante",
-      "prob_pick_1x2": 46,
-      "goles": {
-        "mercado": "over",
-        "linea": 3.5,
-        "prob": 62
-      },
-      "ambos_marcan_prob": 78,
-      "corners": {
-        "mercado": "over",
-        "linea": 8.5,
-        "prob": 69
-      },
-      "tarjetas": {
-        "mercado": "over",
-        "linea": 4.5,
-        "prob": 67
-      },
-      "resultado": null,
-      "resultado_corners": null,
-      "resultado_tarjetas": null,
-      "nota": "Programado el 21-12-2026; sin jugar al consultar",
-      "esperado": {
-        "goles": 4.3,
-        "corners": 10.33,
-        "tarjetas": 5.65
-      }
-    },
-    {
       "liga": "LaLiga",
       "liga_id": "esp-1",
       "jornada": "17",
@@ -1197,7 +1156,7 @@
       },
       "esperado": {
         "goles": 2.84,
-        "corners": 11.0,
+        "corners": 11,
         "tarjetas": 4.07
       },
       "resultado_rojas": 0
@@ -1401,52 +1360,6 @@
         "tarjetas": 4.27
       },
       "resultado_rojas": 0
-    },
-    {
-      "liga": "LaLiga",
-      "liga_id": "esp-1",
-      "jornada": "17",
-      "fecha_partido": "2026-12-21",
-      "local": "Athletic",
-      "visitante": "Betis",
-      "equipos_datos": {
-        "local": "Ath Bilbao",
-        "visitante": "Betis"
-      },
-      "modelo": "dossier.py (Python, anterior a la unificación)",
-      "informe_enviado": "2026-12-16T14:32 (correo)",
-      "pick_1x2": "local",
-      "prob_pick_1x2": 42,
-      "goles": {
-        "mercado": "over",
-        "linea": 1.5,
-        "prob": 77
-      },
-      "ambos_marcan_prob": 57,
-      "corners": {
-        "mercado": "over",
-        "linea": 9.5,
-        "prob": 65
-      },
-      "tarjetas": {
-        "mercado": "over",
-        "linea": 2.5,
-        "prob": 74
-      },
-      "resultado": null,
-      "resultado_corners": null,
-      "resultado_tarjetas": null,
-      "prob_1x2": {
-        "local": 42,
-        "empate": 25,
-        "visitante": 33
-      },
-      "nota": "Programado el 21-12-2026; sin jugar al consultar",
-      "esperado": {
-        "goles": 2.8,
-        "corners": 11.2,
-        "tarjetas": 3.92
-      }
     },
     {
       "liga": "Bundesliga",
@@ -1857,6 +1770,1096 @@
         "tarjetas": 3.3
       },
       "resultado_rojas": 0
+    },
+    {
+      "liga": "Premier League",
+      "liga_id": "eng-1",
+      "jornada": null,
+      "fecha_partido": "2026-12-21",
+      "local": "Chelsea",
+      "visitante": "Aston Villa",
+      "equipos_datos": {
+        "local": "Chelsea",
+        "visitante": "Aston Villa"
+      },
+      "modelo": "DataBall · src/model (el mismo que la web)",
+      "informe_enviado": "2026-12-21T20:12",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 41.3,
+      "prob_1x2": {
+        "local": 41.3,
+        "empate": 22.6,
+        "visitante": 36.1
+      },
+      "goles": {
+        "mercado": "over",
+        "linea": 2.5,
+        "prob": 70.4
+      },
+      "ambos_marcan_prob": 70.6,
+      "corners": {
+        "mercado": "over",
+        "linea": 7.5,
+        "prob": 77.7
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 6.5,
+        "prob": 77.6
+      },
+      "esperado": {
+        "goles": 3.64,
+        "corners": 10.12,
+        "tarjetas": 4.9
+      },
+      "resultado": {
+        "local": 0,
+        "visitante": 2,
+        "fuente": "DataBall (football-data.co.uk / ESPN)"
+      },
+      "resultado_corners": 8,
+      "resultado_tarjetas": 7,
+      "resultado_rojas": 1
+    },
+    {
+      "liga": "LaLiga",
+      "liga_id": "esp-1",
+      "jornada": "17",
+      "fecha_partido": "2026-12-21",
+      "local": "Ath Bilbao",
+      "visitante": "Betis",
+      "equipos_datos": {
+        "local": "Ath Bilbao",
+        "visitante": "Betis"
+      },
+      "modelo": "DataBall · src/model (el mismo que la web)",
+      "informe_enviado": "2026-12-21T20:12",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 41.4,
+      "prob_1x2": {
+        "local": 41.4,
+        "empate": 26.2,
+        "visitante": 32.5
+      },
+      "goles": {
+        "mercado": "under",
+        "linea": 4.5,
+        "prob": 84.3
+      },
+      "ambos_marcan_prob": 57.7,
+      "corners": {
+        "mercado": "over",
+        "linea": 7.5,
+        "prob": 76.3
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 5.5,
+        "prob": 78.3
+      },
+      "esperado": {
+        "goles": 2.83,
+        "corners": 10.35,
+        "tarjetas": 4.01
+      },
+      "resultado": {
+        "local": 2,
+        "visitante": 1,
+        "fuente": "DataBall (football-data.co.uk / ESPN)"
+      },
+      "resultado_corners": 8,
+      "resultado_tarjetas": 4,
+      "resultado_rojas": 1
+    },
+    {
+      "liga": "Championship",
+      "liga_id": "eng-2",
+      "jornada": null,
+      "fecha_partido": "2026-12-26",
+      "local": "Bolton",
+      "visitante": "Burnley",
+      "equipos_datos": {
+        "local": "Bolton",
+        "visitante": "Burnley"
+      },
+      "modelo": "DataBall · src/model (el mismo que la web)",
+      "informe_enviado": "2026-12-25T18:07",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 46.7,
+      "prob_1x2": {
+        "local": 46.7,
+        "empate": 22,
+        "visitante": 31.3
+      },
+      "goles": {
+        "mercado": "over",
+        "linea": 2.5,
+        "prob": 71.8
+      },
+      "ambos_marcan_prob": 71.1,
+      "corners": {
+        "mercado": "over",
+        "linea": 7.5,
+        "prob": 78.7
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 4.5,
+        "prob": 78.1
+      },
+      "esperado": {
+        "goles": 3.72,
+        "corners": 10.3,
+        "tarjetas": 3.17
+      },
+      "resultado": null,
+      "resultado_corners": null,
+      "resultado_tarjetas": null
+    },
+    {
+      "liga": "Championship",
+      "liga_id": "eng-2",
+      "jornada": null,
+      "fecha_partido": "2026-12-26",
+      "local": "Sheffield United",
+      "visitante": "Middlesbrough",
+      "equipos_datos": {
+        "local": "Sheffield United",
+        "visitante": "Middlesbrough"
+      },
+      "modelo": "DataBall · src/model (el mismo que la web)",
+      "informe_enviado": "2026-12-25T18:07",
+      "pick_1x2": null,
+      "prob_pick_1x2": null,
+      "prob_1x2": {
+        "local": 35.5,
+        "empate": 26.6,
+        "visitante": 37.9
+      },
+      "goles": {
+        "mercado": "under",
+        "linea": 4.5,
+        "prob": 85.3
+      },
+      "ambos_marcan_prob": 56.7,
+      "corners": {
+        "mercado": "over",
+        "linea": 7.5,
+        "prob": 79.3
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 5.5,
+        "prob": 77.9
+      },
+      "esperado": {
+        "goles": 2.77,
+        "corners": 10.38,
+        "tarjetas": 4
+      },
+      "resultado": null,
+      "resultado_corners": null,
+      "resultado_tarjetas": null
+    },
+    {
+      "liga": "Championship",
+      "liga_id": "eng-2",
+      "jornada": null,
+      "fecha_partido": "2026-12-26",
+      "local": "Blackburn",
+      "visitante": "Birmingham",
+      "equipos_datos": {
+        "local": "Blackburn",
+        "visitante": "Birmingham"
+      },
+      "modelo": "DataBall · src/model (el mismo que la web)",
+      "informe_enviado": "2026-12-25T18:07",
+      "pick_1x2": null,
+      "prob_pick_1x2": null,
+      "prob_1x2": {
+        "local": 34.3,
+        "empate": 29.8,
+        "visitante": 35.8
+      },
+      "goles": {
+        "mercado": "under",
+        "linea": 3.5,
+        "prob": 80.3
+      },
+      "ambos_marcan_prob": 47,
+      "corners": {
+        "mercado": "over",
+        "linea": 7.5,
+        "prob": 79.4
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 5.5,
+        "prob": 78
+      },
+      "esperado": {
+        "goles": 2.28,
+        "corners": 10.4,
+        "tarjetas": 3.99
+      },
+      "resultado": null,
+      "resultado_corners": null,
+      "resultado_tarjetas": null
+    },
+    {
+      "liga": "Championship",
+      "liga_id": "eng-2",
+      "jornada": null,
+      "fecha_partido": "2026-12-26",
+      "local": "Cardiff",
+      "visitante": "Millwall",
+      "equipos_datos": {
+        "local": "Cardiff",
+        "visitante": "Millwall"
+      },
+      "modelo": "DataBall · src/model (el mismo que la web)",
+      "informe_enviado": "2026-12-25T18:07",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 44.1,
+      "prob_1x2": {
+        "local": 44.1,
+        "empate": 22.3,
+        "visitante": 33.6
+      },
+      "goles": {
+        "mercado": "over",
+        "linea": 2.5,
+        "prob": 71.2
+      },
+      "ambos_marcan_prob": 71,
+      "corners": {
+        "mercado": "over",
+        "linea": 8.5,
+        "prob": 77.6
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 5.5,
+        "prob": 78.5
+      },
+      "esperado": {
+        "goles": 3.68,
+        "corners": 11.34,
+        "tarjetas": 3.96
+      },
+      "resultado": null,
+      "resultado_corners": null,
+      "resultado_tarjetas": null
+    },
+    {
+      "liga": "Championship",
+      "liga_id": "eng-2",
+      "jornada": null,
+      "fecha_partido": "2026-12-26",
+      "local": "Charlton",
+      "visitante": "Southampton",
+      "equipos_datos": {
+        "local": "Charlton",
+        "visitante": "Southampton"
+      },
+      "modelo": "DataBall · src/model (el mismo que la web)",
+      "informe_enviado": "2026-12-25T18:07",
+      "pick_1x2": "visitante",
+      "prob_pick_1x2": 39.8,
+      "prob_1x2": {
+        "local": 32.5,
+        "empate": 27.7,
+        "visitante": 39.8
+      },
+      "goles": {
+        "mercado": "under",
+        "linea": 3.5,
+        "prob": 74.3
+      },
+      "ambos_marcan_prob": 52.8,
+      "corners": {
+        "mercado": "over",
+        "linea": 8.5,
+        "prob": 72.6
+      },
+      "tarjetas": {
+        "mercado": "over",
+        "linea": 2.5,
+        "prob": 80.3
+      },
+      "esperado": {
+        "goles": 2.57,
+        "corners": 10.75,
+        "tarjetas": 4.41
+      },
+      "resultado": null,
+      "resultado_corners": null,
+      "resultado_tarjetas": null
+    },
+    {
+      "liga": "Championship",
+      "liga_id": "eng-2",
+      "jornada": null,
+      "fecha_partido": "2026-12-26",
+      "local": "Lincoln",
+      "visitante": "West Brom",
+      "equipos_datos": {
+        "local": "Lincoln",
+        "visitante": "West Brom"
+      },
+      "modelo": "DataBall · src/model (el mismo que la web)",
+      "informe_enviado": "2026-12-25T18:07",
+      "pick_1x2": "visitante",
+      "prob_pick_1x2": 49.4,
+      "prob_1x2": {
+        "local": 23.6,
+        "empate": 26.9,
+        "visitante": 49.4
+      },
+      "goles": {
+        "mercado": "under",
+        "linea": 3.5,
+        "prob": 75.5
+      },
+      "ambos_marcan_prob": 49.6,
+      "corners": {
+        "mercado": "over",
+        "linea": 7.5,
+        "prob": 79.6
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 4.5,
+        "prob": 73.6
+      },
+      "esperado": {
+        "goles": 2.51,
+        "corners": 10.42,
+        "tarjetas": 3.42
+      },
+      "resultado": null,
+      "resultado_corners": null,
+      "resultado_tarjetas": null
+    },
+    {
+      "liga": "Championship",
+      "liga_id": "eng-2",
+      "jornada": null,
+      "fecha_partido": "2026-12-26",
+      "local": "Portsmouth",
+      "visitante": "Watford",
+      "equipos_datos": {
+        "local": "Portsmouth",
+        "visitante": "Watford"
+      },
+      "modelo": "DataBall · src/model (el mismo que la web)",
+      "informe_enviado": "2026-12-25T18:07",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 50.4,
+      "prob_1x2": {
+        "local": 50.4,
+        "empate": 27,
+        "visitante": 22.6
+      },
+      "goles": {
+        "mercado": "under",
+        "linea": 3.5,
+        "prob": 76.4
+      },
+      "ambos_marcan_prob": 48.4,
+      "corners": {
+        "mercado": "over",
+        "linea": 7.5,
+        "prob": 78.2
+      },
+      "tarjetas": {
+        "mercado": "over",
+        "linea": 2.5,
+        "prob": 82.7
+      },
+      "esperado": {
+        "goles": 2.47,
+        "corners": 10.24,
+        "tarjetas": 4.63
+      },
+      "resultado": null,
+      "resultado_corners": null,
+      "resultado_tarjetas": null
+    },
+    {
+      "liga": "Championship",
+      "liga_id": "eng-2",
+      "jornada": null,
+      "fecha_partido": "2026-12-26",
+      "local": "Preston",
+      "visitante": "Derby",
+      "equipos_datos": {
+        "local": "Preston",
+        "visitante": "Derby"
+      },
+      "modelo": "DataBall · src/model (el mismo que la web)",
+      "informe_enviado": "2026-12-25T18:08",
+      "pick_1x2": null,
+      "prob_pick_1x2": null,
+      "prob_1x2": {
+        "local": 36.4,
+        "empate": 27.8,
+        "visitante": 35.8
+      },
+      "goles": {
+        "mercado": "under",
+        "linea": 3.5,
+        "prob": 74.2
+      },
+      "ambos_marcan_prob": 53,
+      "corners": {
+        "mercado": "over",
+        "linea": 8.5,
+        "prob": 72.8
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 4.5,
+        "prob": 84.4
+      },
+      "esperado": {
+        "goles": 2.57,
+        "corners": 10.77,
+        "tarjetas": 2.79
+      },
+      "resultado": null,
+      "resultado_corners": null,
+      "resultado_tarjetas": null
+    },
+    {
+      "liga": "Championship",
+      "liga_id": "eng-2",
+      "jornada": null,
+      "fecha_partido": "2026-12-26",
+      "local": "QPR",
+      "visitante": "Bristol City",
+      "equipos_datos": {
+        "local": "QPR",
+        "visitante": "Bristol City"
+      },
+      "modelo": "DataBall · src/model (el mismo que la web)",
+      "informe_enviado": "2026-12-25T18:08",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 52.7,
+      "prob_1x2": {
+        "local": 52.7,
+        "empate": 24.9,
+        "visitante": 22.4
+      },
+      "goles": {
+        "mercado": "under",
+        "linea": 4.5,
+        "prob": 85.1
+      },
+      "ambos_marcan_prob": 54.1,
+      "corners": {
+        "mercado": "over",
+        "linea": 7.5,
+        "prob": 79.1
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 4.5,
+        "prob": 82.5
+      },
+      "esperado": {
+        "goles": 2.78,
+        "corners": 10.35,
+        "tarjetas": 2.91
+      },
+      "resultado": null,
+      "resultado_corners": null,
+      "resultado_tarjetas": null
+    },
+    {
+      "liga": "Championship",
+      "liga_id": "eng-2",
+      "jornada": null,
+      "fecha_partido": "2026-12-26",
+      "local": "Stoke",
+      "visitante": "Wrexham",
+      "equipos_datos": {
+        "local": "Stoke",
+        "visitante": "Wrexham"
+      },
+      "modelo": "DataBall · src/model (el mismo que la web)",
+      "informe_enviado": "2026-12-25T18:08",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 45.5,
+      "prob_1x2": {
+        "local": 45.5,
+        "empate": 29.4,
+        "visitante": 25.1
+      },
+      "goles": {
+        "mercado": "under",
+        "linea": 3.5,
+        "prob": 81.3
+      },
+      "ambos_marcan_prob": 44.5,
+      "corners": {
+        "mercado": "over",
+        "linea": 7.5,
+        "prob": 76.6
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 3.5,
+        "prob": 71.2
+      },
+      "esperado": {
+        "goles": 2.23,
+        "corners": 10.06,
+        "tarjetas": 2.7
+      },
+      "resultado": null,
+      "resultado_corners": null,
+      "resultado_tarjetas": null
+    },
+    {
+      "liga": "Championship",
+      "liga_id": "eng-2",
+      "jornada": null,
+      "fecha_partido": "2026-12-26",
+      "local": "West Ham",
+      "visitante": "Norwich",
+      "equipos_datos": {
+        "local": "West Ham",
+        "visitante": "Norwich"
+      },
+      "modelo": "DataBall · src/model (el mismo que la web)",
+      "informe_enviado": "2026-12-25T18:08",
+      "pick_1x2": null,
+      "prob_pick_1x2": null,
+      "prob_1x2": {
+        "local": 39.1,
+        "empate": 23.1,
+        "visitante": 37.8
+      },
+      "goles": {
+        "mercado": "over",
+        "linea": 1.5,
+        "prob": 87.2
+      },
+      "ambos_marcan_prob": 69.2,
+      "corners": {
+        "mercado": "over",
+        "linea": 7.5,
+        "prob": 78.5
+      },
+      "tarjetas": {
+        "mercado": "over",
+        "linea": 2.5,
+        "prob": 78.1
+      },
+      "esperado": {
+        "goles": 3.53,
+        "corners": 10.28,
+        "tarjetas": 4.23
+      },
+      "resultado": null,
+      "resultado_corners": null,
+      "resultado_tarjetas": null
+    },
+    {
+      "liga": "Championship",
+      "liga_id": "eng-2",
+      "jornada": null,
+      "fecha_partido": "2026-12-26",
+      "local": "Wolves",
+      "visitante": "Swansea",
+      "equipos_datos": {
+        "local": "Wolves",
+        "visitante": "Swansea"
+      },
+      "modelo": "DataBall · src/model (el mismo que la web)",
+      "informe_enviado": "2026-12-25T18:08",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 50.1,
+      "prob_1x2": {
+        "local": 50.1,
+        "empate": 24.5,
+        "visitante": 25.4
+      },
+      "goles": {
+        "mercado": "under",
+        "linea": 4.5,
+        "prob": 82.2
+      },
+      "ambos_marcan_prob": 58.4,
+      "corners": {
+        "mercado": "over",
+        "linea": 8.5,
+        "prob": 70.2
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 5.5,
+        "prob": 77.2
+      },
+      "esperado": {
+        "goles": 2.96,
+        "corners": 10.49,
+        "tarjetas": 4.05
+      },
+      "resultado": null,
+      "resultado_corners": null,
+      "resultado_tarjetas": null
+    },
+    {
+      "liga": "Premier League",
+      "liga_id": "eng-1",
+      "jornada": "17",
+      "fecha_partido": "2026-12-26",
+      "local": "Aston Villa",
+      "visitante": "Leeds",
+      "equipos_datos": {
+        "local": "Aston Villa",
+        "visitante": "Leeds"
+      },
+      "modelo": "DataBall · src/model (el mismo que la web)",
+      "informe_enviado": "2026-12-25T23:50",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 42.6,
+      "prob_1x2": {
+        "local": 42.6,
+        "empate": 27.2,
+        "visitante": 30.2
+      },
+      "goles": {
+        "mercado": "over",
+        "linea": 1.5,
+        "prob": 74.4
+      },
+      "ambos_marcan_prob": 53.6,
+      "corners": {
+        "mercado": "over",
+        "linea": 7.5,
+        "prob": 73.5
+      },
+      "tarjetas": {
+        "mercado": "over",
+        "linea": 2.5,
+        "prob": 79.2
+      },
+      "esperado": {
+        "goles": 2.62,
+        "corners": 9.66,
+        "tarjetas": 4.22
+      },
+      "resultado": null,
+      "resultado_corners": null,
+      "resultado_tarjetas": null
+    },
+    {
+      "liga": "Premier League",
+      "liga_id": "eng-1",
+      "jornada": "17",
+      "fecha_partido": "2026-12-26",
+      "local": "Everton",
+      "visitante": "Sunderland",
+      "equipos_datos": {
+        "local": "Everton",
+        "visitante": "Sunderland"
+      },
+      "modelo": "DataBall · src/model (el mismo que la web)",
+      "informe_enviado": "2026-12-25T23:50",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 45.0,
+      "prob_1x2": {
+        "local": 45.0,
+        "empate": 27.6,
+        "visitante": 27.3
+      },
+      "goles": {
+        "mercado": "under",
+        "linea": 3.5,
+        "prob": 75.6
+      },
+      "ambos_marcan_prob": 50.7,
+      "corners": {
+        "mercado": "over",
+        "linea": 7.5,
+        "prob": 73.3
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 4.5,
+        "prob": 73.3
+      },
+      "esperado": {
+        "goles": 2.51,
+        "corners": 9.64,
+        "tarjetas": 3.46
+      },
+      "resultado": null,
+      "resultado_corners": null,
+      "resultado_tarjetas": null
+    },
+    {
+      "liga": "Premier League",
+      "liga_id": "eng-1",
+      "jornada": "17",
+      "fecha_partido": "2026-12-26",
+      "local": "Fulham",
+      "visitante": "Brighton",
+      "equipos_datos": {
+        "local": "Fulham",
+        "visitante": "Brighton"
+      },
+      "modelo": "DataBall · src/model (el mismo que la web)",
+      "informe_enviado": "2026-12-25T23:51",
+      "pick_1x2": "visitante",
+      "prob_pick_1x2": 43.3,
+      "prob_1x2": {
+        "local": 27.5,
+        "empate": 29.2,
+        "visitante": 43.3
+      },
+      "goles": {
+        "mercado": "under",
+        "linea": 3.5,
+        "prob": 80.0
+      },
+      "ambos_marcan_prob": 46.4,
+      "corners": {
+        "mercado": "over",
+        "linea": 7.5,
+        "prob": 75.6
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 4.5,
+        "prob": 70.2
+      },
+      "esperado": {
+        "goles": 2.3,
+        "corners": 9.87,
+        "tarjetas": 3.62
+      },
+      "resultado": null,
+      "resultado_corners": null,
+      "resultado_tarjetas": null
+    },
+    {
+      "liga": "Premier League",
+      "liga_id": "eng-1",
+      "jornada": "17",
+      "fecha_partido": "2026-12-26",
+      "local": "Ipswich",
+      "visitante": "Brentford",
+      "equipos_datos": {
+        "local": "Ipswich",
+        "visitante": "Brentford"
+      },
+      "modelo": "DataBall · src/model (el mismo que la web)",
+      "informe_enviado": "2026-12-25T23:51",
+      "pick_1x2": "visitante",
+      "prob_pick_1x2": 56.0,
+      "prob_1x2": {
+        "local": 21.1,
+        "empate": 22.9,
+        "visitante": 56.0
+      },
+      "goles": {
+        "mercado": "over",
+        "linea": 1.5,
+        "prob": 81.8
+      },
+      "ambos_marcan_prob": 58.6,
+      "corners": {
+        "mercado": "under",
+        "linea": 11.5,
+        "prob": 73.4
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 4.5,
+        "prob": 75.3
+      },
+      "esperado": {
+        "goles": 3.08,
+        "corners": 9.6,
+        "tarjetas": 3.35
+      },
+      "resultado": null,
+      "resultado_corners": null,
+      "resultado_tarjetas": null
+    },
+    {
+      "liga": "Premier League",
+      "liga_id": "eng-1",
+      "jornada": "17",
+      "fecha_partido": "2026-12-26",
+      "local": "Tottenham",
+      "visitante": "Bournemouth",
+      "equipos_datos": {
+        "local": "Tottenham",
+        "visitante": "Bournemouth"
+      },
+      "modelo": "DataBall · src/model (el mismo que la web)",
+      "informe_enviado": "2026-12-25T23:51",
+      "pick_1x2": null,
+      "prob_pick_1x2": null,
+      "prob_1x2": {
+        "local": 37.7,
+        "empate": 27.1,
+        "visitante": 35.2
+      },
+      "goles": {
+        "mercado": "over",
+        "linea": 1.5,
+        "prob": 75.5
+      },
+      "ambos_marcan_prob": 55.2,
+      "corners": {
+        "mercado": "over",
+        "linea": 7.5,
+        "prob": 79.4
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 5.5,
+        "prob": 78.4
+      },
+      "esperado": {
+        "goles": 2.69,
+        "corners": 10.32,
+        "tarjetas": 4.01
+      },
+      "resultado": null,
+      "resultado_corners": null,
+      "resultado_tarjetas": null
+    },
+    {
+      "liga": "Premier League",
+      "liga_id": "eng-1",
+      "jornada": "17",
+      "fecha_partido": "2026-12-26",
+      "local": "Hull",
+      "visitante": "Liverpool",
+      "equipos_datos": {
+        "local": "Hull",
+        "visitante": "Liverpool"
+      },
+      "modelo": "DataBall · src/model (el mismo que la web)",
+      "informe_enviado": "2026-12-25T23:51",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 39.7,
+      "prob_1x2": {
+        "local": 39.7,
+        "empate": 27.6,
+        "visitante": 32.7
+      },
+      "goles": {
+        "mercado": "under",
+        "linea": 3.5,
+        "prob": 73.8
+      },
+      "ambos_marcan_prob": 53.2,
+      "corners": {
+        "mercado": "over",
+        "linea": 7.5,
+        "prob": 79.1
+      },
+      "tarjetas": {
+        "mercado": "over",
+        "linea": 2.5,
+        "prob": 84.8
+      },
+      "esperado": {
+        "goles": 2.59,
+        "corners": 10.29,
+        "tarjetas": 4.71
+      },
+      "resultado": null,
+      "resultado_corners": null,
+      "resultado_tarjetas": null
+    },
+    {
+      "liga": "Premier League",
+      "liga_id": "eng-1",
+      "jornada": "17",
+      "fecha_partido": "2026-12-26",
+      "local": "Newcastle",
+      "visitante": "Man City",
+      "equipos_datos": {
+        "local": "Newcastle",
+        "visitante": "Man City"
+      },
+      "modelo": "DataBall · src/model (el mismo que la web)",
+      "informe_enviado": "2026-12-25T23:51",
+      "pick_1x2": "visitante",
+      "prob_pick_1x2": 43.9,
+      "prob_1x2": {
+        "local": 31.2,
+        "empate": 24.9,
+        "visitante": 43.9
+      },
+      "goles": {
+        "mercado": "over",
+        "linea": 1.5,
+        "prob": 81.4
+      },
+      "ambos_marcan_prob": 61.3,
+      "corners": {
+        "mercado": "over",
+        "linea": 7.5,
+        "prob": 78.7
+      },
+      "tarjetas": {
+        "mercado": "over",
+        "linea": 3.5,
+        "prob": 79.2
+      },
+      "esperado": {
+        "goles": 3.05,
+        "corners": 10.24,
+        "tarjetas": 5.44
+      },
+      "resultado": null,
+      "resultado_corners": null,
+      "resultado_tarjetas": null
+    },
+    {
+      "liga": "Premier League",
+      "liga_id": "eng-1",
+      "jornada": "17",
+      "fecha_partido": "2026-12-27",
+      "local": "Coventry",
+      "visitante": "Chelsea",
+      "equipos_datos": {
+        "local": "Coventry",
+        "visitante": "Chelsea"
+      },
+      "modelo": "DataBall · src/model (el mismo que la web)",
+      "informe_enviado": "2026-12-25T23:52",
+      "pick_1x2": "visitante",
+      "prob_pick_1x2": 51.7,
+      "prob_1x2": {
+        "local": 26.6,
+        "empate": 21.6,
+        "visitante": 51.7
+      },
+      "goles": {
+        "mercado": "over",
+        "linea": 2.5,
+        "prob": 70.6
+      },
+      "ambos_marcan_prob": 69.1,
+      "corners": {
+        "mercado": "over",
+        "linea": 7.5,
+        "prob": 75.7
+      },
+      "tarjetas": {
+        "mercado": "over",
+        "linea": 2.5,
+        "prob": 70.2
+      },
+      "esperado": {
+        "goles": 3.65,
+        "corners": 9.9,
+        "tarjetas": 3.63
+      },
+      "resultado": null,
+      "resultado_corners": null,
+      "resultado_tarjetas": null
+    },
+    {
+      "liga": "Premier League",
+      "liga_id": "eng-1",
+      "jornada": "17",
+      "fecha_partido": "2026-12-27",
+      "local": "Man United",
+      "visitante": "Nott'm Forest",
+      "equipos_datos": {
+        "local": "Man United",
+        "visitante": "Nott'm Forest"
+      },
+      "modelo": "DataBall · src/model (el mismo que la web)",
+      "informe_enviado": "2026-12-25T23:52",
+      "pick_1x2": "local",
+      "prob_pick_1x2": 41.9,
+      "prob_1x2": {
+        "local": 41.9,
+        "empate": 24.1,
+        "visitante": 34.0
+      },
+      "goles": {
+        "mercado": "over",
+        "linea": 1.5,
+        "prob": 84.2
+      },
+      "ambos_marcan_prob": 65.0,
+      "corners": {
+        "mercado": "over",
+        "linea": 7.5,
+        "prob": 74.0
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 5.5,
+        "prob": 83.9
+      },
+      "esperado": {
+        "goles": 3.26,
+        "corners": 9.7,
+        "tarjetas": 3.64
+      },
+      "resultado": null,
+      "resultado_corners": null,
+      "resultado_tarjetas": null
+    },
+    {
+      "liga": "Premier League",
+      "liga_id": "eng-1",
+      "jornada": "17",
+      "fecha_partido": "2026-12-27",
+      "local": "Crystal Palace",
+      "visitante": "Arsenal",
+      "equipos_datos": {
+        "local": "Crystal Palace",
+        "visitante": "Arsenal"
+      },
+      "modelo": "DataBall · src/model (el mismo que la web)",
+      "informe_enviado": "2026-12-25T23:52",
+      "pick_1x2": "visitante",
+      "prob_pick_1x2": 57.8,
+      "prob_1x2": {
+        "local": 18.9,
+        "empate": 23.3,
+        "visitante": 57.8
+      },
+      "goles": {
+        "mercado": "under",
+        "linea": 4.5,
+        "prob": 83.7
+      },
+      "ambos_marcan_prob": 53.7,
+      "corners": {
+        "mercado": "under",
+        "linea": 11.5,
+        "prob": 73.8
+      },
+      "tarjetas": {
+        "mercado": "under",
+        "linea": 4.5,
+        "prob": 71.5
+      },
+      "esperado": {
+        "goles": 2.87,
+        "corners": 9.57,
+        "tarjetas": 3.55
+      },
+      "resultado": null,
+      "resultado_corners": null,
+      "resultado_tarjetas": null
     }
   ]
 }
