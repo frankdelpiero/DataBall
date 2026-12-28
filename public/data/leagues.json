@@ -8,8 +8,8 @@
     "apiFootballId": 140,
     "csvCode": "SP1",
     "matchCount": 552,
-    "fixtureCount": 10,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "fixtureCount": 19,
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "esp-2",
@@ -20,8 +20,8 @@
     "apiFootballId": 141,
     "csvCode": "SP2",
     "matchCount": 671,
-    "fixtureCount": 11,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "fixtureCount": 21,
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "esp-3a",
@@ -55,9 +55,9 @@
     "tier": 1,
     "apiFootballId": 39,
     "csvCode": "E0",
-    "matchCount": 540,
-    "fixtureCount": 40,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "matchCount": 550,
+    "fixtureCount": 30,
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "eng-2",
@@ -67,9 +67,9 @@
     "tier": 2,
     "apiFootballId": 40,
     "csvCode": "E1",
-    "matchCount": 816,
-    "fixtureCount": 36,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "matchCount": 828,
+    "fixtureCount": 24,
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "eng-3",
@@ -79,9 +79,9 @@
     "tier": 3,
     "apiFootballId": 41,
     "csvCode": "E2",
-    "matchCount": 784,
-    "fixtureCount": 36,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "matchCount": 796,
+    "fixtureCount": 28,
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "eng-4",
@@ -91,9 +91,9 @@
     "tier": 4,
     "apiFootballId": 42,
     "csvCode": "E3",
-    "matchCount": 790,
-    "fixtureCount": 36,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "matchCount": 802,
+    "fixtureCount": 28,
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "eng-5",
@@ -103,9 +103,9 @@
     "tier": 5,
     "apiFootballId": 43,
     "csvCode": "EC",
-    "matchCount": 819,
-    "fixtureCount": 12,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "matchCount": 830,
+    "fixtureCount": 3,
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "ita-1",
@@ -116,8 +116,8 @@
     "apiFootballId": 135,
     "csvCode": "I1",
     "matchCount": 540,
-    "fixtureCount": 20,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "fixtureCount": 29,
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "ita-2",
@@ -127,9 +127,9 @@
     "tier": 2,
     "apiFootballId": 136,
     "csvCode": "I2",
-    "matchCount": 560,
+    "matchCount": 570,
     "fixtureCount": 10,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "ger-1",
@@ -140,8 +140,8 @@
     "apiFootballId": 78,
     "csvCode": "D1",
     "matchCount": 432,
-    "fixtureCount": 0,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "fixtureCount": 9,
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "ger-2",
@@ -153,7 +153,7 @@
     "csvCode": "D2",
     "matchCount": 450,
     "fixtureCount": 0,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "ger-3",
@@ -177,7 +177,7 @@
     "csvCode": "F1",
     "matchCount": 432,
     "fixtureCount": 9,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "fra-2",
@@ -189,7 +189,7 @@
     "csvCode": "F2",
     "matchCount": 440,
     "fixtureCount": 9,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "ned-1",
@@ -200,8 +200,8 @@
     "apiFootballId": 88,
     "csvCode": "N1",
     "matchCount": 457,
-    "fixtureCount": 0,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "fixtureCount": 9,
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "ned-2",
@@ -223,9 +223,9 @@
     "tier": 1,
     "apiFootballId": 94,
     "csvCode": "P1",
-    "matchCount": 440,
-    "fixtureCount": 11,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "matchCount": 441,
+    "fixtureCount": 16,
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "por-2",
@@ -247,9 +247,9 @@
     "tier": 1,
     "apiFootballId": 144,
     "csvCode": "B1",
-    "matchCount": 446,
-    "fixtureCount": 9,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "matchCount": 455,
+    "fixtureCount": 0,
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "sco-1",
@@ -259,9 +259,9 @@
     "tier": 1,
     "apiFootballId": 179,
     "csvCode": "SC0",
-    "matchCount": 339,
+    "matchCount": 345,
     "fixtureCount": 18,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "sco-2",
@@ -272,8 +272,8 @@
     "apiFootballId": 180,
     "csvCode": "SC1",
     "matchCount": 276,
-    "fixtureCount": 3,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "fixtureCount": 0,
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "sco-3",
@@ -284,8 +284,8 @@
     "apiFootballId": 183,
     "csvCode": "SC2",
     "matchCount": 277,
-    "fixtureCount": 3,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "fixtureCount": 0,
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "sco-4",
@@ -296,8 +296,8 @@
     "apiFootballId": 184,
     "csvCode": "SC3",
     "matchCount": 271,
-    "fixtureCount": 3,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "fixtureCount": 0,
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "tur-1",
@@ -309,7 +309,7 @@
     "csvCode": "T1",
     "matchCount": 450,
     "fixtureCount": 0,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "gre-1",
@@ -320,8 +320,8 @@
     "apiFootballId": 197,
     "csvCode": "G1",
     "matchCount": 341,
-    "fixtureCount": 0,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "fixtureCount": 7,
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "aut-1",
@@ -333,7 +333,7 @@
     "csvCode": null,
     "matchCount": 288,
     "fixtureCount": 0,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "sui-1",
@@ -345,7 +345,7 @@
     "csvCode": null,
     "matchCount": 335,
     "fixtureCount": 0,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "den-1",
@@ -357,7 +357,7 @@
     "csvCode": null,
     "matchCount": 294,
     "fixtureCount": 0,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "nor-1",
@@ -369,7 +369,7 @@
     "csvCode": null,
     "matchCount": 480,
     "fixtureCount": 0,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "swe-1",
@@ -381,7 +381,7 @@
     "csvCode": null,
     "matchCount": 480,
     "fixtureCount": 0,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "pol-1",
@@ -393,7 +393,7 @@
     "csvCode": null,
     "matchCount": 468,
     "fixtureCount": 0,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "cze-1",
@@ -429,7 +429,7 @@
     "csvCode": null,
     "matchCount": 480,
     "fixtureCount": 0,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "irl-1",
@@ -441,7 +441,7 @@
     "csvCode": null,
     "matchCount": 361,
     "fixtureCount": 0,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "fin-1",
@@ -453,7 +453,7 @@
     "csvCode": null,
     "matchCount": 356,
     "fixtureCount": 0,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "rus-1",
@@ -465,7 +465,7 @@
     "csvCode": null,
     "matchCount": 256,
     "fixtureCount": 0,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "usa-1",
@@ -477,7 +477,7 @@
     "csvCode": null,
     "matchCount": 1078,
     "fixtureCount": 0,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "mex-1",
@@ -489,7 +489,7 @@
     "csvCode": null,
     "matchCount": 503,
     "fixtureCount": 0,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "bra-1",
@@ -501,7 +501,7 @@
     "csvCode": null,
     "matchCount": 760,
     "fixtureCount": 0,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "bra-2",
@@ -525,7 +525,7 @@
     "csvCode": null,
     "matchCount": 1019,
     "fixtureCount": 0,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "col-1",
@@ -561,7 +561,7 @@
     "csvCode": null,
     "matchCount": 579,
     "fixtureCount": 0,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "kor-1",
@@ -609,7 +609,7 @@
     "csvCode": null,
     "matchCount": 480,
     "fixtureCount": 0,
-    "updatedAt": "2026-12-25T17:48:03.013Z"
+    "updatedAt": "2026-12-28T17:37:08.620Z"
   },
   {
     "id": "uefa-cl",

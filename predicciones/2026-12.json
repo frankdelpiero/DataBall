@@ -1912,9 +1912,14 @@
         "corners": 10.3,
         "tarjetas": 3.17
       },
-      "resultado": null,
-      "resultado_corners": null,
-      "resultado_tarjetas": null
+      "resultado": {
+        "local": 2,
+        "visitante": 1,
+        "fuente": "DataBall (football-data.co.uk / ESPN)"
+      },
+      "resultado_corners": 9,
+      "resultado_tarjetas": 4,
+      "resultado_rojas": 0
     },
     {
       "liga": "Championship",
@@ -1957,9 +1962,14 @@
         "corners": 10.38,
         "tarjetas": 4
       },
-      "resultado": null,
-      "resultado_corners": null,
-      "resultado_tarjetas": null
+      "resultado": {
+        "local": 1,
+        "visitante": 0,
+        "fuente": "DataBall (football-data.co.uk / ESPN)"
+      },
+      "resultado_corners": 7,
+      "resultado_tarjetas": 2,
+      "resultado_rojas": 0
     },
     {
       "liga": "Championship",
@@ -2002,9 +2012,14 @@
         "corners": 10.4,
         "tarjetas": 3.99
       },
-      "resultado": null,
-      "resultado_corners": null,
-      "resultado_tarjetas": null
+      "resultado": {
+        "local": 0,
+        "visitante": 2,
+        "fuente": "DataBall (football-data.co.uk / ESPN)"
+      },
+      "resultado_corners": 12,
+      "resultado_tarjetas": 5,
+      "resultado_rojas": 1
     },
     {
       "liga": "Championship",
@@ -2047,9 +2062,14 @@
         "corners": 11.34,
         "tarjetas": 3.96
       },
-      "resultado": null,
-      "resultado_corners": null,
-      "resultado_tarjetas": null
+      "resultado": {
+        "local": 0,
+        "visitante": 1,
+        "fuente": "DataBall (football-data.co.uk / ESPN)"
+      },
+      "resultado_corners": 16,
+      "resultado_tarjetas": 2,
+      "resultado_rojas": 0
     },
     {
       "liga": "Championship",
@@ -2092,9 +2112,14 @@
         "corners": 10.75,
         "tarjetas": 4.41
       },
-      "resultado": null,
-      "resultado_corners": null,
-      "resultado_tarjetas": null
+      "resultado": {
+        "local": 2,
+        "visitante": 1,
+        "fuente": "DataBall (football-data.co.uk / ESPN)"
+      },
+      "resultado_corners": 10,
+      "resultado_tarjetas": 8,
+      "resultado_rojas": 0
     },
     {
       "liga": "Championship",
@@ -2137,9 +2162,14 @@
         "corners": 10.42,
         "tarjetas": 3.42
       },
-      "resultado": null,
-      "resultado_corners": null,
-      "resultado_tarjetas": null
+      "resultado": {
+        "local": 0,
+        "visitante": 0,
+        "fuente": "DataBall (football-data.co.uk / ESPN)"
+      },
+      "resultado_corners": 6,
+      "resultado_tarjetas": 5,
+      "resultado_rojas": 1
     },
     {
       "liga": "Championship",
@@ -2182,9 +2212,14 @@
         "corners": 10.24,
         "tarjetas": 4.63
       },
-      "resultado": null,
-      "resultado_corners": null,
-      "resultado_tarjetas": null
+      "resultado": {
+        "local": 4,
+        "visitante": 4,
+        "fuente": "DataBall (football-data.co.uk / ESPN)"
+      },
+      "resultado_corners": 8,
+      "resultado_tarjetas": 7,
+      "resultado_rojas": 0
     },
     {
       "liga": "Championship",
@@ -2227,9 +2262,14 @@
         "corners": 10.77,
         "tarjetas": 2.79
       },
-      "resultado": null,
-      "resultado_corners": null,
-      "resultado_tarjetas": null
+      "resultado": {
+        "local": 1,
+        "visitante": 1,
+        "fuente": "DataBall (football-data.co.uk / ESPN)"
+      },
+      "resultado_corners": 8,
+      "resultado_tarjetas": 2,
+      "resultado_rojas": 0
     },
     {
       "liga": "Championship",
@@ -2272,9 +2312,14 @@
         "corners": 10.35,
         "tarjetas": 2.91
       },
-      "resultado": null,
-      "resultado_corners": null,
-      "resultado_tarjetas": null
+      "resultado": {
+        "local": 1,
+        "visitante": 1,
+        "fuente": "DataBall (football-data.co.uk / ESPN)"
+      },
+      "resultado_corners": 21,
+      "resultado_tarjetas": 2,
+      "resultado_rojas": 0
     },
     {
       "liga": "Championship",
@@ -2317,9 +2362,14 @@
         "corners": 10.06,
         "tarjetas": 2.7
       },
-      "resultado": null,
-      "resultado_corners": null,
-      "resultado_tarjetas": null
+      "resultado": {
+        "local": 1,
+        "visitante": 2,
+        "fuente": "DataBall (football-data.co.uk / ESPN)"
+      },
+      "resultado_corners": 8,
+      "resultado_tarjetas": 2,
+      "resultado_rojas": 0
     },
     {
       "liga": "Championship",
@@ -2362,9 +2412,14 @@
         "corners": 10.28,
         "tarjetas": 4.23
       },
-      "resultado": null,
-      "resultado_corners": null,
-      "resultado_tarjetas": null
+      "resultado": {
+        "local": 1,
+        "visitante": 1,
+        "fuente": "DataBall (football-data.co.uk / ESPN)"
+      },
+      "resultado_corners": 11,
+      "resultado_tarjetas": 5,
+      "resultado_rojas": 0
     },
     {
       "liga": "Championship",
@@ -2407,9 +2462,14 @@
         "corners": 10.49,
         "tarjetas": 4.05
       },
-      "resultado": null,
-      "resultado_corners": null,
-      "resultado_tarjetas": null
+      "resultado": {
+        "local": 2,
+        "visitante": 2,
+        "fuente": "DataBall (football-data.co.uk / ESPN)"
+      },
+      "resultado_corners": 8,
+      "resultado_tarjetas": 5,
+      "resultado_rojas": 0
     },
     {
       "liga": "Premier League",
@@ -2452,9 +2512,14 @@
         "corners": 9.66,
         "tarjetas": 4.22
       },
-      "resultado": null,
-      "resultado_corners": null,
-      "resultado_tarjetas": null
+      "resultado": {
+        "local": 2,
+        "visitante": 0,
+        "fuente": "DataBall (football-data.co.uk / ESPN)"
+      },
+      "resultado_corners": 10,
+      "resultado_tarjetas": 5,
+      "resultado_rojas": 0
     },
     {
       "liga": "Premier League",
@@ -2470,9 +2535,9 @@
       "modelo": "DataBall · src/model (el mismo que la web)",
       "informe_enviado": "2026-12-25T23:50",
       "pick_1x2": "local",
-      "prob_pick_1x2": 45.0,
+      "prob_pick_1x2": 45,
       "prob_1x2": {
-        "local": 45.0,
+        "local": 45,
         "empate": 27.6,
         "visitante": 27.3
       },
@@ -2497,9 +2562,14 @@
         "corners": 9.64,
         "tarjetas": 3.46
       },
-      "resultado": null,
-      "resultado_corners": null,
-      "resultado_tarjetas": null
+      "resultado": {
+        "local": 0,
+        "visitante": 2,
+        "fuente": "DataBall (football-data.co.uk / ESPN)"
+      },
+      "resultado_corners": 15,
+      "resultado_tarjetas": 5,
+      "resultado_rojas": 0
     },
     {
       "liga": "Premier League",
@@ -2524,7 +2594,7 @@
       "goles": {
         "mercado": "under",
         "linea": 3.5,
-        "prob": 80.0
+        "prob": 80
       },
       "ambos_marcan_prob": 46.4,
       "corners": {
@@ -2542,9 +2612,14 @@
         "corners": 9.87,
         "tarjetas": 3.62
       },
-      "resultado": null,
-      "resultado_corners": null,
-      "resultado_tarjetas": null
+      "resultado": {
+        "local": 0,
+        "visitante": 4,
+        "fuente": "DataBall (football-data.co.uk / ESPN)"
+      },
+      "resultado_corners": 15,
+      "resultado_tarjetas": 6,
+      "resultado_rojas": 0
     },
     {
       "liga": "Premier League",
@@ -2560,11 +2635,11 @@
       "modelo": "DataBall · src/model (el mismo que la web)",
       "informe_enviado": "2026-12-25T23:51",
       "pick_1x2": "visitante",
-      "prob_pick_1x2": 56.0,
+      "prob_pick_1x2": 56,
       "prob_1x2": {
         "local": 21.1,
         "empate": 22.9,
-        "visitante": 56.0
+        "visitante": 56
       },
       "goles": {
         "mercado": "over",
@@ -2587,9 +2662,14 @@
         "corners": 9.6,
         "tarjetas": 3.35
       },
-      "resultado": null,
-      "resultado_corners": null,
-      "resultado_tarjetas": null
+      "resultado": {
+        "local": 0,
+        "visitante": 0,
+        "fuente": "DataBall (football-data.co.uk / ESPN)"
+      },
+      "resultado_corners": 5,
+      "resultado_tarjetas": 1,
+      "resultado_rojas": 0
     },
     {
       "liga": "Premier League",
@@ -2632,9 +2712,14 @@
         "corners": 10.32,
         "tarjetas": 4.01
       },
-      "resultado": null,
-      "resultado_corners": null,
-      "resultado_tarjetas": null
+      "resultado": {
+        "local": 1,
+        "visitante": 0,
+        "fuente": "DataBall (football-data.co.uk / ESPN)"
+      },
+      "resultado_corners": 9,
+      "resultado_tarjetas": 4,
+      "resultado_rojas": 0
     },
     {
       "liga": "Premier League",
@@ -2677,9 +2762,14 @@
         "corners": 10.29,
         "tarjetas": 4.71
       },
-      "resultado": null,
-      "resultado_corners": null,
-      "resultado_tarjetas": null
+      "resultado": {
+        "local": 1,
+        "visitante": 1,
+        "fuente": "DataBall (football-data.co.uk / ESPN)"
+      },
+      "resultado_corners": 10,
+      "resultado_tarjetas": 4,
+      "resultado_rojas": 0
     },
     {
       "liga": "Premier League",
@@ -2722,9 +2812,14 @@
         "corners": 10.24,
         "tarjetas": 5.44
       },
-      "resultado": null,
-      "resultado_corners": null,
-      "resultado_tarjetas": null
+      "resultado": {
+        "local": 1,
+        "visitante": 2,
+        "fuente": "DataBall (football-data.co.uk / ESPN)"
+      },
+      "resultado_corners": 10,
+      "resultado_tarjetas": 1,
+      "resultado_rojas": 0
     },
     {
       "liga": "Premier League",
@@ -2767,9 +2862,14 @@
         "corners": 9.9,
         "tarjetas": 3.63
       },
-      "resultado": null,
-      "resultado_corners": null,
-      "resultado_tarjetas": null
+      "resultado": {
+        "local": 1,
+        "visitante": 3,
+        "fuente": "DataBall (football-data.co.uk / ESPN)"
+      },
+      "resultado_corners": 6,
+      "resultado_tarjetas": 5,
+      "resultado_rojas": 0
     },
     {
       "liga": "Premier League",
@@ -2789,18 +2889,18 @@
       "prob_1x2": {
         "local": 41.9,
         "empate": 24.1,
-        "visitante": 34.0
+        "visitante": 34
       },
       "goles": {
         "mercado": "over",
         "linea": 1.5,
         "prob": 84.2
       },
-      "ambos_marcan_prob": 65.0,
+      "ambos_marcan_prob": 65,
       "corners": {
         "mercado": "over",
         "linea": 7.5,
-        "prob": 74.0
+        "prob": 74
       },
       "tarjetas": {
         "mercado": "under",
@@ -2812,9 +2912,14 @@
         "corners": 9.7,
         "tarjetas": 3.64
       },
-      "resultado": null,
-      "resultado_corners": null,
-      "resultado_tarjetas": null
+      "resultado": {
+        "local": 2,
+        "visitante": 0,
+        "fuente": "DataBall (football-data.co.uk / ESPN)"
+      },
+      "resultado_corners": 9,
+      "resultado_tarjetas": 4,
+      "resultado_rojas": 0
     },
     {
       "liga": "Premier League",
@@ -2857,9 +2962,14 @@
         "corners": 9.57,
         "tarjetas": 3.55
       },
-      "resultado": null,
-      "resultado_corners": null,
-      "resultado_tarjetas": null
+      "resultado": {
+        "local": 1,
+        "visitante": 1,
+        "fuente": "DataBall (football-data.co.uk / ESPN)"
+      },
+      "resultado_corners": 10,
+      "resultado_tarjetas": 5,
+      "resultado_rojas": 0
     }
   ]
 }
