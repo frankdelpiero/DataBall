@@ -146,6 +146,8 @@ async function league(id: string, slug: string): Promise<void> {
         awayFouls: stat(a.team.id, 'foulsCommitted'),
         homeShots: stat(h.team.id, 'totalShots'),
         awayShots: stat(a.team.id, 'totalShots'),
+        homeShotsOnTarget: stat(h.team.id, 'shotsOnTarget'),
+        awayShotsOnTarget: stat(a.team.id, 'shotsOnTarget'),
         referee,
       });
     }

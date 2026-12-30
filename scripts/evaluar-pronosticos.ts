@@ -15,6 +15,7 @@
 
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { resolve, join } from 'node:path';
+import { beatsLeague } from '../src/model/recommend';
 
 type Side = 'local' | 'empate' | 'visitante';
 type Mercado = 'over' | 'under';
@@ -23,6 +24,8 @@ interface Linea {
   mercado: Mercado;
   linea: number;
   prob: number;
+  /** Frecuencia de esa línea en la liga (%), desde que se guarda. */
+  media_liga?: number | null;
 }
 
 interface Partido {
@@ -246,6 +249,27 @@ function resumenSerie(nombre: string, t: Tally, s: Serie) {
 }
 resumenSerie('Córners', total.corners, serieCorners);
 resumenSerie('Tarjetas (amarillas)', total.tarjetas, serieTarjetas);
+// Recomendaciones que superaban claramente a la liga frente al resto.
+const contra = { aporta: { t: { hit: 0, n: 0 }, liga: 0 }, resto: { t: { hit: 0, n: 0 }, liga: 0 } };
+for (const p of evaluados) {
+  const mercados: [Linea | null, number | null][] = [
+    [p.goles, p.resultado!.local + p.resultado!.visitante],
+    [p.corners, p.resultado_corners],
+    [p.tarjetas, p.tarjetas_fiable === false ? null : p.resultado_tarjetas],
+  ];
+  for (const [l, real] of mercados) {
+    if (!l || real === null || l.media_liga == null) continue;
+    const g = contra[beatsLeague({ side: l.mercado, line: l.linea, prob: l.prob / 100 }, l.media_liga / 100) ? 'aporta' : 'resto'];
+    add(g.t, lineaHit(l, real));
+    g.liga += l.media_liga;
+  }
+}
+if (contra.aporta.t.n + contra.resto.t.n > 0) {
+  console.log('\nFrente a la media de la liga (goles, córners y tarjetas)');
+  for (const [nombre, g] of [['Por encima de la liga', contra.aporta], ['En línea con la liga', contra.resto]] as const) {
+    if (g.t.n) console.log(`  ${nombre.padEnd(22)} ${pct(g.t).padEnd(18)} la liga da ${Math.round(g.liga / g.t.n)} %`);
+  }
+}
 if (tarjetasExcluidas) console.log(`  (${tarjetasExcluidas} partidos excluidos de tarjetas por datos no fiables)`);
 
 if (pendientes.length) {

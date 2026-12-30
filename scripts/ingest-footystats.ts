@@ -70,6 +70,7 @@ function normalize(lg: CatalogLeague, rows: Raw[]): { matches: Match[]; fixtures
       homeRed: stat(r.team_a_red_cards), awayRed: stat(r.team_b_red_cards),
       homeFouls: stat(r.team_a_fouls), awayFouls: stat(r.team_b_fouls),
       homeShots: stat(r.team_a_shots), awayShots: stat(r.team_b_shots),
+      homeShotsOnTarget: stat(r.team_a_shotsOnTarget), awayShotsOnTarget: stat(r.team_b_shotsOnTarget),
       referee: null,
     });
   }

@@ -4,6 +4,7 @@ import { CARD_LINES, CORNER_LINES } from '../types';
 import { append, extLink, h, nextId, replaceChildren, status } from './dom';
 import { fmtDate, line, num2, pct } from './format';
 import { RECOMMEND_LINES, THRESHOLDS } from '../model/recommend';
+import type { LeagueRates } from '../model';
 import { block, board, figures, highlightedLine, historyTable, likelySide, lineSelect, linesTable, probRow, sideRows, splitsSection, type SplitMode, type Tint } from './components';
 import type { FixtureChoice } from './leaguePanel';
 import { setMatchColors } from './teamColors';
@@ -48,6 +49,8 @@ function findLine(lines: MarketLine[] | null, l: number): MarketLine | undefined
 export interface MatchViewContext {
   choice: FixtureChoice;
   pred: Prediction;
+  /** Frecuencia de cada línea en la liga, para comparar la línea destacada. */
+  rates: LeagueRates;
   /** Liga o competición mostrada en la cabecera. */
   leagueName: string;
   /** Fichas de estilo de la liga de cada equipo (en liga doméstica, la misma). */
@@ -132,13 +135,13 @@ export function matchView(ctx: MatchViewContext): HTMLElement {
         content = summaryTab(pred, state);
         break;
       case 'goles':
-        content = goalsTab(pred);
+        content = goalsTab(pred, ctx.rates);
         break;
       case 'corners':
-        content = cornersTab(pred, state, renderPanel);
+        content = cornersTab(pred, ctx.rates, state, renderPanel);
         break;
       case 'tarjetas':
-        content = cardsTab(pred, state, renderPanel);
+        content = cardsTab(pred, ctx.rates, state, renderPanel);
         break;
       case 'estilo':
         content = styleTab(ctx);
@@ -218,10 +221,10 @@ function summaryTab(pred: Prediction, state: ViewState): HTMLElement[] {
   ];
 }
 
-function goalsTab(pred: Prediction): HTMLElement[] {
+function goalsTab(pred: Prediction, rates: LeagueRates): HTMLElement[] {
   const lines = [...pred.goals].sort((a, b) => a.line - b.line);
   return [
-    highlightedLine(lines, 'goles', THRESHOLDS.goals, 'dato', RECOMMEND_LINES.goals),
+    highlightedLine(lines, 'goles', THRESHOLDS.goals, 'dato', RECOMMEND_LINES.goals, rates.goals),
     h(
       'div',
       { class: 'cols' },
@@ -240,6 +243,7 @@ function marketTab(o: {
   threshold: number;
   allowed: readonly number[];
   options: readonly number[];
+  league: LeagueRates['corners'];
   selected: number;
   note?: string;
   onLine: (l: number) => void;
@@ -250,7 +254,7 @@ function marketTab(o: {
     h(
       'div',
       { class: 'cols' },
-      highlightedLine(o.lines, o.unit, o.threshold, o.tint, o.allowed),
+      highlightedLine(o.lines, o.unit, o.threshold, o.tint, o.allowed, o.league),
       block(
         `${o.unit[0].toUpperCase()}${o.unit.slice(1)} por partido, estimación`,
         figures([
@@ -273,7 +277,7 @@ function marketTab(o: {
   ];
 }
 
-function cornersTab(pred: Prediction, state: ViewState, rerender: () => void): HTMLElement[] {
+function cornersTab(pred: Prediction, rates: LeagueRates, state: ViewState, rerender: () => void): HTMLElement[] {
   if (!pred.corners || !pred.expectedCorners) return [h('p', { class: 'notice' }, 'Las fuentes no publican los córners de esta liga.')];
   const options = CORNER_LINES.filter((l) => findLine(pred.corners, l));
   if (!findLine(pred.corners, state.cornerLine) && options.length) state.cornerLine = options[Math.floor(options.length / 2)];
@@ -286,6 +290,7 @@ function cornersTab(pred: Prediction, state: ViewState, rerender: () => void): H
     threshold: THRESHOLDS.corners,
     allowed: RECOMMEND_LINES.corners,
     options,
+    league: rates.corners,
     selected: state.cornerLine,
     onLine: (l) => {
       state.cornerLine = l;
@@ -295,7 +300,7 @@ function cornersTab(pred: Prediction, state: ViewState, rerender: () => void): H
   });
 }
 
-function cardsTab(pred: Prediction, state: ViewState, rerender: () => void): HTMLElement[] {
+function cardsTab(pred: Prediction, rates: LeagueRates, state: ViewState, rerender: () => void): HTMLElement[] {
   if (!pred.cards || !pred.expectedYellow) return [h('p', { class: 'notice' }, 'Las fuentes no publican las tarjetas de esta liga.')];
   const options = CARD_LINES.filter((l) => findLine(pred.cards, l));
   if (!findLine(pred.cards, state.cardLine) && options.length) state.cardLine = options[Math.floor(options.length / 2)];
@@ -309,6 +314,7 @@ function cardsTab(pred: Prediction, state: ViewState, rerender: () => void): HTM
     threshold: THRESHOLDS.cards,
     allowed: RECOMMEND_LINES.cards,
     options,
+    league: rates.cards,
     selected: state.cardLine,
     note:
       f === null

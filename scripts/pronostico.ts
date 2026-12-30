@@ -14,8 +14,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { LeagueData, MarketLine, Prediction, StyleFile } from '../src/types';
-import { DEFAULT_PARAMS, leagueAverages, predict, predictCross } from '../src/model';
-import { RECOMMEND_LINES, THRESHOLDS, recommend, type MarketKey } from '../src/model/recommend';
+import { DEFAULT_PARAMS, leagueAverages, leagueRates, predict, predictCross } from '../src/model';
+import { EDGE_MIN, RECOMMEND_LINES, THRESHOLDS, baseRate, beatsLeague, recommend, type MarketKey } from '../src/model/recommend';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const LINES = {
@@ -86,8 +86,17 @@ function rec(k: MarketKey, lines: MarketLine[] | null) {
   if (!lines) return null;
   const usable = lines.filter((l) => RECOMMEND_LINES[k].includes(l.line));
   const r = recommend(usable, THRESHOLDS[k]);
-  return r ? { lado: r.side === 'over' ? 'Over' : 'Under', linea: r.line, prob: r3(r.prob) } : null;
+  if (!r) return null;
+  const base = baseRate(r, rates[k]);
+  return {
+    lado: r.side === 'over' ? 'Over' : 'Under',
+    linea: r.line,
+    prob: r3(r.prob),
+    media_liga: base === null ? null : r3(base),
+    aporta: base === null ? null : beatsLeague(r, base),
+  };
 }
+const rates = leagueRates(H.data, A.data, date);
 
 const avgH = leagueAverages(H.data, { asOf: date });
 
@@ -108,11 +117,12 @@ const maxDate = (d: LeagueData) => d.matches.reduce((m, x) => (x.date > m ? x.da
 
 const out = {
   modelo: {
-    nombre: 'DataBall · src/model (el mismo que la web)',
+    nombre: 'DataBall · src/model con tiros a puerta (el mismo que la web)',
     descripcion:
-      'Dixon-Coles con fuerzas de ataque y defensa en casa y fuera, ajuste por rivales, ponderación por recencia y encogimiento (ascendidos con prior propio). Córners y amarillas: binomial negativa con factor de árbitro y agresividad de estilo. Cruces entre ligas: ajuste por nivel de liga.',
+      'Dixon-Coles con fuerzas de ataque y defensa en casa y fuera, ajuste por rivales, ponderación por recencia, tiros a puerta además de goles y encogimiento (ascendidos con prior propio). Córners y amarillas: binomial negativa con factor de árbitro y agresividad de estilo. Cruces entre ligas: ajuste por nivel de liga.',
     parametros: DEFAULT_PARAMS,
     umbrales_recomendacion: THRESHOLDS,
+    ventaja_minima_sobre_liga: EDGE_MIN,
     cruce_entre_ligas: cross,
     datos_hasta: { local: maxDate(H.data), visitante: maxDate(A.data) },
     fiabilidad_muestra: pred.reliability,

@@ -177,6 +177,26 @@ export function leagueAverages(
   };
 }
 
+export interface LeagueRates {
+  goals: { line: number; rate: number }[];
+  corners: { line: number; rate: number }[] | null;
+  cards: { line: number; rate: number }[] | null;
+}
+
+/**
+ * Frecuencia de cada línea en la liga antes de `asOf`, con todas las temporadas disponibles:
+ * la referencia contra la que se compara una recomendación. En un cruce, la media de las dos.
+ */
+export function leagueRates(home: LeagueData, away: LeagueData = home, asOf?: string): LeagueRates {
+  const a = leagueAverages(home, { season: 'all', asOf });
+  const b = away === home ? a : leagueAverages(away, { season: 'all', asOf });
+  const mix = (x: StatAverages | null, y: StatAverages | null) => {
+    if (!x || !x.n || !y || !y.n) return null;
+    return x.over.map((o, i) => ({ line: o.line, rate: (o.rate + y.over[i].rate) / 2 }));
+  };
+  return { goals: mix(a.goals, b.goals) ?? [], corners: mix(a.corners, b.corners), cards: mix(a.yellow, b.yellow) };
+}
+
 export { computeSplit, hitRates, totalGoals, totalCorners, totalYellow } from './splits';
 export { poissonPmf, poissonCdf, pOver, negBinPmf, negBinPOver } from './poisson';
 export { goalsFromLambdas, scoreMatrix } from './goals';

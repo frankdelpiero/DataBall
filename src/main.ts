@@ -1,7 +1,7 @@
 import './styles/app.css';
 import './styles/analysis.css';
 import type { AnalysisInfo, Fixture, LeagueInfo, Prediction } from './types';
-import { predict, predictCross } from './model/index';
+import { leagueRates, predict, predictCross } from './model/index';
 import { h, replaceChildren, status, store } from './ui/dom';
 import { loadAnalysisIndex, loadLeague, loadLeagues, type LeagueBundle } from './ui/data';
 import { themeToggle } from './ui/theme';
@@ -211,6 +211,7 @@ function showFixture(choice: FixtureChoice): void {
     matchView({
       choice,
       pred,
+      rates: leagueRates(bundle.data, bundle.data, f.date.slice(0, 10)),
       homeStyles: bundle.styles,
       awayStyles: bundle.styles,
       leagueName: leagueById(currentLeagueId)?.name ?? '',
@@ -279,6 +280,7 @@ async function showCross(compId: string, req: CrossRequest): Promise<void> {
     matchView({
       choice: { fixture: { id: key, date: req.date, home: req.home.team, away: req.away.team, referee: req.referee, round: req.round }, manual: req.manual },
       pred,
+      rates: leagueRates(hb.data, ab.data, req.date.slice(0, 10)),
       leagueName: leagueById(compId)?.name ?? 'Competición europea',
       homeStyles: hb.styles,
       awayStyles: ab.styles,

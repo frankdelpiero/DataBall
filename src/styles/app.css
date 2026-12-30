@@ -800,8 +800,13 @@ fieldset {
   font-stretch: var(--estrecha);
   line-height: 1;
 }
-.lead__value + .hint {
+.lead__value + .hint,
+.lead__value + .lead__base,
+.lead__base + .hint {
   margin-top: 10px;
+}
+.lead__base b {
+  display: block;
 }
 .scores {
   display: grid;

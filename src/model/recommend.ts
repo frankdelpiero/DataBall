@@ -5,10 +5,13 @@
  *   Under recomendable → la línea más baja con P(menos de) ≥ umbral.
  *   Si hay los dos, gana el de mayor probabilidad; si ninguno llega, no hay recomendación.
  *
- * Solo se usan líneas x.5 (no hay empate de la apuesta). Los umbrales salen de
- * scripts/umbrales.ts (esp-1, eng-1, ita-1 y ger-1; 1478 partidos de 2025-26 y 2026-27):
- * con el 70 % la ventaja sobre la frecuencia de la liga es máxima o casi en los tres mercados
- * (goles +2,0, córners +1,9, tarjetas +3,6 puntos). Subirlo más solo cambia a líneas más fáciles.
+ * Solo se usan líneas x.5 (no hay empate de la apuesta). El 70 % se eligió con
+ * scripts/umbrales.ts; subirlo más solo cambia a líneas más fáciles.
+ *
+ * Muchas recomendaciones aciertan porque la línea es fácil, así que cada una se compara con la
+ * frecuencia de esa línea en la liga. Medido en 11 ligas (unos 4.000 partidos de 2025-26 y
+ * 2026-27): cuando la supera en EDGE_MIN o más (entre el 16 % y el 26 % de los casos) acierta
+ * entre 5 y 7 puntos más que la liga; en el resto no la mejora.
  */
 
 export type Side = 'over' | 'under';
@@ -28,6 +31,21 @@ export const THRESHOLDS: Record<MarketKey, number> = {
   corners: 0.7,
   cards: 0.7,
 };
+
+/** Ventaja mínima sobre la frecuencia de la liga para decir que el modelo aporta algo. */
+export const EDGE_MIN = 0.05;
+
+/** Frecuencia en la liga del lado y la línea recomendados; null si no hay dato de esa línea. */
+export function baseRate(rec: Recommendation, league: readonly { line: number; rate: number }[] | null | undefined): number | null {
+  const l = league?.find((x) => Math.abs(x.line - rec.line) < 1e-9);
+  if (!l) return null;
+  return rec.side === 'over' ? l.rate : 1 - l.rate;
+}
+
+/** true si la probabilidad del modelo se separa claramente de la frecuencia de la liga. */
+export function beatsLeague(rec: Recommendation, base: number): boolean {
+  return rec.prob - base >= EDGE_MIN - 1e-9;
+}
 
 /** Líneas que se consideran al recomendar (Over 0,5 goles no aporta información). */
 export const RECOMMEND_LINES: Record<MarketKey, readonly number[]> = {

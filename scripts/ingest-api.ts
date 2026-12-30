@@ -264,6 +264,8 @@ function toMatch(f: ApiFixture, lg: CatalogLeague): Match | null {
     awayFouls: statValue(stats, a, 'Fouls'),
     homeShots: statValue(stats, h, 'Total Shots'),
     awayShots: statValue(stats, a, 'Total Shots'),
+    homeShotsOnTarget: statValue(stats, h, 'Shots on Goal'),
+    awayShotsOnTarget: statValue(stats, a, 'Shots on Goal'),
     referee: f.fixture.referee ? f.fixture.referee.split(',')[0].trim() : null,
   };
 }

@@ -114,7 +114,7 @@ El conector no se ha probado con la API real; si el formato no coincide, se deti
 ## Estructura
 
 - `scripts/`: ingesta (`ingest-csv.ts`, `ingest-espn.ts`, `ingest-api.ts`, `ingest-analysis.ts`), fusión (`build-dataset.ts`), catálogo de ligas (`leagues.ts`), alias de equipos, validación (`backtest.ts`, `umbrales.ts`, `fiabilidad.ts`), pronóstico para la skill (`pronostico.ts`) y registro de pronósticos (`actualizar-resultados.ts`, `evaluar-pronosticos.ts`).
-- `src/model/`: modelo Dixon-Coles con fuerzas separadas en casa y fuera, ponderación por recencia y encogimiento. Córners y tarjetas usan binomial negativa, con factor árbitro y agresividad de estilo. `crossLeague.ts` resuelve los cruces entre ligas.
+- `src/model/`: modelo Dixon-Coles con fuerzas separadas en casa y fuera, ponderación por recencia y encogimiento. Para ataque y defensa cuenta a partes iguales los goles y los que cabría esperar de los tiros a puerta. Cada línea destacada se compara con la frecuencia de esa línea en la liga. Córners y tarjetas usan binomial negativa, con factor árbitro y agresividad de estilo. `crossLeague.ts` resuelve los cruces entre ligas.
 - `src/analysis/`: catálogo de métricas del análisis de datos y sus secciones.
 - `src/ui/`: interfaz en DOM nativo (tema claro y oscuro, responsive), camisetas y colores de equipo (`teamColors.ts`), nombres visibles (`teamNames.ts`: los datos conservan el de la fuente) y dirección (`route.ts`). `analysis/` se descarga solo al abrirla.
 - `src/styles/`: `tokens.css` reúne colores, tipografía (cinco tamaños) y medidas; `app.css` y `analysis.css` solo usan esos tokens. El único color fuerte es el de los equipos; el amarillo queda para tarjetas y avisos.

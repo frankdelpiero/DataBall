@@ -56,6 +56,29 @@ export interface FittedRatings {
 export type StatGetter = (m: Match) => [number, number] | null;
 
 export const goalsGetter: StatGetter = (m) => [m.homeGoals, m.awayGoals];
+/**
+ * Goles para ajustar las fuerzas: mezcla los goles marcados con los que cabría esperar de los
+ * tiros a puerta (tiros × goles por tiro a puerta de la propia liga). Los tiros varían menos de un
+ * partido a otro que los goles. Si un partido no tiene el dato, cuentan solo sus goles.
+ */
+export function blendedGoalsGetter(matches: readonly Match[], weight: number): StatGetter {
+  let goals = 0, shots = 0;
+  for (const m of matches) {
+    if (m.homeShotsOnTarget == null || m.awayShotsOnTarget == null) continue;
+    goals += m.homeGoals + m.awayGoals;
+    shots += m.homeShotsOnTarget + m.awayShotsOnTarget;
+  }
+  if (weight <= 0 || shots === 0) return goalsGetter;
+  const perShot = goals / shots;
+  return (m) =>
+    m.homeShotsOnTarget == null || m.awayShotsOnTarget == null
+      ? goalsGetter(m)
+      : [
+          (1 - weight) * m.homeGoals + weight * m.homeShotsOnTarget * perShot,
+          (1 - weight) * m.awayGoals + weight * m.awayShotsOnTarget * perShot,
+        ];
+}
+
 export const cornersGetter: StatGetter = (m) =>
   m.homeCorners === null || m.awayCorners === null ? null : [m.homeCorners, m.awayCorners];
 export const yellowGetter: StatGetter = (m) =>

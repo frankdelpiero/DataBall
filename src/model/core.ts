@@ -5,7 +5,7 @@
 
 import type { LeagueData, Match, MarketLine, TeamSplit, Venue } from '../types';
 import { DEFAULT_REFEREE, type RefereeParams } from './cards';
-import { cornersGetter, fitRatings, goalsGetter, yellowGetter, type FittedRatings, type RatingParams } from './ratings';
+import { blendedGoalsGetter, cornersGetter, fitRatings, yellowGetter, type FittedRatings, type RatingParams } from './ratings';
 import { dayValue, matchesBefore } from './shrink';
 import { computeSplit, hitRates } from './splits';
 
@@ -18,6 +18,8 @@ export interface ModelParams {
   kVenue: number;
   /** Iteraciones del ajuste por fuerza de rivales. */
   iterations: number;
+  /** Peso de los tiros a puerta frente a los goles al ajustar ataque y defensa (0 = solo goles). */
+  sotWeight: number;
   /** Parámetro de Dixon-Coles (negativo = más 0-0/1-1). */
   rho: number;
   /** Prior de ataque/defensa (goles) para equipos sin datos en la temporada anterior (ascendidos). */
@@ -50,6 +52,7 @@ export const DEFAULT_PARAMS: ModelParams = {
   kTeam: 15,
   kVenue: 24,
   iterations: 10,
+  sotWeight: 0.5,
   rho: -0.05,
   promotedAtt: 0.9,
   promotedDef: 1.2,
@@ -84,7 +87,7 @@ function scaleK(rp: RatingParams, m: number): RatingParams {
 }
 
 export function getBundle(data: LeagueData, cutDay: string, p: ModelParams): FitBundle {
-  const key = `${cutDay}|${p.halfLifeDays}|${p.kTeam}|${p.kVenue}|${p.iterations}|${p.promotedAtt}|${p.promotedDef}|${p.kScaleCorners}|${p.kScaleCards}`;
+  const key = `${cutDay}|${p.halfLifeDays}|${p.kTeam}|${p.kVenue}|${p.iterations}|${p.sotWeight}|${p.promotedAtt}|${p.promotedDef}|${p.kScaleCorners}|${p.kScaleCards}`;
   let byKey = CACHE.get(data.matches);
   if (!byKey) {
     byKey = new Map();
@@ -107,7 +110,7 @@ export function getBundle(data: LeagueData, cutDay: string, p: ModelParams): Fit
   const bundle: FitBundle = {
     matches,
     currentSeason,
-    goals: fitRatings(matches, goalsGetter, refMs, rp, goalPrior),
+    goals: fitRatings(matches, blendedGoalsGetter(matches, p.sotWeight), refMs, rp, goalPrior),
     corners: fitRatings(matches, cornersGetter, refMs, scaleK(rp, p.kScaleCorners)),
     cards: fitRatings(matches, yellowGetter, refMs, scaleK(rp, p.kScaleCards)),
     goalPrior,

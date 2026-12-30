@@ -51,6 +51,7 @@ function csvOdds(r: Record<string, string>): MatchOdds | null {
 const STAT_KEYS = [
   'homeCorners', 'awayCorners', 'homeYellow', 'awayYellow', 'homeRed', 'awayRed',
   'homeFouls', 'awayFouls', 'homeShots', 'awayShots',
+  'homeShotsOnTarget', 'awayShotsOnTarget',
 ] as const;
 
 /* ---------------- Lectores de fuentes ---------------- */
@@ -83,6 +84,8 @@ function mainCsvMatches(lg: CatalogLeague): Match[] {
         awayFouls: int(r.AF),
         homeShots: int(r.HS),
         awayShots: int(r.AS),
+        homeShotsOnTarget: int(r.HST),
+        awayShotsOnTarget: int(r.AST),
         referee: r.Referee ? r.Referee : null,
         odds: csvOdds(r),
       });
@@ -228,7 +231,7 @@ function buildLeague(lg: CatalogLeague): { info: LeagueInfo; data: LeagueData | 
       const am: Match = { ...m, home: norm(m.home), away: norm(m.away) };
       const same = findSame(idx, am.home, am.away, am.date);
       if (same) {
-        for (const k of STAT_KEYS) if (same[k] === null && am[k] !== null) same[k] = am[k];
+        for (const k of STAT_KEYS) if (same[k] == null && am[k] != null) same[k] = am[k];
         if (!same.referee && am.referee) same.referee = am.referee;
       } else {
         matches.push(am);

@@ -46,6 +46,9 @@ export interface Match {
   awayFouls: number | null;
   homeShots: number | null;
   awayShots: number | null;
+  /** Tiros a puerta; el modelo de goles los combina con los goles. Ausente en algunas fuentes. */
+  homeShotsOnTarget?: number | null;
+  awayShotsOnTarget?: number | null;
   referee: string | null;
   /**
    * Cuotas medias de cierre de football-data.co.uk (de apertura si no hay de cierre).

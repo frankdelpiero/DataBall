@@ -1,6 +1,6 @@
 /** Componentes reutilizables de la vista de partido. */
 import type { MarketLine, Prediction, TeamSplit } from '../types';
-import { recommend, type Recommendation } from '../model/recommend';
+import { baseRate, beatsLeague, recommend, type Recommendation } from '../model/recommend';
 import { h, nextId, type Child } from './dom';
 import { hit, line, num2, pct } from './format';
 import { shirtSvg } from './kits';
@@ -119,7 +119,7 @@ export function likelySide(m: MarketLine): { label: 'Más de' | 'Menos de'; p: n
  * «Línea destacada» de un mercado (mismo criterio que la skill: «más de» en la línea más alta
  * con P ≥ umbral o «menos de» en la más baja con P ≥ umbral; gana el lado más probable).
  */
-export function highlightedLine(lines: MarketLine[], unit: string, threshold: number, tint: Tint, allowed: readonly number[]): HTMLElement {
+export function highlightedLine(lines: MarketLine[], unit: string, threshold: number, tint: Tint, allowed: readonly number[], league: readonly { line: number; rate: number }[] | null): HTMLElement {
   const usable = lines.filter((l) => allowed.includes(l.line));
   const r: Recommendation | null = recommend(usable, threshold);
   const th = pct(threshold);
@@ -141,11 +141,20 @@ export function highlightedLine(lines: MarketLine[], unit: string, threshold: nu
   const sorted = [...usable].sort((a, b) => a.line - b.line);
   const other = over ? sorted.find((l) => 1 - l.pOver >= threshold) : [...sorted].reverse().find((l) => l.pOver >= threshold);
   const fails = Math.max(1, Math.round((1 - r.prob) * 10));
+  const base = baseRate(r, league);
   return h(
     'section',
     { class: `block lead is-${tint}` },
     h('h3', { class: 'block__title' }, 'Línea destacada'),
     h('p', { class: 'lead__value' }, h('b', null, pct(r.prob)), h('span', null, `${over ? 'Más de' : 'Menos de'} ${line(r.line)} ${unit}`)),
+    base === null
+      ? null
+      : h(
+          'p',
+          { class: 'lead__base' },
+          `En la liga pasa el ${pct(base)} de las veces. `,
+          h('b', null, beatsLeague(r, base) ? 'El modelo ve este partido por encima de lo normal.' : 'El modelo apenas se separa de lo normal.'),
+        ),
     h(
       'p',
       { class: 'hint' },
